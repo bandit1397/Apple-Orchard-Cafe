@@ -1,0 +1,707 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>그해사과 운영 시안</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;700&family=Noto+Serif+KR:wght@500;700&display=swap">
+<script src="https://cdnjs.cloudflare.com/ajax/libs/marked/12.0.2/marked.min.js"></script>
+<style>
+:root{
+  --ivory:#FAF6EE; --paper:#FFFFFF; --red:#B8282E; --red-soft:#F6E3E1;
+  --green:#4F6B3A; --green-soft:#E7EDDF; --ink:#3A2E26; --muted:#7A6B5F;
+  --line:#E6DCCB; --todo:#FFF1B8; --todo-ink:#7A5A00; --shadow:0 2px 10px rgba(58,46,38,.08);
+}
+*{box-sizing:border-box}
+html,body{margin:0}
+body{background:#EFE8DA;color:var(--ink);font-family:"Noto Sans KR",system-ui,sans-serif;font-size:17px;line-height:1.75}
+a{color:var(--green)}
+button{font:inherit;cursor:pointer}
+.serif{font-family:"Noto Serif KR",serif}
+
+/* ---------- 시안 상단 바 ---------- */
+.proto-bar{position:sticky;top:0;z-index:50;background:var(--ink);color:#fff;padding:10px 16px;display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.proto-bar strong{margin-right:8px;font-size:15px}
+.proto-bar .tab{background:transparent;border:1px solid rgba(255,255,255,.35);color:#fff;border-radius:999px;padding:6px 14px;font-size:14px}
+.proto-bar .tab.on{background:#fff;color:var(--ink);border-color:#fff;font-weight:700}
+.proto-note{background:var(--todo);color:var(--todo-ink);font-size:14px;padding:8px 16px;text-align:center}
+.proto-note mark{background:transparent;font-weight:700;color:inherit}
+.view{display:none;padding:24px 16px 60px}
+.view.on{display:block}
+
+/* ---------- 블로그 공통 ---------- */
+.blog{max-width:966px;margin:0 auto;background:var(--ivory);box-shadow:var(--shadow)}
+.title-area{position:relative;padding:34px 36px 0;background:linear-gradient(180deg,#F3EADB 0%,var(--ivory) 100%);border-bottom:1px solid var(--line)}
+.brand{display:flex;align-items:center;gap:14px}
+.brand svg{flex:none}
+.brand h1{margin:0;font-family:"Noto Serif KR",serif;font-size:38px;color:var(--red);letter-spacing:2px;line-height:1.2}
+.brand .en{font-size:12px;letter-spacing:3px;color:var(--green);font-weight:700}
+.slogan{font-family:"Noto Serif KR",serif;font-size:22px;margin:18px 0 4px}
+.sub{color:var(--muted);font-size:15px;margin:0 0 18px}
+.hero-photo{height:150px;border-radius:10px;margin-bottom:18px}
+.menu{display:flex;flex-wrap:wrap;border-top:1px solid var(--line)}
+.menu button{flex:1 1 auto;background:none;border:0;padding:14px 10px;font-size:16px;font-weight:700;color:var(--green);border-bottom:3px solid transparent}
+.menu button:hover,.menu button.on{color:var(--red);border-bottom-color:var(--red)}
+.blog-body{display:grid;grid-template-columns:1fr 200px;gap:28px;padding:28px 36px 40px}
+.side .widget{display:block;width:100%;border:0;border-radius:10px;padding:16px 12px;margin-bottom:12px;text-align:center;font-weight:700;font-size:16px;line-height:1.4}
+.w-order{background:var(--red);color:#fff}
+.w-kakao{background:#FEE500;color:#3A1D1D}
+.w-neighbor{background:var(--paper);color:var(--green);border:1px solid var(--line)!important}
+.side h4{margin:20px 0 8px;font-size:14px;color:var(--muted)}
+.side ul{list-style:none;margin:0;padding:0}
+.side li button{background:none;border:0;padding:5px 0;color:var(--ink);font-size:15px;text-align:left}
+.side li button:hover{color:var(--red)}
+.side .count{color:var(--muted);font-size:13px}
+
+.pinned{background:var(--paper);border:2px solid var(--red);border-radius:10px;padding:16px 18px;margin-bottom:22px}
+.pinned .label{display:inline-block;background:var(--red);color:#fff;font-size:13px;font-weight:700;border-radius:4px;padding:1px 8px;margin-right:8px}
+.pinned button{background:none;border:0;padding:0;font-size:18px;font-weight:700;color:var(--ink);text-align:left}
+.section-h{font-family:"Noto Serif KR",serif;font-size:20px;margin:0 0 12px;display:flex;align-items:baseline;gap:10px}
+.section-h small{font-family:"Noto Sans KR";font-size:12px;letter-spacing:2px;color:var(--green)}
+.post-list{list-style:none;margin:0;padding:0}
+.post-list li{border-bottom:1px solid var(--line)}
+.post-list button{display:flex;gap:14px;align-items:center;width:100%;background:none;border:0;padding:14px 0;text-align:left;color:var(--ink)}
+.thumb{flex:none;width:84px;height:84px;border-radius:8px}
+.post-list .t{font-weight:700;font-size:17px;line-height:1.45}
+.post-list .c{font-size:13px;color:var(--green);font-weight:700}
+.empty{background:var(--paper);border:1px dashed var(--line);border-radius:10px;padding:26px;text-align:center;color:var(--muted)}
+
+.post{background:var(--paper);border-radius:10px;padding:28px 30px}
+.post .crumb{font-size:14px;color:var(--green);font-weight:700}
+.post h2.ptitle{font-family:"Noto Serif KR",serif;font-size:26px;line-height:1.45;margin:6px 0 4px}
+.post .meta{font-size:13px;color:var(--muted);border-bottom:1px solid var(--line);padding-bottom:14px;margin-bottom:18px}
+.post .body h3{font-family:"Noto Serif KR",serif;font-size:20px;margin:28px 0 8px;color:var(--ink)}
+.post .body table{border-collapse:collapse;width:100%;margin:12px 0;font-size:15px;display:block;overflow-x:auto}
+.post .body th,.post .body td{border:1px solid var(--line);padding:8px 10px;text-align:left;vertical-align:top}
+.post .body th{background:var(--green-soft)}
+.post .body blockquote{margin:12px 0;padding:10px 16px;background:var(--ivory);border-left:4px solid var(--green)}
+.post .body hr{border:0;border-top:1px solid var(--line);margin:26px 0}
+.post .body pre{background:var(--ivory);padding:12px;border-radius:8px;white-space:pre-wrap;font-size:14px}
+.post .body code{font-size:14px}
+mark.todo{background:var(--todo);color:var(--todo-ink);border-radius:4px;padding:1px 5px;font-size:.92em}
+.photo{display:flex;align-items:center;justify-content:center;min-height:170px;margin:14px 0;border-radius:10px;color:#fff;font-weight:700;font-size:15px;text-align:center;padding:16px;text-shadow:0 1px 3px rgba(0,0,0,.35)}
+.linkchip{display:inline-block;background:var(--green-soft);color:var(--green);border:1px solid #C9D6BA;border-radius:6px;padding:0 8px;font-weight:700;font-size:.92em;cursor:pointer}
+.linkchip.order{background:var(--red-soft);color:var(--red);border-color:#E9BDB9}
+.notes-toggle{margin-top:26px;background:var(--ivory);border:1px solid var(--line);border-radius:8px;padding:8px 14px;font-size:14px;color:var(--muted)}
+.notes{display:none;margin-top:12px;border:1px dashed var(--muted);border-radius:10px;padding:6px 18px;background:#FFFDF7;font-size:15px}
+.notes.on{display:block}
+.back{background:none;border:0;color:var(--green);font-weight:700;padding:0 0 12px}
+
+/* 사진 자리 색 (실제 사진 아님) */
+.ph1{background:linear-gradient(135deg,#7E9B5E,#4F6B3A)}
+.ph2{background:linear-gradient(135deg,#C9473F,#8E1F24)}
+.ph3{background:linear-gradient(135deg,#D9B27A,#9C7443)}
+.ph4{background:linear-gradient(135deg,#9BB0C4,#5B7088)}
+
+/* ---------- 모바일 ---------- */
+.phone{width:390px;max-width:100%;margin:0 auto;background:#111;border-radius:42px;padding:14px;box-shadow:0 10px 40px rgba(0,0,0,.25)}
+.phone .screen{background:var(--ivory);border-radius:30px;height:780px;overflow-y:auto;font-size:16px}
+.m-top{display:flex;justify-content:space-between;align-items:center;padding:12px 18px;font-weight:700;color:var(--green);font-size:14px;background:var(--paper);border-bottom:1px solid var(--line);position:sticky;top:0;z-index:2}
+.m-cover{height:200px;display:flex;flex-direction:column;justify-content:flex-end;padding:18px;color:#fff;text-shadow:0 1px 4px rgba(0,0,0,.4)}
+.m-cover h1{margin:0;font-family:"Noto Serif KR",serif;font-size:30px;letter-spacing:2px}
+.m-cover p{margin:0;font-size:14px}
+.m-pad{padding:16px}
+.m-intro{font-family:"Noto Serif KR",serif;font-size:17px;margin:0 0 14px}
+.m-cats{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:14px 0}
+.m-cats button{background:var(--paper);border:1px solid var(--line);border-radius:10px;padding:12px 6px;font-weight:700;color:var(--green);font-size:15px}
+.m-btns{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.m-btns button{border:0;border-radius:10px;padding:13px 6px;font-weight:700;font-size:15px}
+.phone .post{padding:18px 16px;border-radius:0}
+.phone .post h2.ptitle{font-size:21px}
+.phone .thumb{width:68px;height:68px}
+.phone .post-list .t{font-size:16px}
+.side-by{display:flex;flex-wrap:wrap;gap:30px;justify-content:center;align-items:flex-start}
+.explain{max-width:420px;background:var(--paper);border-radius:12px;padding:20px 22px;box-shadow:var(--shadow);font-size:15px}
+.explain h3{margin-top:0;font-family:"Noto Serif KR",serif}
+
+/* ---------- 카드형 화면 (주문서·장부·흐름) ---------- */
+.card{max-width:966px;margin:0 auto 22px;background:var(--paper);border-radius:12px;padding:24px 26px;box-shadow:var(--shadow)}
+.card h2{font-family:"Noto Serif KR",serif;margin:0 0 6px;font-size:24px}
+.card h3{font-family:"Noto Serif KR",serif;margin:22px 0 8px}
+.hint{color:var(--muted);font-size:14px;margin:0 0 14px}
+.form-wrap{max-width:640px;margin:0 auto}
+.gform-head{border-top:10px solid var(--red);background:var(--paper);border-radius:12px;padding:22px 24px;margin-bottom:12px;box-shadow:var(--shadow)}
+.gform-head h2{margin:0 0 8px;font-family:"Noto Serif KR",serif}
+.q{background:var(--paper);border-radius:12px;padding:18px 24px;margin-bottom:12px;box-shadow:var(--shadow)}
+.q label.qt{display:block;font-weight:700;margin-bottom:8px}
+.q .req{color:var(--red)}
+.q input[type=text],.q input[type=tel],.q textarea,.q select{width:100%;font:inherit;font-size:16px;padding:10px 12px;border:1px solid var(--line);border-radius:8px;background:#FFFDF9}
+.q textarea{min-height:80px}
+.consent{font-size:14px;background:var(--ivory);border-radius:8px;padding:10px 14px;margin-bottom:10px;line-height:1.7}
+.check{display:flex;gap:8px;align-items:flex-start;margin:6px 0}
+.check input{width:20px;height:20px;margin-top:5px;flex:none}
+.prod-row{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:10px 0;border-bottom:1px solid var(--line)}
+.prod-row:last-child{border-bottom:0}
+.prod-row .pn{font-weight:700}
+.prod-row .ps{font-size:14px;color:var(--muted)}
+.prod-row select{width:110px}
+.total{font-size:20px;font-weight:700;text-align:right;margin-top:10px}
+.btn{border:0;border-radius:10px;padding:12px 22px;font-weight:700;font-size:16px}
+.btn-red{background:var(--red);color:#fff}
+.btn-green{background:var(--green);color:#fff}
+.btn-line{background:var(--paper);color:var(--ink);border:1px solid var(--line)}
+.btn-sm{padding:6px 12px;font-size:14px;border-radius:8px}
+.err{color:var(--red);font-weight:700;font-size:15px;min-height:1.6em}
+.sms{max-width:360px;background:#E9EEF3;border-radius:16px;padding:16px;margin:12px 0}
+.sms .bubble{background:#fff;border-radius:14px;padding:12px 14px;white-space:pre-wrap;font-size:15px;line-height:1.6;box-shadow:0 1px 2px rgba(0,0,0,.08)}
+.sms .from{font-size:12px;color:var(--muted);margin-bottom:6px}
+
+.table-wrap{overflow-x:auto;border:1px solid var(--line);border-radius:10px}
+table.sheet{border-collapse:collapse;width:100%;font-size:14px;min-width:820px}
+table.sheet th,table.sheet td{border-bottom:1px solid var(--line);border-right:1px solid var(--line);padding:7px 9px;text-align:left;white-space:nowrap}
+table.sheet th{background:var(--green-soft);position:sticky;top:0}
+table.sheet input,table.sheet select{font:inherit;font-size:14px;padding:4px 6px;border:1px solid var(--line);border-radius:6px;max-width:140px}
+.st-접수{background:#F1F1F1}.st-입금대기{background:#FFF6CC}.st-입금확인{background:#E5F3D8}.st-발송완료{background:#DDEBFA}.st-후기요청{background:#EEE3F7}.st-완료{background:#fff}.st-취소{background:#fff;color:var(--red);text-decoration:line-through}
+.low{color:var(--red);font-weight:700}
+.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px;margin:8px 0 4px}
+.kpi{background:var(--ivory);border-radius:10px;padding:14px 16px}
+.kpi .n{font-size:24px;font-weight:700;color:var(--ink)}
+.kpi .l{font-size:13px;color:var(--muted)}
+.subtabs{display:flex;gap:6px;flex-wrap:wrap;margin:10px 0 14px}
+.subtabs button{background:var(--ivory);border:1px solid var(--line);border-radius:8px;padding:6px 14px;font-size:14px}
+.subtabs button.on{background:var(--green);color:#fff;border-color:var(--green)}
+
+.flow{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px;margin:14px 0}
+.step{background:var(--ivory);border-radius:10px;padding:14px;border-top:4px solid var(--green);font-size:15px}
+.step b{display:block;color:var(--red);font-size:13px}
+.step .tool{display:inline-block;margin-top:6px;font-size:12px;background:var(--paper);border:1px solid var(--line);border-radius:999px;padding:0 8px;color:var(--muted)}
+table.plain{border-collapse:collapse;width:100%;font-size:15px}
+table.plain th,table.plain td{border-bottom:1px solid var(--line);padding:8px 10px;text-align:left;vertical-align:top}
+table.plain th{background:var(--ivory)}
+.footer-note{max-width:966px;margin:0 auto;color:var(--muted);font-size:13px;text-align:center}
+
+@media (max-width:760px){
+  body{font-size:16px}
+  .blog-body{grid-template-columns:1fr;padding:20px 16px 30px}
+  .title-area{padding:22px 16px 0}
+  .brand h1{font-size:30px}
+  .slogan{font-size:18px}
+  .menu button{flex:1 1 33%;font-size:14px;padding:10px 4px}
+  .post{padding:20px 16px}
+  .card{padding:18px 16px}
+}
+</style>
+</head>
+<body>
+
+<div class="proto-bar" role="tablist">
+  <strong>🍎 그해사과 운영 시안</strong>
+  <button class="tab on" data-view="pc">블로그 · PC</button>
+  <button class="tab" data-view="mobile">블로그 · 모바일</button>
+  <button class="tab" data-view="order">주문서 체험</button>
+  <button class="tab" data-view="ledger">주문장부</button>
+  <button class="tab" data-view="flow">운영 흐름</button>
+</div>
+<div class="proto-note">디자인 시안입니다 · <mark>노란 표시</mark>는 아직 채워야 할 정보 · 색 상자는 실제 사진이 들어갈 자리 · 주문은 실제로 접수되지 않습니다</div>
+
+<!-- ===== PC ===== -->
+<section class="view on" id="view-pc"><div class="blog" id="pc-blog"></div></section>
+
+<!-- ===== 모바일 ===== -->
+<section class="view" id="view-mobile">
+  <div class="side-by">
+    <div class="phone"><div class="screen" id="m-screen"></div></div>
+    <div class="explain">
+      <h3>모바일은 따로 꾸밉니다</h3>
+      <p>네이버 블로그 모바일 화면에는 PC 타이틀 이미지와 사이드바 위젯이 <b>그대로 나오지 않아요.</b> 블로그 앱 → 내 블로그 → <b>홈 편집</b>에서 아래를 설정합니다.</p>
+      <ol>
+        <li>커버 이미지 1장 (과수원 사진 + 브랜드명)</li>
+        <li>소개 한 줄</li>
+        <li>대표 글: 지금의 판매 공지</li>
+        <li>카테고리 메뉴</li>
+      </ol>
+      <p>위젯이 안 보이기 때문에, 판매·주문 관련 글은 <b>본문 안에</b> 주문 링크와 카톡 문의 링크를 꼭 넣습니다. (초안에 이미 들어 있어요)</p>
+      <p class="hint">손님 대부분은 휴대폰으로 봅니다. 이 화면에서 3초 안에 "어디의 누가, 무엇을, 어떻게 파는지" 보이는지 확인해 주세요.</p>
+    </div>
+  </div>
+</section>
+
+<!-- ===== 주문서 ===== -->
+<section class="view" id="view-order">
+  <div class="form-wrap">
+    <div class="gform-head">
+      <h2>그해사과 주문서</h2>
+      <p style="margin:0">경북 안동 녹전면 가족 과수원 사과 산지 직송 주문서입니다. 작성하시면 주문번호와 입금 안내 문자를 보내드려요. 입금은 주문 후 24시간 안에 부탁드립니다.</p>
+      <p class="hint" style="margin:10px 0 0">※ 실제 운영에서는 이 문항 그대로 <b>구글 설문지</b>로 만듭니다. 여기서는 흐름 체험용이며 입력값은 이 브라우저 안에만 남습니다.</p>
+    </div>
+    <form id="order-form" novalidate>
+      <div class="q">
+        <label class="qt">개인정보 수집·이용 동의 <span class="req">*</span></label>
+        <div class="consent">
+          · 수집 항목: 주문자 이름·연락처, 받는 분 이름·연락처·주소<br>
+          · 목적: 주문 확인, 입금 안내, 상품 배송, 배송 관련 연락<br>
+          · 보관 기간: 발송 완료 후 <mark class="todo">○개월</mark>, 이후 삭제<br>
+          · 동의를 거부하실 수 있으나, 이 경우 주문이 어렵습니다.
+        </div>
+        <label class="check"><input type="checkbox" name="agree"> 위 내용에 동의합니다 (필수)</label>
+      </div>
+      <div class="q"><label class="qt">주문자 성함 <span class="req">*</span></label><input type="text" name="name" placeholder="입금자명과 같게 적어 주세요"></div>
+      <div class="q"><label class="qt">주문자 연락처 <span class="req">*</span></label><input type="tel" name="phone" placeholder="010-0000-0000"></div>
+      <div class="q">
+        <label class="qt">상품과 수량 <span class="req">*</span></label>
+        <div id="prod-rows"></div>
+        <div class="total" id="order-total">합계 0박스</div>
+      </div>
+      <div class="q">
+        <label class="qt">받는 분이 주문자와 같나요? <span class="req">*</span></label>
+        <label class="check"><input type="radio" name="same" value="yes" checked> 예</label>
+        <label class="check"><input type="radio" name="same" value="no"> 아니오 (선물로 보내기)</label>
+        <div id="recv-extra" style="display:none;margin-top:10px">
+          <input type="text" name="rname" placeholder="받는 분 성함" style="margin-bottom:8px">
+          <input type="tel" name="rphone" placeholder="받는 분 연락처">
+        </div>
+      </div>
+      <div class="q"><label class="qt">받는 분 주소 (우편번호 포함) <span class="req">*</span></label><textarea name="addr" placeholder="예) 04500 서울시 ○○구 ○○로 00, 000동 000호"></textarea></div>
+      <div class="q"><label class="qt">배송 요청사항</label><input type="text" name="memo" placeholder="예) 문 앞에 놓아 주세요"></div>
+      <div class="q"><label class="qt">선물 메시지 카드 <mark class="todo">가능 여부 확인 필요</mark></label><textarea name="card" placeholder="선물용일 때만 적어 주세요"></textarea></div>
+      <div class="q"><label class="check"><input type="checkbox" name="news"> 다음 판매 소식을 문자/카톡으로 받겠습니다 (선택)</label></div>
+      <div class="err" id="order-err"></div>
+      <button class="btn btn-red" type="submit">주문서 제출 (체험)</button>
+    </form>
+    <div id="order-done" style="display:none"></div>
+  </div>
+</section>
+
+<!-- ===== 주문장부 ===== -->
+<section class="view" id="view-ledger">
+  <div class="card">
+    <h2>주문장부 <small style="font-size:14px;color:var(--muted)">구글 스프레드시트 구조 미리보기</small></h2>
+    <p class="hint">실제로는 구글 설문지 응답이 쌓이는 스프레드시트에 아래 열을 더해서 씁니다. 여기서는 '주문서 체험'으로 넣은 주문이 표시됩니다. 상태를 바꿔 보면 손님에게 보낼 문자가 나와요.</p>
+    <div class="subtabs" id="ledger-tabs">
+      <button data-sub="orders" class="on">주문</button>
+      <button data-sub="stock">상품·재고</button>
+      <button data-sub="customers">손님</button>
+      <button data-sub="monthly">월별 정리</button>
+    </div>
+    <div id="ledger-body"></div>
+    <div style="margin-top:16px;display:flex;gap:8px;flex-wrap:wrap">
+      <button class="btn btn-line btn-sm" id="add-sample">예시 주문 3건 넣기</button>
+      <button class="btn btn-line btn-sm" id="reset-all">체험 데이터 모두 지우기</button>
+    </div>
+    <div id="msg-preview"></div>
+  </div>
+</section>
+
+<!-- ===== 운영 흐름 ===== -->
+<section class="view" id="view-flow">
+  <div class="card">
+    <h2>한 번의 판매가 흘러가는 길</h2>
+    <p class="hint">도구는 네 가지뿐이고 모두 무료입니다. 각 도구는 한 가지 일만 합니다.</p>
+    <div class="flow">
+      <div class="step"><b>1 · 보여주기</b>판매 공지 게시·상단 고정, 지인에게 1:1 공유<span class="tool">네이버 블로그</span></div>
+      <div class="step"><b>2 · 주문 받기</b>손님이 주문서 작성<span class="tool">구글 설문지</span></div>
+      <div class="step"><b>3 · 입금 안내</b>주문번호 부여 → 입금 안내 문자<span class="tool">스프레드시트 · 문자</span></div>
+      <div class="step"><b>4 · 확정</b>은행 앱으로 입금 확인 → 확정 문자<span class="tool">스프레드시트</span></div>
+      <div class="step"><b>5 · 발송</b>수확·선별·포장 → 송장 문자<span class="tool">택배 · 문자</span></div>
+      <div class="step"><b>6 · 후기·재구매</b>도착 2~3일 뒤 안부, 다음 판매 먼저 안내<span class="tool">카톡 채널</span></div>
+    </div>
+    <h3>이 시안을 실제로 옮기는 곳</h3>
+    <table class="plain">
+      <tr><th>시안 화면</th><th>실제로 만드는 곳</th><th>누가</th></tr>
+      <tr><td>블로그 · PC 타이틀·메뉴</td><td>네이버 블로그 관리 → 꾸미기 설정 → 세부 디자인(리모콘), 상단 메뉴 설정</td><td>사람이 직접 (이미지는 Claude가 제작 가능)</td></tr>
+      <tr><td>블로그 · 모바일</td><td>네이버 블로그 앱 → 홈 편집</td><td>사람이 직접</td></tr>
+      <tr><td>게시글 5편</td><td>블로그 글쓰기에 붙여넣기 (노란 칸을 채운 뒤)</td><td>사람이 직접</td></tr>
+      <tr><td>주문서 체험</td><td>구글 설문지 — 같은 문항으로 생성, 응답을 스프레드시트에 연결</td><td>사람이 직접 또는 함께</td></tr>
+      <tr><td>주문장부</td><td>구글 스프레드시트 — 탭 4개(주문·상품재고·손님·월별)</td><td>사람이 직접 또는 함께</td></tr>
+    </table>
+    <h3>게시 전에 끝내야 할 것</h3>
+    <ul>
+      <li><b>질문지</b>(질문지_초안완성용.md) 채우기 → 초안 5편 완성</li>
+      <li>세무서·군청에 <b>사업자등록·통신판매업 신고</b> 필요 여부 확인</li>
+      <li>'주문·배송 안내' 글을 <b>판매 공지보다 먼저</b> 게시</li>
+      <li>구글 설문지로 <b>테스트 주문 2건</b> → 시트에 잘 쌓이는지 확인 후 삭제</li>
+    </ul>
+  </div>
+  <p class="footer-note">그해사과(가칭) · 경북 안동 녹전면 가족 과수원 · 디자인 시안 (실제 사진·가격·계좌 등은 확정 전)</p>
+</section>
+
+<!--POSTS-->
+
+<script>
+(function(){
+'use strict';
+
+/* ---------- 작은 도구 ---------- */
+const $ = (s, r=document) => r.querySelector(s);
+const $$ = (s, r=document) => [...r.querySelectorAll(s)];
+const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const tHtml = t => esc(t).replace(/\{([^{}]+)\}/g,'<mark class="todo">$1</mark>');
+const won = n => n.toLocaleString('ko-KR') + '원';
+const store = {
+  get(k, d){ try{ const v = localStorage.getItem('gh-'+k); return v ? JSON.parse(v) : d; }catch(e){ return d; } },
+  set(k, v){ try{ localStorage.setItem('gh-'+k, JSON.stringify(v)); }catch(e){} }
+};
+
+/* ---------- 로고 ---------- */
+function logo(size){
+  return `<svg width="${size}" height="${size}" viewBox="0 0 64 64" aria-hidden="true">
+    <path d="M32 18c-4-4-14-5-19 2-6 8-3 22 4 30 4 5 9 8 15 5 6 3 11 0 15-5 7-8 10-22 4-30-5-7-15-6-19-2z" fill="#B8282E"/>
+    <path d="M32 18c0-5 1-9 4-12" stroke="#3A2E26" stroke-width="3" fill="none" stroke-linecap="round"/>
+    <path d="M35 12c4-6 12-7 16-5-2 6-9 9-16 5z" fill="#4F6B3A"/>
+  </svg>`;
+}
+
+/* ---------- 게시글 불러오기 ---------- */
+const CATS = [
+  {id:'story',  name:'우리 과수원 이야기'},
+  {id:'notice', name:'판매 공지'},
+  {id:'order',  name:'사과 주문'},
+  {id:'diary',  name:'과수원 일기'},
+  {id:'review', name:'구매 후기'},
+  {id:'guide',  name:'주문·배송 안내'}
+];
+const EMPTY = {
+  order:'상품 소개 글은 품종·가격이 정해지면 상품별로 1개씩 씁니다.',
+  diary:'과수원 일기는 주 1~2회, 사진 5~10장과 짧은 글로 씁니다.',
+  review:'구매 후기는 첫 판매 뒤 손님 동의를 받고 원문 그대로 올립니다.'
+};
+function catOf(file){
+  if(/_0[123]_/.test(file)) return 'story';
+  if(/판매공지/.test(file)) return 'notice';
+  if(/주문배송/.test(file)) return 'guide';
+  return 'story';
+}
+const POSTS = $$('script[type="text/markdown"]').map((el, i) => {
+  const md = el.textContent.replace(/\r/g,'');
+  const file = el.dataset.file;
+  const t = md.match(/## 제목 후보\s*\n1\.\s*(.+)/);
+  const bodyStart = md.indexOf('## 본문');
+  const tagIdx = md.indexOf('## 태그 후보');
+  let body = bodyStart >= 0 ? md.slice(bodyStart + 6, tagIdx > 0 ? tagIdx : undefined) : md;
+  body = body.replace(/\n-{3,}\s*$/,'').trim();
+  const notes = (bodyStart >= 0 ? md.slice(0, bodyStart) : '') + '\n\n' + (tagIdx > 0 ? md.slice(tagIdx) : '');
+  return { id:'p'+i, file, cat:catOf(file), title: t ? t[1].trim() : file, body, notes };
+});
+
+function mdToHtml(md){
+  let h = (window.marked ? marked.parse(md) : '<pre>'+esc(md)+'</pre>');
+  let k = 0;
+  h = h.replace(/<p>\s*\[사진\d*:\s*([^\]]+)\]\s*<\/p>/g, (m, d) => `<div class="photo ph${(k++ % 4)+1}">📷 사진 자리<br>${d}</div>`);
+  h = h.replace(/\[확인 필요([^\]]*)\]/g, (m, d) => `<mark class="todo">확인 필요${d}</mark>`);
+  h = h.replace(/\[([^\[\]<>]*링크[^\[\]<>]*)\]/g, (m, d) => {
+    const isOrder = /주문하기|설문지/.test(d);
+    return `<span class="linkchip${isOrder?' order':''}" data-go="${isOrder?'order':''}" title="실제 글에서는 링크가 걸립니다">🔗 ${d}</span>`;
+  });
+  return h;
+}
+
+/* ---------- 블로그 화면 (PC·모바일 공통) ---------- */
+function makeBlog(root, mobile){
+  let state = {view:'home'};
+  const go = s => { state = s; draw(); (mobile ? root : window).scrollTo({top:0}); };
+
+  function listHtml(posts){
+    if(!posts.length) return '';
+    return `<ul class="post-list">${posts.map((p,i)=>`
+      <li><button data-post="${p.id}">
+        <span class="thumb ph${(i%4)+1}"></span>
+        <span><span class="c">${esc(CATS.find(c=>c.id===p.cat).name)}</span><br><span class="t">${tHtml(p.title)}</span></span>
+      </button></li>`).join('')}</ul>`;
+  }
+  function homeHtml(){
+    const notice = POSTS.find(p=>p.cat==='notice');
+    const pinned = notice ? `<div class="pinned"><span class="label">공지</span><button data-post="${notice.id}">${tHtml(notice.title)}</button></div>` : '';
+    return `${pinned}<h3 class="section-h">과수원에서 보내는 소식 <small>FARM NEWS</small></h3>${listHtml(POSTS)}`;
+  }
+  function catHtml(cid){
+    const c = CATS.find(x=>x.id===cid);
+    const ps = POSTS.filter(p=>p.cat===cid);
+    return `<button class="back" data-home>← 홈으로</button><h3 class="section-h">${esc(c.name)}</h3>` +
+      (ps.length ? listHtml(ps) : `<div class="empty">아직 글이 없어요.<br>${esc(EMPTY[cid]||'')}</div>`);
+  }
+  function postHtml(id){
+    const p = POSTS.find(x=>x.id===id);
+    const c = CATS.find(x=>x.id===p.cat);
+    return `<button class="back" data-home>← 홈으로</button>
+      <article class="post">
+        <div class="crumb">${esc(c.name)}</div>
+        <h2 class="ptitle">${tHtml(p.title)}</h2>
+        <div class="meta">그해사과 농부 · 초안 (게시 전)</div>
+        <div class="body">${mdToHtml(p.body)}</div>
+        <button class="notes-toggle" data-notes>✏️ 초안 메모 보기 (제목 후보 · 태그 · 확인할 것)</button>
+        <div class="notes">${mdToHtml(p.notes)}</div>
+      </article>`;
+  }
+  function content(){
+    if(state.view==='post') return postHtml(state.id);
+    if(state.view==='cat') return catHtml(state.id);
+    return homeHtml();
+  }
+  function counts(){
+    return CATS.map(c=>`<li><button data-cat="${c.id}">${esc(c.name)} <span class="count">(${POSTS.filter(p=>p.cat===c.id).length})</span></button></li>`).join('');
+  }
+
+  function draw(){
+    if(!mobile){
+      root.innerHTML = `
+        <header class="title-area">
+          <div class="brand">${logo(58)}<div><h1>그해사과</h1><div class="en">ANDONG NOKJEON FAMILY FARM</div></div></div>
+          <p class="slogan">내 어린 시절이 익어가는 곳</p>
+          <p class="sub">경북 안동 녹전면, 가족이 키운 사과를 당신의 식탁에 전합니다.</p>
+          <div class="hero-photo photo ph1">📷 사진 자리 — 과수원 전경 (타이틀 이미지 · 가로 약 966px)</div>
+          <nav class="menu">${CATS.map(c=>`<button data-cat="${c.id}" class="${state.view==='cat'&&state.id===c.id?'on':''}">${esc(c.name)}</button>`).join('')}</nav>
+        </header>
+        <div class="blog-body">
+          <main>${content()}</main>
+          <aside class="side">
+            <button class="widget w-order" data-go="order">🍎 사과 주문하기<br><small style="font-weight:400">판매 기간에만 열려요</small></button>
+            <button class="widget w-kakao" data-kakao>💬 카카오톡 문의</button>
+            <button class="widget w-neighbor" data-neighbor>＋ 이웃 추가하고<br>판매 소식 받기</button>
+            <h4>카테고리</h4><ul>${counts()}</ul>
+          </aside>
+        </div>`;
+    } else {
+      const notice = POSTS.find(p=>p.cat==='notice');
+      root.innerHTML = `
+        <div class="m-top"><span>blog.naver.com</span><span>☰</span></div>` +
+        (state.view==='home' ? `
+        <div class="m-cover ph1"><h1>그해사과</h1><p>내 어린 시절이 익어가는 곳 · 안동 녹전 가족 과수원</p></div>
+        <div class="m-pad">
+          <p class="m-intro">경북 안동 녹전면, 가족이 키운 사과를 당신의 식탁에 전합니다.</p>
+          <div class="m-btns">
+            <button class="btn-red" style="background:var(--red);color:#fff" data-go="order">🍎 주문하기</button>
+            <button style="background:#FEE500;color:#3A1D1D" data-kakao>💬 카톡 문의</button>
+          </div>
+          ${notice ? `<div class="pinned" style="margin-top:14px"><span class="label">대표 글</span><button data-post="${notice.id}" style="font-size:16px">${tHtml(notice.title)}</button></div>` : ''}
+          <div class="m-cats">${CATS.map(c=>`<button data-cat="${c.id}">${esc(c.name)}</button>`).join('')}</div>
+          <h3 class="section-h" style="font-size:18px">최근 글</h3>${listHtml(POSTS)}
+        </div>` : `<div class="m-pad" style="padding:12px 0">${content()}</div>`);
+      if(state.view!=='home'){ $$('.back', root).forEach(b=>b.style.marginLeft='16px'); $$('.section-h,.empty', root).forEach(b=>b.style.margin='0 16px 12px'); $$('.post-list', root).forEach(b=>b.style.padding='0 16px'); }
+    }
+  }
+
+  root.addEventListener('click', e => {
+    const b = e.target.closest('button,[data-go]');
+    if(!b) return;
+    if(b.dataset.post) go({view:'post', id:b.dataset.post});
+    else if(b.dataset.cat) go({view:'cat', id:b.dataset.cat});
+    else if('home' in b.dataset) go({view:'home'});
+    else if('notes' in b.dataset) b.nextElementSibling.classList.toggle('on');
+    else if(b.dataset.go === 'order') showView('order');
+    else if('kakao' in b.dataset) toast('실제 블로그에서는 카카오톡 채널 채팅으로 연결됩니다.');
+    else if('neighbor' in b.dataset) toast('실제 블로그에서는 네이버 이웃 추가 버튼이 동작합니다.');
+  });
+  draw();
+}
+
+/* ---------- 탭 전환 ---------- */
+function showView(v){
+  $$('.proto-bar .tab').forEach(t=>t.classList.toggle('on', t.dataset.view===v));
+  $$('.view').forEach(s=>s.classList.toggle('on', s.id==='view-'+v));
+  if(v==='ledger') drawLedger();
+  window.scrollTo({top:0});
+}
+$$('.proto-bar .tab').forEach(t=>t.addEventListener('click',()=>showView(t.dataset.view)));
+
+let toastEl;
+function toast(msg){
+  if(!toastEl){ toastEl = document.createElement('div'); toastEl.style.cssText='position:fixed;left:50%;bottom:24px;transform:translateX(-50%);background:#3A2E26;color:#fff;padding:12px 18px;border-radius:10px;font-size:15px;z-index:99;max-width:90vw;box-shadow:0 4px 16px rgba(0,0,0,.25)'; document.body.appendChild(toastEl); }
+  toastEl.textContent = msg; toastEl.style.display='block';
+  clearTimeout(toastEl._t); toastEl._t = setTimeout(()=>toastEl.style.display='none', 2600);
+}
+
+/* ---------- 데이터 (체험용, 이 브라우저에만 저장) ---------- */
+const DEFAULT_PRODUCTS = [
+  {id:'home', name:'가정용', spec:'5kg · ○~○과', price:0, stock:20},
+  {id:'gift', name:'선물용', spec:'5kg · ○~○과', price:0, stock:10}
+];
+let products = store.get('products', DEFAULT_PRODUCTS);
+let orders = store.get('orders', []);
+const STATUSES = ['접수','입금대기','입금확인','발송완료','후기요청','완료','취소'];
+const save = () => { store.set('products', products); store.set('orders', orders); };
+
+const boxesOf = o => Object.values(o.items).reduce((a,b)=>a+b,0);
+const amountOf = o => products.reduce((s,p)=>s + (o.items[p.id]||0) * (p.price||0), 0);
+const priceKnown = () => products.every(p=>p.price>0);
+const soldOf = pid => orders.filter(o=>o.status!=='취소').reduce((s,o)=>s+(o.items[pid]||0),0);
+const leftOf = p => p.stock - soldOf(p.id);
+function newOrderNo(d){
+  const ymd = d.toISOString().slice(2,10).replace(/-/g,'');
+  const n = orders.filter(o=>o.no.startsWith(ymd)).length + 1;
+  return ymd + '-' + String(n).padStart(2,'0');
+}
+
+/* ---------- 주문서 ---------- */
+function drawProdRows(){
+  $('#prod-rows').innerHTML = products.map(p=>{
+    const left = Math.max(0, leftOf(p));
+    const opts = Array.from({length: Math.min(left,5)+1}, (_,i)=>`<option value="${i}">${i}박스</option>`).join('');
+    return `<div class="prod-row">
+      <div><div class="pn">${esc(p.name)} <span class="ps">${esc(p.spec)}</span></div>
+      <div class="ps">${p.price>0 ? won(p.price)+' (택배비 포함)' : '<mark class="todo">가격 미정</mark>'} · 남은 수량 ${left}박스</div></div>
+      ${left>0 ? `<select name="q-${p.id}">${opts}</select>` : '<b style="color:var(--red)">마감</b>'}
+    </div>`;
+  }).join('');
+  updateTotal();
+}
+function readItems(){
+  const f = $('#order-form'); const items = {};
+  products.forEach(p=>{ const s = f.elements['q-'+p.id]; items[p.id] = s ? +s.value : 0; });
+  return items;
+}
+function updateTotal(){
+  const items = readItems(); const o = {items};
+  const b = boxesOf(o);
+  $('#order-total').innerHTML = `합계 ${b}박스` + (b ? (priceKnown() ? ` · ${won(amountOf(o))}` : ` · <mark class="todo">가격 확정 후 계산</mark>`) : '');
+}
+$('#order-form').addEventListener('change', e=>{
+  if(e.target.name==='same') $('#recv-extra').style.display = e.target.value==='no' ? 'block' : 'none';
+  updateTotal();
+});
+$('#order-form').addEventListener('submit', e=>{
+  e.preventDefault();
+  const f = e.target; const v = n => (f.elements[n].value||'').trim();
+  const items = readItems(); const err = $('#order-err');
+  const same = f.elements['same'].value === 'yes';
+  if(!f.elements['agree'].checked) return err.textContent = '개인정보 수집·이용에 동의해 주세요.';
+  if(!v('name')) return err.textContent = '주문자 성함을 적어 주세요.';
+  if(!/^01[0-9]-?\d{3,4}-?\d{4}$/.test(v('phone'))) return err.textContent = '연락처를 010-0000-0000 형식으로 적어 주세요.';
+  if(!boxesOf({items})) return err.textContent = '상품을 1박스 이상 골라 주세요.';
+  if(!same && !v('rname')) return err.textContent = '받는 분 성함을 적어 주세요.';
+  if(v('addr').length < 8) return err.textContent = '주소를 우편번호와 함께 자세히 적어 주세요.';
+  err.textContent = '';
+  const now = new Date();
+  const o = {
+    no:newOrderNo(now), date:now.toISOString().slice(0,10), name:v('name'), phone:v('phone'),
+    rname: same ? v('name') : v('rname'), rphone: same ? v('phone') : v('rphone'),
+    addr:v('addr'), memo:v('memo'), card:v('card'), news:f.elements['news'].checked,
+    items, status:'접수', paid:'', shipped:'', invoice:'', sample:false
+  };
+  orders.push(o); save();
+  f.style.display='none';
+  $('#order-done').style.display='block';
+  $('#order-done').innerHTML = `
+    <div class="gform-head"><h2>주문이 접수되었습니다</h2>
+      <p style="margin:0">손님 화면에는 이 안내가 보이고, 판매자는 아래 문자를 보냅니다.</p></div>
+    <div class="q"><b>판매자가 보낼 입금 안내 문자 (주문번호 ${esc(o.no)})</b>${smsHtml(o,'입금대기')}
+      <p class="hint">이 주문은 '주문장부' 탭에 들어갔어요. 상태를 바꿔 가며 흐름을 확인해 보세요.</p>
+      <div style="display:flex;gap:8px;flex-wrap:wrap">
+        <button class="btn btn-green" id="to-ledger">주문장부 보기</button>
+        <button class="btn btn-line" id="again">한 번 더 주문해 보기</button>
+      </div></div>`;
+  $('#to-ledger').onclick = ()=>showView('ledger');
+  $('#again').onclick = ()=>{ f.reset(); $('#recv-extra').style.display='none'; f.style.display='block'; $('#order-done').style.display='none'; drawProdRows(); window.scrollTo({top:0}); };
+});
+
+/* ---------- 문자 양식 ---------- */
+function itemText(o){ return products.filter(p=>o.items[p.id]).map(p=>`${p.name} ${o.items[p.id]}박스`).join(', '); }
+function amountText(o){ return priceKnown() ? won(amountOf(o)) : '[가격 확정 후]'; }
+const MSG = {
+  '입금대기': o => `[그해사과] ${o.name}님, 주문 감사합니다 🍎\n주문번호: ${o.no}\n상품: ${itemText(o)}\n금액: ${amountText(o)} (택배비 포함)\n입금계좌: [은행] [계좌번호] ([예금주])\n입금기한: 주문 후 24시간 안\n※ 입금자명은 주문자 성함으로 부탁드립니다.`,
+  '입금확인': o => `[그해사과] ${o.name}님, 입금 확인되었습니다. 주문이 확정되었어요.\n[발송 예정일]에 수확·선별해서 보내드리겠습니다.`,
+  '발송완료': o => `[그해사과] ${o.name}님, 오늘 사과를 보냈습니다.\n[택배사] 송장번호 ${o.invoice || '[송장번호]'}\n받으시면 바로 상자를 열어 서늘한 곳(또는 냉장)에 보관해 주세요.\n혹시 상한 사과가 있으면 사진과 함께 알려주세요.`,
+  '후기요청': o => `[그해사과] ${o.name}님, 사과는 잘 받으셨나요?\n혹시 상한 것이나 불편한 점이 있으면 편하게 말씀해 주세요. 바로 챙겨드릴게요.\n드셔보시고 괜찮으셨다면 짧은 한 줄 후기도 큰 힘이 됩니다 🍎`,
+  '취소': o => `[그해사과] ${o.name}님, ${o.no} 주문 입금이 확인되지 않아 주문이 취소되었습니다.\n다시 주문을 원하시면 언제든 말씀해 주세요.`
+};
+function smsHtml(o, st){
+  const f = MSG[st]; if(!f) return '';
+  return `<div class="sms"><div class="from">문자 → ${esc(o.phone)}</div><div class="bubble">${esc(f(o)).replace(/\[([^\]]+)\]/g,'<mark class="todo">[$1]</mark>')}</div></div>`;
+}
+
+/* ---------- 주문장부 ---------- */
+let sub = 'orders';
+$('#ledger-tabs').addEventListener('click', e=>{
+  const b = e.target.closest('button'); if(!b) return;
+  sub = b.dataset.sub;
+  $$('#ledger-tabs button').forEach(x=>x.classList.toggle('on', x===b));
+  $('#msg-preview').innerHTML=''; drawLedger();
+});
+function drawLedger(){
+  const el = $('#ledger-body');
+  if(sub==='orders'){
+    if(!orders.length){ el.innerHTML = `<div class="empty">아직 주문이 없어요. '주문서 체험' 탭에서 주문하거나 아래 <b>예시 주문 3건 넣기</b>를 눌러 보세요.</div>`; return; }
+    el.innerHTML = `<div class="table-wrap"><table class="sheet"><thead><tr>
+      <th>주문번호</th><th>주문일</th><th>주문자</th><th>연락처</th><th>받는 분</th><th>상품</th><th>박스</th><th>금액</th><th>상태</th><th>입금확인일</th><th>송장번호</th><th>문자</th></tr></thead><tbody>
+      ${orders.map((o,i)=>`<tr class="st-${o.status}">
+        <td><b>${esc(o.no)}</b>${o.sample?' <small style="color:var(--muted)">(예시)</small>':''}</td>
+        <td>${esc(o.date)}</td><td>${esc(o.name)}</td><td>${esc(o.phone)}</td>
+        <td title="${esc(o.addr)}">${esc(o.rname)}</td>
+        <td>${esc(itemText(o))}</td><td>${boxesOf(o)}</td>
+        <td>${priceKnown()?won(amountOf(o)):'<mark class="todo">미정</mark>'}</td>
+        <td><select data-i="${i}" data-f="status">${STATUSES.map(s=>`<option ${s===o.status?'selected':''}>${s}</option>`).join('')}</select></td>
+        <td>${esc(o.paid)}</td>
+        <td><input data-i="${i}" data-f="invoice" value="${esc(o.invoice)}" placeholder="발송 시 입력"></td>
+        <td><button class="btn btn-line btn-sm" data-msg="${i}">보기</button></td>
+      </tr>`).join('')}</tbody></table></div>
+      <p class="hint" style="margin-top:8px">상태 순서: 접수 → 입금대기 → 입금확인 → 발송완료 → 후기요청 → 완료 (+ 취소). 색은 시트의 '조건부 서식'으로 똑같이 만들 수 있어요.</p>`;
+  } else if(sub==='stock'){
+    el.innerHTML = `<p class="hint">가격·수량을 직접 고쳐 보세요. 주문서와 금액 계산에 바로 반영됩니다. <mark class="todo">지금 값은 임시 값</mark>이에요.</p>
+      <div class="table-wrap"><table class="sheet" style="min-width:600px"><thead><tr><th>상품</th><th>규격</th><th>가격 (택배비 포함)</th><th>준비 수량</th><th>판매 수량</th><th>남은 수량</th></tr></thead><tbody>
+      ${products.map((p,i)=>{ const left = leftOf(p); return `<tr>
+        <td><b>${esc(p.name)}</b></td>
+        <td><input data-p="${i}" data-f="spec" value="${esc(p.spec)}"></td>
+        <td><input data-p="${i}" data-f="price" type="number" min="0" step="1000" value="${p.price||''}" placeholder="미정"></td>
+        <td><input data-p="${i}" data-f="stock" type="number" min="0" value="${p.stock}" style="width:80px"></td>
+        <td>${soldOf(p.id)}</td>
+        <td class="${left<=3?'low':''}">${left}${left<=3?' ⚠ 공지 수량 갱신':''}${left<=0?' · 주문서 마감':''}</td></tr>`; }).join('')}
+      </tbody></table></div>
+      <p class="hint" style="margin-top:8px">남은 수량이 3박스 이하가 되면 빨간색으로 바뀌어요. 그때 블로그 판매 공지의 남은 수량 줄도 함께 고칩니다.</p>`;
+  } else if(sub==='customers'){
+    const list = orders.filter(o=>o.news && o.status!=='취소');
+    el.innerHTML = `<p class="hint">'다음 판매 소식 받기'에 <b>동의한 손님만</b> 이 탭으로 옮깁니다. 그만 받겠다고 하시면 바로 지웁니다.</p>` +
+      (list.length ? `<div class="table-wrap"><table class="sheet" style="min-width:560px"><thead><tr><th>이름</th><th>연락처</th><th>첫 구매일</th><th>구매 상품</th><th>소식 수신</th></tr></thead><tbody>
+      ${list.map(o=>`<tr><td>${esc(o.name)}</td><td>${esc(o.phone)}</td><td>${esc(o.date)}</td><td>${esc(itemText(o))}</td><td>동의</td></tr>`).join('')}</tbody></table></div>`
+      : `<div class="empty">소식 받기에 동의한 손님이 아직 없어요.</div>`);
+  } else {
+    const live = orders.filter(o=>o.status!=='취소');
+    const boxes = live.reduce((s,o)=>s+boxesOf(o),0);
+    const repeatable = live.filter(o=>o.news).length;
+    el.innerHTML = `<div class="kpis">
+      <div class="kpi"><div class="n">${live.length}건</div><div class="l">주문 (취소 제외)</div></div>
+      <div class="kpi"><div class="n">${boxes}박스</div><div class="l">판매 박스</div></div>
+      <div class="kpi"><div class="n">${priceKnown()?won(live.reduce((s,o)=>s+amountOf(o),0)):'—'}</div><div class="l">매출 ${priceKnown()?'':'(가격 확정 후)'}</div></div>
+      <div class="kpi"><div class="n">${repeatable}명</div><div class="l">다음 판매 소식 동의</div></div>
+      </div>
+      <h3 style="font-size:17px">상품별</h3>
+      <table class="plain">${products.map(p=>`<tr><td>${esc(p.name)}</td><td>${soldOf(p.id)}박스</td><td>${boxes?Math.round(soldOf(p.id)/boxes*100):0}%</td></tr>`).join('')}</table>
+      <p class="hint" style="margin-top:12px">판매가 끝나면 이 숫자에 택배비·포장비를 더해 '판매 회고'(direct-sales 스킬 7장)를 씁니다. 1단계에서는 판매 끝날 때 한 번만 정리해도 충분해요.</p>`;
+  }
+}
+$('#ledger-body').addEventListener('change', e=>{
+  const t = e.target;
+  if(t.dataset.i !== undefined){
+    const o = orders[+t.dataset.i];
+    if(t.dataset.f==='status'){
+      o.status = t.value;
+      if(t.value==='입금확인' && !o.paid) o.paid = new Date().toISOString().slice(0,10);
+      save(); drawLedger(); showMsg(+t.dataset.i);
+    } else { o[t.dataset.f] = t.value.trim(); save(); }
+  } else if(t.dataset.p !== undefined){
+    const p = products[+t.dataset.p];
+    p[t.dataset.f] = t.dataset.f==='spec' ? t.value : Math.max(0, +t.value||0);
+    save(); drawLedger(); drawProdRows();
+  }
+});
+$('#ledger-body').addEventListener('click', e=>{
+  const b = e.target.closest('[data-msg]'); if(b) showMsg(+b.dataset.msg);
+});
+function showMsg(i){
+  const o = orders[i];
+  const st = o.status==='접수' ? '입금대기' : o.status;
+  const html = smsHtml(o, st);
+  $('#msg-preview').innerHTML = `<h3>${esc(o.no)} · ${esc(o.name)}님께 보낼 문자 (${esc(st)})</h3>` +
+    (html || '<p class="hint">이 상태에서는 보낼 문자가 없어요.</p>');
+  $('#msg-preview').scrollIntoView({behavior:'smooth', block:'nearest'});
+}
+$('#add-sample').onclick = ()=>{
+  const d = new Date().toISOString().slice(0,10);
+  const mk = (name, phone, items, status, news) => { const o = {no:newOrderNo(new Date()), date:d, name, phone, rname:name, rphone:phone, addr:'(예시 주소)', memo:'', card:'', news, items, status, paid: status==='접수'||status==='입금대기'?'':d, shipped:'', invoice:'', sample:true}; orders.push(o); };
+  mk('예시손님A','010-0000-0001',{home:1,gift:0},'입금대기',true);
+  mk('예시손님B','010-0000-0002',{home:0,gift:2},'입금확인',false);
+  mk('예시손님C','010-0000-0003',{home:2,gift:1},'발송완료',true);
+  save(); drawLedger(); drawProdRows();
+};
+$('#reset-all').onclick = ()=>{
+  orders = []; products = JSON.parse(JSON.stringify(DEFAULT_PRODUCTS));
+  save(); $('#msg-preview').innerHTML=''; drawLedger(); drawProdRows(); toast('체험 데이터를 모두 지웠어요.');
+};
+
+/* ---------- 시작 ---------- */
+makeBlog($('#pc-blog'), false);
+makeBlog($('#m-screen'), true);
+drawProdRows();
+})();
+</script>
+</body>
+</html>

@@ -1,0 +1,1255 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>그해사과 운영 시안</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;700&family=Noto+Serif+KR:wght@500;700&display=swap">
+<script src="https://cdnjs.cloudflare.com/ajax/libs/marked/12.0.2/marked.min.js"></script>
+<style>
+:root{
+  --ivory:#FAF6EE; --paper:#FFFFFF; --red:#B8282E; --red-soft:#F6E3E1;
+  --green:#4F6B3A; --green-soft:#E7EDDF; --ink:#3A2E26; --muted:#7A6B5F;
+  --line:#E6DCCB; --todo:#FFF1B8; --todo-ink:#7A5A00; --shadow:0 2px 10px rgba(58,46,38,.08);
+}
+*{box-sizing:border-box}
+html,body{margin:0}
+body{background:#EFE8DA;color:var(--ink);font-family:"Noto Sans KR",system-ui,sans-serif;font-size:17px;line-height:1.75}
+a{color:var(--green)}
+button{font:inherit;cursor:pointer}
+.serif{font-family:"Noto Serif KR",serif}
+
+/* ---------- 시안 상단 바 ---------- */
+.proto-bar{position:sticky;top:0;z-index:50;background:var(--ink);color:#fff;padding:10px 16px;display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.proto-bar strong{margin-right:8px;font-size:15px}
+.proto-bar .tab{background:transparent;border:1px solid rgba(255,255,255,.35);color:#fff;border-radius:999px;padding:6px 14px;font-size:14px}
+.proto-bar .tab.on{background:#fff;color:var(--ink);border-color:#fff;font-weight:700}
+.proto-note{background:var(--todo);color:var(--todo-ink);font-size:14px;padding:8px 16px;text-align:center}
+.proto-note mark{background:transparent;font-weight:700;color:inherit}
+.view{display:none;padding:24px 16px 60px}
+.view.on{display:block}
+
+/* ---------- 블로그 공통 ---------- */
+.blog{max-width:966px;margin:0 auto;background:var(--ivory);box-shadow:var(--shadow)}
+.title-area{position:relative;padding:34px 36px 0;background:linear-gradient(180deg,#F3EADB 0%,var(--ivory) 100%);border-bottom:1px solid var(--line)}
+.brand{display:flex;align-items:center;gap:14px}
+.brand svg{flex:none}
+.brand h1{margin:0;font-family:"Noto Serif KR",serif;font-size:38px;color:var(--red);letter-spacing:2px;line-height:1.2}
+.brand .en{font-size:12px;letter-spacing:3px;color:var(--green);font-weight:700}
+.slogan{font-family:"Noto Serif KR",serif;font-size:22px;margin:18px 0 4px}
+.sub{color:var(--muted);font-size:15px;margin:0 0 18px}
+.hero-photo{height:150px;border-radius:10px;margin-bottom:18px}
+.menu{display:flex;flex-wrap:wrap;border-top:1px solid var(--line)}
+.menu button{flex:1 1 auto;background:none;border:0;padding:14px 10px;font-size:16px;font-weight:700;color:var(--green);border-bottom:3px solid transparent}
+.menu button:hover,.menu button.on{color:var(--red);border-bottom-color:var(--red)}
+.blog-body{display:grid;grid-template-columns:1fr 200px;gap:28px;padding:28px 36px 40px}
+.side .widget{display:block;width:100%;border:0;border-radius:10px;padding:16px 12px;margin-bottom:12px;text-align:center;font-weight:700;font-size:16px;line-height:1.4}
+.w-order{background:var(--red);color:#fff}
+.w-kakao{background:#FEE500;color:#3A1D1D}
+.w-neighbor{background:var(--paper);color:var(--green);border:1px solid var(--line)!important}
+.side h4{margin:20px 0 8px;font-size:14px;color:var(--muted)}
+.side ul{list-style:none;margin:0;padding:0}
+.side li button{background:none;border:0;padding:5px 0;color:var(--ink);font-size:15px;text-align:left}
+.side li button:hover{color:var(--red)}
+.side .count{color:var(--muted);font-size:13px}
+
+.pinned{background:var(--paper);border:2px solid var(--red);border-radius:10px;padding:16px 18px;margin-bottom:22px}
+.pinned .label{display:inline-block;background:var(--red);color:#fff;font-size:13px;font-weight:700;border-radius:4px;padding:1px 8px;margin-right:8px}
+.pinned button{background:none;border:0;padding:0;font-size:18px;font-weight:700;color:var(--ink);text-align:left}
+.section-h{font-family:"Noto Serif KR",serif;font-size:20px;margin:0 0 12px;display:flex;align-items:baseline;gap:10px}
+.section-h small{font-family:"Noto Sans KR";font-size:12px;letter-spacing:2px;color:var(--green)}
+.post-list{list-style:none;margin:0;padding:0}
+.post-list li{border-bottom:1px solid var(--line)}
+.post-list button{display:flex;gap:14px;align-items:center;width:100%;background:none;border:0;padding:14px 0;text-align:left;color:var(--ink)}
+.thumb{flex:none;width:84px;height:84px;border-radius:8px}
+.post-list .t{font-weight:700;font-size:17px;line-height:1.45}
+.post-list .c{font-size:13px;color:var(--green);font-weight:700}
+.empty{background:var(--paper);border:1px dashed var(--line);border-radius:10px;padding:26px;text-align:center;color:var(--muted)}
+
+.post{background:var(--paper);border-radius:10px;padding:28px 30px}
+.post .crumb{font-size:14px;color:var(--green);font-weight:700}
+.post h2.ptitle{font-family:"Noto Serif KR",serif;font-size:26px;line-height:1.45;margin:6px 0 4px}
+.post .meta{font-size:13px;color:var(--muted);border-bottom:1px solid var(--line);padding-bottom:14px;margin-bottom:18px}
+.post .body h3{font-family:"Noto Serif KR",serif;font-size:20px;margin:28px 0 8px;color:var(--ink)}
+.post .body table{border-collapse:collapse;width:100%;margin:12px 0;font-size:15px;display:block;overflow-x:auto}
+.post .body th,.post .body td{border:1px solid var(--line);padding:8px 10px;text-align:left;vertical-align:top}
+.post .body th{background:var(--green-soft)}
+.post .body blockquote{margin:12px 0;padding:10px 16px;background:var(--ivory);border-left:4px solid var(--green)}
+.post .body hr{border:0;border-top:1px solid var(--line);margin:26px 0}
+.post .body pre{background:var(--ivory);padding:12px;border-radius:8px;white-space:pre-wrap;font-size:14px}
+.post .body code{font-size:14px}
+mark.todo{background:var(--todo);color:var(--todo-ink);border-radius:4px;padding:1px 5px;font-size:.92em}
+.photo{display:flex;align-items:center;justify-content:center;min-height:170px;margin:14px 0;border-radius:10px;color:#fff;font-weight:700;font-size:15px;text-align:center;padding:16px;text-shadow:0 1px 3px rgba(0,0,0,.35)}
+.linkchip{display:inline-block;background:var(--green-soft);color:var(--green);border:1px solid #C9D6BA;border-radius:6px;padding:0 8px;font-weight:700;font-size:.92em;cursor:pointer}
+.linkchip.order{background:var(--red-soft);color:var(--red);border-color:#E9BDB9}
+.notes-toggle{margin-top:26px;background:var(--ivory);border:1px solid var(--line);border-radius:8px;padding:8px 14px;font-size:14px;color:var(--muted)}
+.notes{display:none;margin-top:12px;border:1px dashed var(--muted);border-radius:10px;padding:6px 18px;background:#FFFDF7;font-size:15px}
+.notes.on{display:block}
+.back{background:none;border:0;color:var(--green);font-weight:700;padding:0 0 12px}
+
+/* 사진 자리 색 (실제 사진 아님) */
+.ph1{background:linear-gradient(135deg,#7E9B5E,#4F6B3A)}
+.ph2{background:linear-gradient(135deg,#C9473F,#8E1F24)}
+.ph3{background:linear-gradient(135deg,#D9B27A,#9C7443)}
+.ph4{background:linear-gradient(135deg,#9BB0C4,#5B7088)}
+
+/* ---------- 모바일 ---------- */
+.phone{width:390px;max-width:100%;margin:0 auto;background:#111;border-radius:42px;padding:14px;box-shadow:0 10px 40px rgba(0,0,0,.25)}
+.phone .screen{background:var(--ivory);border-radius:30px;height:780px;overflow-y:auto;font-size:16px}
+.m-top{display:flex;justify-content:space-between;align-items:center;padding:12px 18px;font-weight:700;color:var(--green);font-size:14px;background:var(--paper);border-bottom:1px solid var(--line);position:sticky;top:0;z-index:2}
+.m-cover{height:200px;display:flex;flex-direction:column;justify-content:flex-end;padding:18px;color:#fff;text-shadow:0 1px 4px rgba(0,0,0,.4)}
+.m-cover h1{margin:0;font-family:"Noto Serif KR",serif;font-size:30px;letter-spacing:2px}
+.m-cover p{margin:0;font-size:14px}
+.m-pad{padding:16px}
+.m-intro{font-family:"Noto Serif KR",serif;font-size:17px;margin:0 0 14px}
+.m-cats{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:14px 0}
+.m-cats button{background:var(--paper);border:1px solid var(--line);border-radius:10px;padding:12px 6px;font-weight:700;color:var(--green);font-size:15px}
+.m-btns{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.m-btns button{border:0;border-radius:10px;padding:13px 6px;font-weight:700;font-size:15px}
+.phone .post{padding:18px 16px;border-radius:0}
+.phone .post h2.ptitle{font-size:21px}
+.phone .thumb{width:68px;height:68px}
+.phone .post-list .t{font-size:16px}
+.side-by{display:flex;flex-wrap:wrap;gap:30px;justify-content:center;align-items:flex-start}
+.explain{max-width:420px;background:var(--paper);border-radius:12px;padding:20px 22px;box-shadow:var(--shadow);font-size:15px}
+.explain h3{margin-top:0;font-family:"Noto Serif KR",serif}
+
+/* ---------- 카드형 화면 (주문서·장부·흐름) ---------- */
+.card{max-width:966px;margin:0 auto 22px;background:var(--paper);border-radius:12px;padding:24px 26px;box-shadow:var(--shadow)}
+.card h2{font-family:"Noto Serif KR",serif;margin:0 0 6px;font-size:24px}
+.card h3{font-family:"Noto Serif KR",serif;margin:22px 0 8px}
+.hint{color:var(--muted);font-size:14px;margin:0 0 14px}
+.form-wrap{max-width:640px;margin:0 auto}
+.gform-head{border-top:10px solid var(--red);background:var(--paper);border-radius:12px;padding:22px 24px;margin-bottom:12px;box-shadow:var(--shadow)}
+.gform-head h2{margin:0 0 8px;font-family:"Noto Serif KR",serif}
+.q{background:var(--paper);border-radius:12px;padding:18px 24px;margin-bottom:12px;box-shadow:var(--shadow)}
+.q label.qt{display:block;font-weight:700;margin-bottom:8px}
+.q .req{color:var(--red)}
+.q input[type=text],.q input[type=tel],.q textarea,.q select{width:100%;font:inherit;font-size:16px;padding:10px 12px;border:1px solid var(--line);border-radius:8px;background:#FFFDF9}
+.q textarea{min-height:80px}
+.consent{font-size:14px;background:var(--ivory);border-radius:8px;padding:10px 14px;margin-bottom:10px;line-height:1.7}
+.check{display:flex;gap:8px;align-items:flex-start;margin:6px 0}
+.check input{width:20px;height:20px;margin-top:5px;flex:none}
+.prod-row{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:10px 0;border-bottom:1px solid var(--line)}
+.prod-row:last-child{border-bottom:0}
+.prod-row .pn{font-weight:700}
+.prod-row .ps{font-size:14px;color:var(--muted)}
+.prod-row select{width:110px}
+.total{font-size:20px;font-weight:700;text-align:right;margin-top:10px}
+.btn{border:0;border-radius:10px;padding:12px 22px;font-weight:700;font-size:16px}
+.btn-red{background:var(--red);color:#fff}
+.btn-green{background:var(--green);color:#fff}
+.btn-line{background:var(--paper);color:var(--ink);border:1px solid var(--line)}
+.btn-sm{padding:6px 12px;font-size:14px;border-radius:8px}
+.err{color:var(--red);font-weight:700;font-size:15px;min-height:1.6em}
+.sms{max-width:360px;background:#E9EEF3;border-radius:16px;padding:16px;margin:12px 0}
+.sms .bubble{background:#fff;border-radius:14px;padding:12px 14px;white-space:pre-wrap;font-size:15px;line-height:1.6;box-shadow:0 1px 2px rgba(0,0,0,.08)}
+.sms .from{font-size:12px;color:var(--muted);margin-bottom:6px}
+
+.table-wrap{overflow-x:auto;border:1px solid var(--line);border-radius:10px}
+table.sheet{border-collapse:collapse;width:100%;font-size:14px;min-width:820px}
+table.sheet th,table.sheet td{border-bottom:1px solid var(--line);border-right:1px solid var(--line);padding:7px 9px;text-align:left;white-space:nowrap}
+table.sheet th{background:var(--green-soft);position:sticky;top:0}
+table.sheet input,table.sheet select{font:inherit;font-size:14px;padding:4px 6px;border:1px solid var(--line);border-radius:6px;max-width:140px}
+.st-접수{background:#F1F1F1}.st-입금대기{background:#FFF6CC}.st-입금확인{background:#E5F3D8}.st-발송완료{background:#DDEBFA}.st-후기요청{background:#EEE3F7}.st-완료{background:#fff}.st-취소{background:#fff;color:var(--red);text-decoration:line-through}
+.low{color:var(--red);font-weight:700}
+.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px;margin:8px 0 4px}
+.kpi{background:var(--ivory);border-radius:10px;padding:14px 16px}
+.kpi .n{font-size:24px;font-weight:700;color:var(--ink)}
+.kpi .l{font-size:13px;color:var(--muted)}
+.subtabs{display:flex;gap:6px;flex-wrap:wrap;margin:10px 0 14px}
+.subtabs button{background:var(--ivory);border:1px solid var(--line);border-radius:8px;padding:6px 14px;font-size:14px}
+.subtabs button.on{background:var(--green);color:#fff;border-color:var(--green)}
+
+.flow{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px;margin:14px 0}
+.step{background:var(--ivory);border-radius:10px;padding:14px;border-top:4px solid var(--green);font-size:15px}
+.step b{display:block;color:var(--red);font-size:13px}
+.step .tool{display:inline-block;margin-top:6px;font-size:12px;background:var(--paper);border:1px solid var(--line);border-radius:999px;padding:0 8px;color:var(--muted)}
+table.plain{border-collapse:collapse;width:100%;font-size:15px}
+table.plain th,table.plain td{border-bottom:1px solid var(--line);padding:8px 10px;text-align:left;vertical-align:top}
+table.plain th{background:var(--ivory)}
+.footer-note{max-width:966px;margin:0 auto;color:var(--muted);font-size:13px;text-align:center}
+
+@media (max-width:760px){
+  body{font-size:16px}
+  .blog-body{grid-template-columns:1fr;padding:20px 16px 30px}
+  .title-area{padding:22px 16px 0}
+  .brand h1{font-size:30px}
+  .slogan{font-size:18px}
+  .menu button{flex:1 1 33%;font-size:14px;padding:10px 4px}
+  .post{padding:20px 16px}
+  .card{padding:18px 16px}
+}
+</style>
+</head>
+<body>
+
+<div class="proto-bar" role="tablist">
+  <strong>🍎 그해사과 운영 시안</strong>
+  <button class="tab on" data-view="pc">블로그 · PC</button>
+  <button class="tab" data-view="mobile">블로그 · 모바일</button>
+  <button class="tab" data-view="order">주문서 체험</button>
+  <button class="tab" data-view="ledger">주문장부</button>
+  <button class="tab" data-view="flow">운영 흐름</button>
+</div>
+<div class="proto-note">디자인 시안입니다 · <mark>노란 표시</mark>는 아직 채워야 할 정보 · 색 상자는 실제 사진이 들어갈 자리 · 주문은 실제로 접수되지 않습니다</div>
+
+<!-- ===== PC ===== -->
+<section class="view on" id="view-pc"><div class="blog" id="pc-blog"></div></section>
+
+<!-- ===== 모바일 ===== -->
+<section class="view" id="view-mobile">
+  <div class="side-by">
+    <div class="phone"><div class="screen" id="m-screen"></div></div>
+    <div class="explain">
+      <h3>모바일은 따로 꾸밉니다</h3>
+      <p>네이버 블로그 모바일 화면에는 PC 타이틀 이미지와 사이드바 위젯이 <b>그대로 나오지 않아요.</b> 블로그 앱 → 내 블로그 → <b>홈 편집</b>에서 아래를 설정합니다.</p>
+      <ol>
+        <li>커버 이미지 1장 (과수원 사진 + 브랜드명)</li>
+        <li>소개 한 줄</li>
+        <li>대표 글: 지금의 판매 공지</li>
+        <li>카테고리 메뉴</li>
+      </ol>
+      <p>위젯이 안 보이기 때문에, 판매·주문 관련 글은 <b>본문 안에</b> 주문 링크와 카톡 문의 링크를 꼭 넣습니다. (초안에 이미 들어 있어요)</p>
+      <p class="hint">손님 대부분은 휴대폰으로 봅니다. 이 화면에서 3초 안에 "어디의 누가, 무엇을, 어떻게 파는지" 보이는지 확인해 주세요.</p>
+    </div>
+  </div>
+</section>
+
+<!-- ===== 주문서 ===== -->
+<section class="view" id="view-order">
+  <div class="form-wrap">
+    <div class="gform-head">
+      <h2>그해사과 주문서</h2>
+      <p style="margin:0">경북 안동 녹전면 가족 과수원 사과 산지 직송 주문서입니다. 작성하시면 주문번호와 입금 안내 문자를 보내드려요. 입금은 주문 후 24시간 안에 부탁드립니다.</p>
+      <p class="hint" style="margin:10px 0 0">※ 실제 운영에서는 이 문항 그대로 <b>구글 설문지</b>로 만듭니다. 여기서는 흐름 체험용이며 입력값은 이 브라우저 안에만 남습니다.</p>
+    </div>
+    <form id="order-form" novalidate>
+      <div class="q">
+        <label class="qt">개인정보 수집·이용 동의 <span class="req">*</span></label>
+        <div class="consent">
+          · 수집 항목: 주문자 이름·연락처, 받는 분 이름·연락처·주소<br>
+          · 목적: 주문 확인, 입금 안내, 상품 배송, 배송 관련 연락<br>
+          · 보관 기간: 발송 완료 후 <mark class="todo">○개월</mark>, 이후 삭제<br>
+          · 동의를 거부하실 수 있으나, 이 경우 주문이 어렵습니다.
+        </div>
+        <label class="check"><input type="checkbox" name="agree"> 위 내용에 동의합니다 (필수)</label>
+      </div>
+      <div class="q"><label class="qt">주문자 성함 <span class="req">*</span></label><input type="text" name="name" placeholder="입금자명과 같게 적어 주세요"></div>
+      <div class="q"><label class="qt">주문자 연락처 <span class="req">*</span></label><input type="tel" name="phone" placeholder="010-0000-0000"></div>
+      <div class="q">
+        <label class="qt">상품과 수량 <span class="req">*</span></label>
+        <div id="prod-rows"></div>
+        <div class="total" id="order-total">합계 0박스</div>
+      </div>
+      <div class="q">
+        <label class="qt">받는 분이 주문자와 같나요? <span class="req">*</span></label>
+        <label class="check"><input type="radio" name="same" value="yes" checked> 예</label>
+        <label class="check"><input type="radio" name="same" value="no"> 아니오 (선물로 보내기)</label>
+        <div id="recv-extra" style="display:none;margin-top:10px">
+          <input type="text" name="rname" placeholder="받는 분 성함" style="margin-bottom:8px">
+          <input type="tel" name="rphone" placeholder="받는 분 연락처">
+        </div>
+      </div>
+      <div class="q"><label class="qt">받는 분 주소 (우편번호 포함) <span class="req">*</span></label><textarea name="addr" placeholder="예) 04500 서울시 ○○구 ○○로 00, 000동 000호"></textarea></div>
+      <div class="q"><label class="qt">배송 요청사항</label><input type="text" name="memo" placeholder="예) 문 앞에 놓아 주세요"></div>
+      <div class="q"><label class="qt">선물 메시지 카드 <mark class="todo">가능 여부 확인 필요</mark></label><textarea name="card" placeholder="선물용일 때만 적어 주세요"></textarea></div>
+      <div class="q"><label class="check"><input type="checkbox" name="news"> 다음 판매 소식을 문자/카톡으로 받겠습니다 (선택)</label></div>
+      <div class="err" id="order-err"></div>
+      <button class="btn btn-red" type="submit">주문서 제출 (체험)</button>
+    </form>
+    <div id="order-done" style="display:none"></div>
+  </div>
+</section>
+
+<!-- ===== 주문장부 ===== -->
+<section class="view" id="view-ledger">
+  <div class="card">
+    <h2>주문장부 <small style="font-size:14px;color:var(--muted)">구글 스프레드시트 구조 미리보기</small></h2>
+    <p class="hint">실제로는 구글 설문지 응답이 쌓이는 스프레드시트에 아래 열을 더해서 씁니다. 여기서는 '주문서 체험'으로 넣은 주문이 표시됩니다. 상태를 바꿔 보면 손님에게 보낼 문자가 나와요.</p>
+    <div class="subtabs" id="ledger-tabs">
+      <button data-sub="orders" class="on">주문</button>
+      <button data-sub="stock">상품·재고</button>
+      <button data-sub="customers">손님</button>
+      <button data-sub="monthly">월별 정리</button>
+    </div>
+    <div id="ledger-body"></div>
+    <div style="margin-top:16px;display:flex;gap:8px;flex-wrap:wrap">
+      <button class="btn btn-line btn-sm" id="add-sample">예시 주문 3건 넣기</button>
+      <button class="btn btn-line btn-sm" id="reset-all">체험 데이터 모두 지우기</button>
+    </div>
+    <div id="msg-preview"></div>
+  </div>
+</section>
+
+<!-- ===== 운영 흐름 ===== -->
+<section class="view" id="view-flow">
+  <div class="card">
+    <h2>한 번의 판매가 흘러가는 길</h2>
+    <p class="hint">도구는 네 가지뿐이고 모두 무료입니다. 각 도구는 한 가지 일만 합니다.</p>
+    <div class="flow">
+      <div class="step"><b>1 · 보여주기</b>판매 공지 게시·상단 고정, 지인에게 1:1 공유<span class="tool">네이버 블로그</span></div>
+      <div class="step"><b>2 · 주문 받기</b>손님이 주문서 작성<span class="tool">구글 설문지</span></div>
+      <div class="step"><b>3 · 입금 안내</b>주문번호 부여 → 입금 안내 문자<span class="tool">스프레드시트 · 문자</span></div>
+      <div class="step"><b>4 · 확정</b>은행 앱으로 입금 확인 → 확정 문자<span class="tool">스프레드시트</span></div>
+      <div class="step"><b>5 · 발송</b>수확·선별·포장 → 송장 문자<span class="tool">택배 · 문자</span></div>
+      <div class="step"><b>6 · 후기·재구매</b>도착 2~3일 뒤 안부, 다음 판매 먼저 안내<span class="tool">카톡 채널</span></div>
+    </div>
+    <h3>이 시안을 실제로 옮기는 곳</h3>
+    <table class="plain">
+      <tr><th>시안 화면</th><th>실제로 만드는 곳</th><th>누가</th></tr>
+      <tr><td>블로그 · PC 타이틀·메뉴</td><td>네이버 블로그 관리 → 꾸미기 설정 → 세부 디자인(리모콘), 상단 메뉴 설정</td><td>사람이 직접 (이미지는 Claude가 제작 가능)</td></tr>
+      <tr><td>블로그 · 모바일</td><td>네이버 블로그 앱 → 홈 편집</td><td>사람이 직접</td></tr>
+      <tr><td>게시글 5편</td><td>블로그 글쓰기에 붙여넣기 (노란 칸을 채운 뒤)</td><td>사람이 직접</td></tr>
+      <tr><td>주문서 체험</td><td>구글 설문지 — 같은 문항으로 생성, 응답을 스프레드시트에 연결</td><td>사람이 직접 또는 함께</td></tr>
+      <tr><td>주문장부</td><td>구글 스프레드시트 — 탭 4개(주문·상품재고·손님·월별)</td><td>사람이 직접 또는 함께</td></tr>
+    </table>
+    <h3>게시 전에 끝내야 할 것</h3>
+    <ul>
+      <li><b>질문지</b>(질문지_초안완성용.md) 채우기 → 초안 5편 완성</li>
+      <li>세무서·군청에 <b>사업자등록·통신판매업 신고</b> 필요 여부 확인</li>
+      <li>'주문·배송 안내' 글을 <b>판매 공지보다 먼저</b> 게시</li>
+      <li>구글 설문지로 <b>테스트 주문 2건</b> → 시트에 잘 쌓이는지 확인 후 삭제</li>
+    </ul>
+  </div>
+  <p class="footer-note">그해사과(가칭) · 경북 안동 녹전면 가족 과수원 · 디자인 시안 (실제 사진·가격·계좌 등은 확정 전)</p>
+</section>
+
+<script type="text/markdown" data-file="2026-12-01_01_우리과수원을소개합니다.md">
+# [초안] 소개글 1 — 우리 과수원을 소개합니다
+> 카테고리: 우리 과수원 이야기 · 핵심 검색어: **안동 녹전 사과 과수원** · 상태: 초안 (`[확인 필요]` 채운 뒤 게시)
+
+## 제목 후보
+1. 안동 녹전 사과 과수원, 그해사과를 소개합니다
+2. 경북 안동 녹전면 가족 사과 과수원 이야기를 시작합니다
+3. 안동 녹전 사과밭에서 인사드려요 — 그해사과 첫 글
+
+---
+
+## 본문
+
+[사진1: 과수원 전경 — 나무가 줄지어 선 모습, 가능하면 멀리 산이 보이게]
+
+안녕하세요, 경북 안동 녹전면에서 사과 농사를 짓는 그해사과예요.
+오늘은 첫 글이라, 우리 과수원이 어떤 곳인지 소개해 드리려고 해요.
+
+### 📍 어디에 있나요
+
+[사진2: 과수원 들어가는 길 또는 마을 풍경]
+
+우리 과수원은 경상북도 안동시 녹전면에 있어요.
+[확인 필요: 녹전면을 한두 문장으로 표현 — 예) 산으로 둘러싸인 곳인지, 일교차가 큰지, 마을 분위기 등. 직접 느낀 것만]
+
+### 🍎 어떤 사과를 키우나요
+
+[사진3: 나무에 달린 사과 클로즈업]
+
+| 항목 | 내용 |
+|---|---|
+| 과수원 규모 | [확인 필요: 면적 또는 나무 그루 수 — 공개하기 싫으면 이 줄 삭제] |
+| 키우는 품종 | [확인 필요: 예) 부사, 홍로 등] |
+| 수확 시기 | [확인 필요: 품종별 수확 시기] |
+| 농사짓는 사람 | [확인 필요: 가족 구성 — 예) 아버지·어머니, 주말마다 돕는 자녀] |
+
+[확인 필요: 사과 농사를 어떤 방식으로 짓는지 사실대로 한두 문장 — 예) 수확 시기를 어떻게 정하는지, 선별을 누가 하는지. 인증이 없다면 인증 관련 표현은 쓰지 않음]
+
+### 👨‍👩‍👧 가족이 함께 짓는 농사
+
+[사진4: 가족이 일하는 모습 — 얼굴 공개 동의한 분만, 아니면 손·뒷모습]
+
+[확인 필요: 지금 누가 어떤 일을 맡고 있는지 — 예) 아버지는 나무 관리, 어머니는 선별, 나는 블로그와 주문]
+
+### ✏️ 이 블로그에서는
+
+앞으로 이곳에 과수원의 사계절을 기록하려고 해요.
+꽃이 피고, 열매를 솎고, 빨갛게 익어 가는 과정을 있는 그대로 보여드릴게요.
+
+사과는 [확인 필요: 첫 판매 예정 시기]에 직접 판매할 예정이에요.
+판매 소식은 이 블로그와 카카오톡 채널로 먼저 알려드릴게요.
+
+[사진5: 수확한 사과 상자 또는 사과 한 알을 손에 든 사진]
+
+──────────────
+🍎 그해사과 | 경북 안동 녹전면 가족 과수원
+· 다음 판매 알림 받기 → [카카오톡 채널 친구 추가 링크]
+· 문의 → [카카오톡 채널 링크]
+이웃 추가하시면 과수원 소식과 판매 소식을 가장 먼저 받아보실 수 있어요.
+
+---
+
+## 태그 후보
+`#안동사과` `#안동녹전` `#녹전면` `#사과과수원` `#가족과수원` `#사과농장` `#산지직송사과` `#그해사과`
+
+## 사용자 확인 필요
+1. 녹전면 풍경·환경을 어떻게 표현하고 싶은지 (직접 느낀 것)
+2. 과수원 규모 공개 여부와 수치
+3. 키우는 품종, 품종별 수확 시기
+4. 농사짓는 가족 구성과 역할 분담
+5. 재배 방식 중 자랑하고 싶은 사실 1가지 (인증 여부 포함)
+6. 첫 판매 예정 시기
+7. 사진 5장 (전경·마을·사과·가족·상자)
+
+</script>
+<script type="text/markdown" data-file="2026-12-01_02_아버지의과수원.md">
+# [초안] 소개글 2 — 아버지(어머니)의 과수원
+> 카테고리: 우리 과수원 이야기 · 핵심 검색어: **안동 사과 농부** · 상태: 초안 (가족 인터뷰 후 채움)
+> ※ 과수원을 일군 분이 아버지인지, 어머니인지, 두 분 모두인지 확인 후 호칭을 맞춥니다. 아래는 '아버지'로 임시 작성.
+
+## 제목 후보
+1. 안동 사과 농부, 우리 아버지의 과수원 이야기
+2. [확인 필요: N]년째 사과나무를 돌보는 안동 녹전 농부 이야기
+3. 아버지는 왜 사과 농사를 시작하셨을까 — 안동 녹전 과수원
+
+---
+
+## 본문
+
+[사진1: 아버지가 사과나무 옆에 서 있거나 일하시는 모습 — 공개 동의 확인]
+
+우리 과수원 이야기를 하려면 아버지 이야기부터 해야 할 것 같아요.
+이 사과밭은 아버지가 [확인 필요: 언제] 시작하신 곳이에요.
+
+### 🌱 처음 사과나무를 심던 때
+
+[사진2: 오래된 사진이 있다면 옛 과수원·옛 가족 사진]
+
+[확인 필요: 왜 사과 농사를 시작하셨는지 — 아버지께 직접 여쭤본 내용]
+
+[확인 필요: 처음에 어려웠던 일 하나 — 예) 첫 수확, 날씨 피해 등. 실제 있었던 일만]
+
+### 🌳 아버지가 하루를 보내는 법
+
+[사진3: 가지치기·적과 등 아버지의 손이 보이는 작업 사진]
+
+[확인 필요: 아버지의 하루 또는 한 해 중 가장 바쁜 시기와 그때 하시는 일]
+
+[확인 필요: 아버지가 사과 농사에서 가장 중요하게 여기는 것 — 아버지가 실제로 하신 말이 있다면 그대로 인용, 없으면 인용부호 없이 풀어서]
+
+### 🍎 그리고 지금
+
+[사진4: 지금의 과수원 — 계절에 맞는 사진]
+
+[확인 필요: 지금 아버지와 가족이 함께 과수원을 어떻게 꾸려가고 있는지 1~2문장]
+
+아버지가 오래 가꿔 온 사과를, 이제는 먹을 분께 직접 보내드리려고 해요.
+그 과정도 이 블로그에 차근차근 기록할게요.
+
+──────────────
+🍎 그해사과 | 경북 안동 녹전면 가족 과수원
+· 다음 판매 알림 받기 → [카카오톡 채널 친구 추가 링크]
+· 문의 → [카카오톡 채널 링크]
+이웃 추가하시면 과수원 소식과 판매 소식을 가장 먼저 받아보실 수 있어요.
+
+---
+
+## 태그 후보
+`#안동사과` `#사과농부` `#안동녹전` `#가족과수원` `#사과농사` `#농부이야기` `#그해사과`
+
+## 가족 인터뷰 질문 (아버지·어머니께 여쭤볼 것)
+1. 사과 농사는 몇 년도에, 왜 시작하셨어요?
+2. 처음 심은 나무나 처음 수확했을 때 기억나는 일이 있으세요?
+3. 농사지으면서 가장 힘들었던 해는 언제였어요?
+4. 1년 중 가장 바쁜 때는 언제고, 그때 어떤 일을 하세요?
+5. 사과 농사에서 가장 중요하다고 생각하시는 건 뭐예요?
+6. 직접 판매하는 것에 대해 어떻게 생각하세요?
+7. 블로그에 얼굴·이름이 나와도 괜찮으세요? (안 되면 손·뒷모습만)
+
+> 인터뷰는 휴대폰 녹음 후 메모로 옮겨 주시면, 들은 말 그대로를 바탕으로 다듬어 드릴게요. 하신 말씀을 바꾸거나 없는 말을 넣지 않아요.
+
+</script>
+<script type="text/markdown" data-file="2026-12-01_03_내어린시절의사과밭.md">
+# [초안] 소개글 3 — 내 어린 시절의 사과밭
+> 카테고리: 우리 과수원 이야기 · 핵심 검색어: **안동 녹전 사과밭** · 상태: 초안 (본인 기억으로 채움)
+> ※ 슬로건 "내 어린 시절이 익어가는 곳"과 이어지는 글. 블로그를 운영하는 본인의 기억으로 씁니다.
+
+## 제목 후보
+1. 내 어린 시절이 익어가는 곳, 안동 녹전 사과밭
+2. 안동 녹전 사과밭에서 자란 아이가 다시 과수원으로
+3. 어릴 적 사과밭의 기억 — 그해사과라는 이름을 지은 이유
+
+---
+
+## 본문
+
+[사진1: 해 질 무렵 사과밭, 또는 어린 시절 사진]
+
+어릴 때 저에게 과수원은 일터가 아니라 놀이터였어요.
+[확인 필요: 이 문장이 본인 기억과 맞는지 — 맞지 않으면 실제 느낌으로 바꿈]
+
+### 🍂 기억 속의 사과밭
+
+[확인 필요: 어린 시절 과수원 기억 한 장면 — 예) 수확철 풍경, 나무 사이에서 놀던 일, 부모님 일을 돕던 일. 계절·장소·냄새·소리처럼 구체적인 것 하나]
+
+[사진2: 그 장면과 어울리는 지금의 과수원 사진]
+
+[확인 필요: 그 기억에서 기억나는 가족의 모습이나 말 — 실제 기억나는 것만]
+
+### 🏙️ 떠났다가, 다시
+
+[확인 필요: 고향을 떠나 지냈던 이야기 1~2문장 — 공개하고 싶은 만큼만]
+
+[확인 필요: 다시 과수원 일을 함께하게 된 계기 — 예) 부모님 연세, 직접 판매해 보고 싶어서 등 솔직하게]
+
+[사진3: 지금 본인이 과수원에서 일하는 모습 또는 손]
+
+### 🍎 '그해사과'라는 이름
+
+[확인 필요: 브랜드명이 확정되면, 이름에 담은 뜻 — 예) "그해 그 과수원의 사과", 해마다 다른 맛 등. 본인이 직접 정한 이유로]
+
+사과를 받으시는 분들께도
+한 해 동안 이 과수원에서 있었던 일이 함께 전해지면 좋겠어요.
+그래서 이 블로그에 그 한 해를 차곡차곡 기록하려고 해요.
+
+[사진4: 사과 한 알 클로즈업 또는 가족이 함께 있는 과수원]
+
+──────────────
+🍎 그해사과 | 경북 안동 녹전면 가족 과수원
+· 다음 판매 알림 받기 → [카카오톡 채널 친구 추가 링크]
+· 문의 → [카카오톡 채널 링크]
+이웃 추가하시면 과수원 소식과 판매 소식을 가장 먼저 받아보실 수 있어요.
+
+---
+
+## 태그 후보
+`#안동녹전` `#사과밭` `#고향이야기` `#안동사과` `#가족과수원` `#귀향` `#그해사과`
+(※ `#귀향`은 실제로 고향에 돌아온 경우에만)
+
+## 사용자 확인 필요
+1. 어린 시절 과수원 기억 한 장면 (구체적으로)
+2. 그 기억 속 가족의 모습·말
+3. 고향을 떠났던 이야기 공개 범위
+4. 다시 과수원 일을 하게 된 이유
+5. 브랜드명 확정 여부와 이름에 담은 뜻
+6. 사진: 어린 시절 사진(있다면), 지금 과수원, 본인 작업 모습
+
+</script>
+<script type="text/markdown" data-file="2026-12-01_04_판매공지_초안.md">
+# [초안] 판매 공지 — 첫 산지 직거래 안내
+> 카테고리: 판매 공지 (게시 후 **공지 상단 고정**) · 핵심 검색어: **안동 사과 직거래** · 상태: 초안
+> 게시 전 필수: 아래 `[확인 필요]`를 모두 채우고, 주문서(구글 설문지)로 테스트 주문을 2건 마친 뒤 올립니다.
+
+## 제목 후보
+1. [판매 공지] {연도} 안동 사과 직거래 — 녹전면 가족 과수원 {품종} {N}박스 한정
+2. [판매 공지] 안동 녹전 {품종} 사과 첫 산지 직거래 안내 ({N}박스 한정)
+3. [판매 공지] 그해사과 첫 직거래 — 안동 녹전 {품종} 사과를 보내드립니다
+
+---
+
+## 본문
+
+[사진1: 올해 수확한 실제 사과 — 상자에 담긴 모습 또는 나무에 달린 모습]
+*(※ 이번 시즌 우리 사과 사진만 사용. 과한 보정 금지)*
+
+안녕하세요, 경북 안동 녹전면 그해사과입니다.
+저희 가족 과수원에서 키운 사과를 처음으로 직접 판매합니다.
+
+[확인 필요: 올해 농사 한두 문장 — 사실만. 예) 수확 시기, 올해 날씨가 사과에 어땠는지, 크기·맛에 대한 가족의 솔직한 평가. 측정하지 않은 당도 숫자는 쓰지 않음]
+
+처음 하는 판매라 수량을 많이 준비하지 못했습니다.
+주문해 주시는 한 분 한 분께 정성껏 보내드리겠습니다.
+
+### ■ 판매 상품
+
+| 상품 | 중량 · 과수 | 가격 (택배비 포함) | 수량 |
+|---|---|---|---|
+| 가정용 | [확인 필요: ○kg · ○~○과] | [확인 필요: ○○,○○○원] | [확인 필요: ○박스] |
+| 선물용 | [확인 필요: ○kg · ○~○과] | [확인 필요: ○○,○○○원] | [확인 필요: ○박스] |
+
+- **품종:** [확인 필요: 예) 부사]
+- **가정용:** 맛은 선물용과 같고, 크기·모양이 고르지 않거나 작은 흠이 있을 수 있어요. 집에서 드시기 좋아요.
+- **선물용:** 크기가 고른 사과로 골라 담아요. [확인 필요: 선물 포장 방식 — 예) 선물 박스, 메시지 카드 가능 여부]
+
+**(○월 ○일 ○시 기준 남은 수량: 가정용 ○박스 / 선물용 ○박스)**
+*(← 주문이 들어올 때마다 이 줄을 고쳐 주세요)*
+
+[사진2: 가정용 상자 / 선물용 상자 비교 사진]
+
+### ■ 일정
+
+- **주문 기간:** [확인 필요: ○월 ○일 ~ ○월 ○일] (수량이 다 나가면 일찍 마감해요)
+- **입금 기한:** 주문하신 뒤 24시간 안 (입금이 안 되면 주문이 자동 취소돼요)
+- **발송:** [확인 필요: ○월 ○일]부터 입금 순서대로, [확인 필요: 발송 요일 — 예) 월·화요일]에 보내요
+- **택배사:** [확인 필요: ○○택배]
+
+### ■ 주문 방법
+
+1. 아래 주문서를 작성해 주세요 → **[주문하기: 구글 설문지 링크]**
+2. [확인 필요: ○시간] 안에 주문번호와 입금 안내 문자를 보내드려요
+3. 입금이 확인되면 주문이 확정돼요
+4. 보내는 날 송장번호를 문자로 알려드려요
+
+> 선물로 보내실 때는 주문서에 '받는 분'을 따로 적어 주세요.
+> 여러 곳으로 보내실 때는 주소마다 주문서를 한 번씩 작성해 주세요.
+
+### ■ 입금 계좌
+
+**[확인 필요: ○○은행 ○○○-○○○○-○○○ (예금주 ○○○)]**
+※ 입금자명은 주문하신 분 성함과 같게 해 주세요.
+
+### ■ 꼭 읽어 주세요
+
+- 농산물이라 크기와 색이 사진과 조금 다를 수 있어요.
+- 받으시면 바로 상자를 열어 상한 사과가 없는지 확인해 주세요. 비닐봉지에 담아 냉장 보관하시면 좋아요.
+- **파손·상한 사과**가 있으면 받으신 날 사진과 함께 카톡으로 알려 주세요. 확인 후 다시 보내드리거나 환불해 드려요.
+- 신선식품이라 **받으신 뒤 단순 변심으로는 교환·환불이 어려워요.** 보내기 전에는 언제든 취소할 수 있어요.
+- 교환·환불 기준 전체 보기 → [주문·배송 안내 글 링크]
+- **제주·도서산간:** [확인 필요: 추가 택배비 ○,○○○원 / 또는 발송 불가]
+- **문의:** [카카오톡 채널 링크] (답변 시간 [확인 필요: ○시~○시], 과수원 일 중에는 답이 조금 늦을 수 있어요)
+
+[사진3: 선별·포장하는 가족의 손]
+
+---
+
+[확인 필요: 마무리 1~2문장 — 첫 판매를 하는 마음을 솔직하게. 예) 이번 판매에서 부족했던 점은 다음 판매 때 꼭 고치겠습니다.]
+
+──────────────
+🍎 그해사과 | 경북 안동 녹전면 가족 과수원
+· 주문하기 → [구글 설문지 링크]
+· 문의 → [카카오톡 채널 링크]
+이웃 추가하시면 과수원 소식과 판매 소식을 가장 먼저 받아보실 수 있어요.
+
+---
+
+## 태그 후보
+`#안동사과` `#안동사과직거래` `#사과직거래` `#산지직송사과` `#녹전면` `#{품종}사과` `#사과선물` `#가족과수원` `#그해사과`
+
+---
+
+## 함께 쓰는 짧은 문구
+
+### A. 마감했을 때 (제목·본문 맨 위에 추가)
+```
+제목 앞에: [마감]
+본문 맨 위: 🙏 준비한 사과가 모두 나갔어요. 주문해 주신 분들 정말 감사합니다.
+다음 판매 소식을 받고 싶으시면 카카오톡 채널을 추가해 주세요 → [카카오톡 채널 링크]
+```
+그리고 주문서의 '응답 받기'를 꺼 주세요.
+
+### B. 지인에게 보내는 1:1 메시지
+```
+○○야, 잘 지내지? 올해 우리 집 안동 과수원 사과를 처음으로 직접 팔아보려고 해.
+○박스만 한정으로 하는데, 관심 있으면 아래 글 한번 봐줘. 부담 갖지 말고!
+[판매 공지 링크]
+```
+
+### C. 판매 예고 글용 한 줄 (판매 2주 전 과수원 일기 끝에)
+```
+📢 [확인 필요: ○월 ○일]에 첫 직거래 판매 공지를 올릴 예정이에요. 놓치지 않으시려면 이웃 추가 또는 카카오톡 채널 친구 추가를 해 주세요.
+```
+
+---
+
+## 사용자 확인 필요 (게시 전 체크)
+**상품**
+1. 판매 품종
+2. 상품별 중량·과수, 가정용/선물용 구분 기준
+3. 상품별 가격 (택배비 포함) — `direct-sales` 2-2 계산표로 원가 확인 권장
+4. 상품별 수량 (합계 20~30박스)
+5. 선물 포장 방식, 메시지 카드 가능 여부
+
+**일정·배송**
+6. 주문 기간, 첫 발송일, 발송 요일
+7. 택배사, 제주·도서산간 처리
+8. 입금 안내 문자를 보내는 데 걸리는 시간 (예: 12시간 안)
+
+**돈·연락**
+9. 입금 계좌·예금주 (블로그에 밝힌 판매자와 같은 이름 권장)
+10. 카카오톡 채널 개설 여부와 답변 가능 시간
+
+**법·기준 (게시 전에 끝내야 함)**
+11. 사업자등록·통신판매업 신고가 필요한지 확인 결과 (`direct-sales` 5장) — 해당되면 본문 하단에 판매자 정보 추가
+12. 교환·환불 기준 확정 → '주문·배송 안내' 글 먼저 게시 (공지에서 링크로 연결되므로)
+
+**기타**
+13. 올해 농사 이야기 한두 문장, 마무리 문장
+14. 사진 3장 (올해 사과, 상자 비교, 포장 장면)
+
+</script>
+<script type="text/markdown" data-file="2026-12-01_05_주문배송안내_초안.md">
+# [초안] 주문·배송 안내 — 주문 방법, 배송, 교환·환불, 자주 묻는 질문
+> 카테고리: 주문·배송 안내 · 핵심 검색어: **안동 사과 주문 방법** · 상태: 초안
+> **판매 공지보다 먼저 게시합니다.** (판매 공지의 "교환·환불 기준 전체 보기" 링크가 이 글로 연결됨)
+> 한 번 올리고 판매 때마다 고쳐 쓰는 **고정 안내글**이에요. 내용을 바꾸면 맨 위 "마지막 수정일"도 함께 고쳐 주세요.
+> 말투: 안내 글이라 "~습니다"체를 기본으로 하되 딱딱하지 않게 썼습니다.
+
+## 제목 후보
+1. 주문·배송 안내 — 그해사과 안동 사과 주문 방법과 교환·환불 기준
+2. 안동 사과 주문 방법, 배송, 교환·환불 안내 (그해사과)
+3. 그해사과 주문하기 전에 꼭 읽어 주세요 — 주문·배송·환불 안내
+
+---
+
+## 본문
+
+**마지막 수정일: [확인 필요: ○○○○년 ○월 ○일]**
+
+안녕하세요, 경북 안동 녹전면 그해사과입니다.
+주문하시기 전에 궁금하실 내용을 한곳에 모았습니다.
+처음 주문하시는 분도 이 글 하나만 보시면 되도록 정리했어요.
+
+**목차**
+1. 주문 방법
+2. 입금 안내
+3. 배송 안내
+4. 받으신 뒤 보관 방법
+5. 교환·환불 기준
+6. 자주 묻는 질문
+7. 개인정보 안내
+8. 판매자 정보
+
+---
+
+### 1. 주문 방법
+
+판매 기간에만 주문을 받습니다. 지금 판매 중인지는 **[판매 공지 글 링크]**에서 확인해 주세요.
+
+| 순서 | 할 일 | 누가 |
+|---|---|---|
+| ① | 판매 공지 글의 **주문서**를 작성 | 손님 |
+| ② | 주문번호·입금 안내 문자 발송 ([확인 필요: ○시간] 안) | 그해사과 |
+| ③ | 안내받은 계좌로 입금 (주문 후 24시간 안) | 손님 |
+| ④ | 입금 확인 → **주문 확정** 문자 | 그해사과 |
+| ⑤ | 수확·선별·포장 후 발송 → **송장번호** 문자 | 그해사과 |
+| ⑥ | 사과 도착 → 상자 열어 확인 | 손님 |
+
+- **선물로 보내실 때:** 주문서에서 '받는 분'을 따로 적어 주세요. [확인 필요: 메시지 카드 가능 여부]
+- **여러 곳으로 보내실 때:** 주소마다 주문서를 한 번씩 작성해 주세요.
+- **전화·댓글로는 주문을 받지 않아요.** 주문이 빠지거나 틀리지 않도록 주문서로만 받고 있어요. 주문서 작성이 어려우시면 카카오톡으로 말씀해 주세요. 도와드릴게요.
+
+---
+
+### 2. 입금 안내
+
+- **결제 방법:** 계좌 입금만 가능합니다. (카드 결제는 아직 준비하지 못했어요.)
+- **계좌:** 주문 후 받으시는 안내 문자에 적어 드려요. [확인 필요: 계좌를 이 글에도 공개할지 결정 — 공개하면 판매 공지와 같은 계좌로]
+- **입금자명:** 주문하신 분 성함과 같게 해 주세요. 다르게 입금하셨다면 카톡으로 알려 주세요.
+- **입금 기한:** 주문 후 24시간 안. 기한이 지나면 한 번 연락드리고, 그래도 확인이 안 되면 주문이 취소돼요.
+- **현금영수증:** [확인 필요: 발급 가능 여부 — 사업자등록 여부 확인 후 사실대로 작성]
+
+---
+
+### 3. 배송 안내
+
+| 항목 | 내용 |
+|---|---|
+| 택배사 | [확인 필요: ○○택배] |
+| 발송 요일 | [확인 필요: 예) 월·화요일] — 주말에 택배 창고에 사과가 머물지 않도록 주 초에만 보내요 |
+| 발송 순서 | 입금 확인 순서대로 |
+| 도착 | 보통 보낸 다음 날~이틀 뒤 (택배 사정·지역에 따라 늦어질 수 있어요) |
+| 택배비 | 상품 가격에 포함 |
+| 제주·도서산간 | [확인 필요: 추가 택배비 ○,○○○원 / 또는 발송 불가] |
+| 받는 날 지정 | [확인 필요: 가능 여부 — 어려우면 "택배 특성상 도착 날짜를 정해 드리기는 어려워요"] |
+
+- 보내는 날 **송장번호**를 문자로 보내드려요. 택배사 앱이나 홈페이지에서 배송 위치를 확인하실 수 있어요.
+- 주소를 바꾸셔야 하면 **발송 전에** 꼭 알려 주세요.
+
+---
+
+### 4. 받으신 뒤 보관 방법
+
+1. 받으시면 **바로 상자를 열어** 상한 사과가 없는지 확인해 주세요.
+2. 상한 사과가 있으면 다른 사과와 닿지 않게 따로 빼 주세요.
+3. 오래 두고 드실 사과는 **비닐봉지에 담아 냉장 보관**하시면 좋아요.
+4. 사과는 다른 과일·채소와 **따로** 보관해 주세요.
+
+[확인 필요: 우리 가족이 실제로 하는 보관 팁이 있으면 한 줄 추가]
+
+---
+
+### 5. 교환·환불 기준
+
+> 사과는 살아 있는 신선식품이라 아래 기준으로 처리하고 있어요. 주문하시기 전에 꼭 읽어 주세요.
+
+| 경우 | 처리 방법 | 택배비 |
+|---|---|---|
+| **보내기 전 취소** | 언제든 가능, 전액 환불 | — |
+| **상하거나 깨진 사과** (일부) | 사진 확인 후 해당 개수만큼 부분 환불 또는 다음 판매 때 챙겨 드림 (고르실 수 있어요) | 그해사과 |
+| **상하거나 깨진 사과** (상당수) | 다시 보내드리거나 전액 환불 | 그해사과 |
+| **주문과 다른 상품·수량** | 맞는 상품을 바로 다시 보내드림 | 그해사과 |
+| **주소를 잘못 적으신 경우** | 다시 보내드림 | 주문하신 분 |
+| **받으신 뒤 단순 변심** | 신선식품 특성상 어려워요 | — |
+| **맛·크기가 기대와 다른 경우** | 말씀해 주시면 귀담아듣고 다음 판매에 반영할게요 | — |
+
+**이렇게 알려 주세요**
+- 받으신 날부터 **[확인 필요: ○일] 안에** 카카오톡으로
+- **상자 전체 사진 1장 + 문제 있는 사과 사진**을 함께 보내 주세요
+- 환불은 확인 후 **[확인 필요: ○영업일] 안에** 알려 주신 계좌로 보내드려요
+
+---
+
+### 6. 자주 묻는 질문
+
+**Q. 당도가 얼마인가요?**
+A. [확인 필요: 측정했다면 "○월 ○일 수확한 사과 몇 개를 당도계로 재보니 ○~○브릭스였어요." / 측정하지 않았다면 "따로 당도를 재지는 않았어요. 저희 가족이 먹어 보고 맛이 들었을 때 따서 보내드려요."]
+
+**Q. 농약은 치나요?**
+A. [확인 필요: 실제 방제 방식을 사실대로. 인증이 있으면 인증명·번호, 없으면 인증 관련 표현을 쓰지 않음]
+
+**Q. 가정용과 선물용은 뭐가 다른가요?**
+A. 맛은 같아요. 선물용은 크기가 고른 사과로 골라 담고, 가정용은 크기·모양이 고르지 않거나 작은 흠이 있을 수 있어요.
+
+**Q. 언제 판매하나요?**
+A. [확인 필요: 판매 시기 — 예) 부사는 11월 수확 후, 설 전]. 판매 소식은 블로그와 카카오톡 채널로 먼저 알려드려요.
+
+**Q. 다음 판매 때 미리 알림을 받을 수 있나요?**
+A. 블로그 이웃 추가나 카카오톡 채널 친구 추가를 해 주세요. 주문서에서 '다음 판매 소식 받기'에 동의하신 분께는 문자로도 먼저 알려드려요.
+
+**Q. 과수원에 직접 가서 살 수 있나요?**
+A. [확인 필요: 방문 구매 가능 여부]
+
+---
+
+### 7. 개인정보 안내
+
+주문서에서 받는 개인정보는 **사과를 보내드리는 데만** 사용해요.
+
+| 항목 | 내용 |
+|---|---|
+| 받는 정보 | 주문하신 분 성함·연락처, 받는 분 성함·연락처·주소, 배송 요청사항 |
+| 쓰는 곳 | 주문 확인, 입금 안내, 배송, 배송 관련 연락 |
+| 보관 기간 | 보내드린 뒤 [확인 필요: ○개월] (교환·환불 처리 기간). 그 뒤에는 지워요 |
+| 다음 판매 소식 | 따로 동의하신 분만, 동의를 거두실 때까지 연락처를 보관해요. "그만"이라고 답장 주시면 바로 지워요 |
+| 다른 곳에 주는지 | 택배 발송을 위해 택배사에 받는 분 정보를 전달하는 것 외에는 주지 않아요 |
+
+---
+
+### 8. 판매자 정보
+
+| 항목 | 내용 |
+|---|---|
+| 상호 / 판매자 | [확인 필요: 그해사과 / 판매자 성함 — 공개 범위 결정] |
+| 생산지 | 경상북도 안동시 녹전면 (직접 재배) |
+| 사업자등록번호 | [확인 필요: 등록했다면 번호, 해당 없으면 이 줄 삭제 — 세무서 확인 결과에 따름] |
+| 통신판매업 신고번호 | [확인 필요: 신고했다면 번호, 해당 없으면 이 줄 삭제 — 군청 확인 결과에 따름] |
+| 문의 | [카카오톡 채널 링크] (답변 시간 [확인 필요: ○시~○시]) |
+
+과수원 일을 하다 보면 답이 조금 늦을 수 있어요. 그래도 꼭 답해 드릴게요.
+
+──────────────
+🍎 그해사과 | 경북 안동 녹전면 가족 과수원
+· 이번 판매 안내 보기 → [판매 공지 글 링크]
+· 문의 → [카카오톡 채널 링크]
+이웃 추가하시면 과수원 소식과 판매 소식을 가장 먼저 받아보실 수 있어요.
+
+---
+
+## 태그 후보
+`#안동사과` `#사과주문` `#사과직거래` `#산지직송사과` `#사과보관법` `#그해사과`
+
+---
+
+## 판매 공지와 맞춰야 하는 값 (둘이 다르면 안 됨)
+| 항목 | 판매 공지 | 이 글 |
+|---|---|---|
+| 입금 기한 | 24시간 | 24시간 |
+| 안내 문자 발송 시간 | [○시간] | [○시간] |
+| 택배사·발송 요일 | [ ] | [ ] |
+| 제주·도서산간 | [ ] | [ ] |
+| 문의 시간 | [ ] | [ ] |
+
+## 사용자 확인 필요 (게시 전 체크)
+**결정할 것**
+1. 계좌번호를 이 글에도 공개할지 (문자로만 알릴지)
+2. 메시지 카드, 받는 날 지정, 과수원 방문 구매 가능 여부
+3. 교환·환불 신청 기한(○일), 환불 처리 기간(○영업일)
+4. 개인정보 보관 기간(○개월) — 주문서 안내 문구와 같은 값으로
+5. 판매자 이름 공개 범위
+
+**확인할 것 (사실)**
+6. 사업자등록·통신판매업 신고 여부와 번호, 현금영수증 발급 가능 여부
+7. 당도 측정 여부, 농약 방제 방식·인증 여부 (FAQ는 사실대로만)
+8. 택배사, 발송 요일, 제주·도서산간 처리, 문의 가능 시간
+9. 판매 시기
+
+> ⚠ 이 글은 법률 자문이 아닙니다. 교환·환불 기준과 개인정보 안내는 한국소비자원·개인정보보호위원회 안내나 전문가 확인을 거쳐 확정하는 것을 권장합니다.
+
+</script>
+
+<script>
+(function(){
+'use strict';
+
+/* ---------- 작은 도구 ---------- */
+const $ = (s, r=document) => r.querySelector(s);
+const $$ = (s, r=document) => [...r.querySelectorAll(s)];
+const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const tHtml = t => esc(t).replace(/\{([^{}]+)\}/g,'<mark class="todo">$1</mark>');
+const won = n => n.toLocaleString('ko-KR') + '원';
+const store = {
+  get(k, d){ try{ const v = localStorage.getItem('gh-'+k); return v ? JSON.parse(v) : d; }catch(e){ return d; } },
+  set(k, v){ try{ localStorage.setItem('gh-'+k, JSON.stringify(v)); }catch(e){} }
+};
+
+/* ---------- 로고 ---------- */
+function logo(size){
+  return `<svg width="${size}" height="${size}" viewBox="0 0 64 64" aria-hidden="true">
+    <path d="M32 18c-4-4-14-5-19 2-6 8-3 22 4 30 4 5 9 8 15 5 6 3 11 0 15-5 7-8 10-22 4-30-5-7-15-6-19-2z" fill="#B8282E"/>
+    <path d="M32 18c0-5 1-9 4-12" stroke="#3A2E26" stroke-width="3" fill="none" stroke-linecap="round"/>
+    <path d="M35 12c4-6 12-7 16-5-2 6-9 9-16 5z" fill="#4F6B3A"/>
+  </svg>`;
+}
+
+/* ---------- 게시글 불러오기 ---------- */
+const CATS = [
+  {id:'story',  name:'우리 과수원 이야기'},
+  {id:'notice', name:'판매 공지'},
+  {id:'order',  name:'사과 주문'},
+  {id:'diary',  name:'과수원 일기'},
+  {id:'review', name:'구매 후기'},
+  {id:'guide',  name:'주문·배송 안내'}
+];
+const EMPTY = {
+  order:'상품 소개 글은 품종·가격이 정해지면 상품별로 1개씩 씁니다.',
+  diary:'과수원 일기는 주 1~2회, 사진 5~10장과 짧은 글로 씁니다.',
+  review:'구매 후기는 첫 판매 뒤 손님 동의를 받고 원문 그대로 올립니다.'
+};
+function catOf(file){
+  if(/_0[123]_/.test(file)) return 'story';
+  if(/판매공지/.test(file)) return 'notice';
+  if(/주문배송/.test(file)) return 'guide';
+  return 'story';
+}
+const POSTS = $$('script[type="text/markdown"]').map((el, i) => {
+  const md = el.textContent.replace(/\r/g,'');
+  const file = el.dataset.file;
+  const t = md.match(/## 제목 후보\s*\n1\.\s*(.+)/);
+  const bodyStart = md.indexOf('## 본문');
+  const tagIdx = md.indexOf('## 태그 후보');
+  let body = bodyStart >= 0 ? md.slice(bodyStart + 6, tagIdx > 0 ? tagIdx : undefined) : md;
+  body = body.replace(/\n-{3,}\s*$/,'').trim();
+  const notes = (bodyStart >= 0 ? md.slice(0, bodyStart) : '') + '\n\n' + (tagIdx > 0 ? md.slice(tagIdx) : '');
+  return { id:'p'+i, file, cat:catOf(file), title: t ? t[1].trim() : file, body, notes };
+});
+
+function mdToHtml(md){
+  let h = (window.marked ? marked.parse(md) : '<pre>'+esc(md)+'</pre>');
+  let k = 0;
+  h = h.replace(/<p>\s*\[사진\d*:\s*([^\]]+)\]\s*<\/p>/g, (m, d) => `<div class="photo ph${(k++ % 4)+1}">📷 사진 자리<br>${d}</div>`);
+  h = h.replace(/\[확인 필요([^\]]*)\]/g, (m, d) => `<mark class="todo">확인 필요${d}</mark>`);
+  h = h.replace(/\[([^\[\]<>]*링크[^\[\]<>]*)\]/g, (m, d) => {
+    const isOrder = /주문하기|설문지/.test(d);
+    return `<span class="linkchip${isOrder?' order':''}" data-go="${isOrder?'order':''}" title="실제 글에서는 링크가 걸립니다">🔗 ${d}</span>`;
+  });
+  return h;
+}
+
+/* ---------- 블로그 화면 (PC·모바일 공통) ---------- */
+function makeBlog(root, mobile){
+  let state = {view:'home'};
+  const go = s => { state = s; draw(); (mobile ? root : window).scrollTo({top:0}); };
+
+  function listHtml(posts){
+    if(!posts.length) return '';
+    return `<ul class="post-list">${posts.map((p,i)=>`
+      <li><button data-post="${p.id}">
+        <span class="thumb ph${(i%4)+1}"></span>
+        <span><span class="c">${esc(CATS.find(c=>c.id===p.cat).name)}</span><br><span class="t">${tHtml(p.title)}</span></span>
+      </button></li>`).join('')}</ul>`;
+  }
+  function homeHtml(){
+    const notice = POSTS.find(p=>p.cat==='notice');
+    const pinned = notice ? `<div class="pinned"><span class="label">공지</span><button data-post="${notice.id}">${tHtml(notice.title)}</button></div>` : '';
+    return `${pinned}<h3 class="section-h">과수원에서 보내는 소식 <small>FARM NEWS</small></h3>${listHtml(POSTS)}`;
+  }
+  function catHtml(cid){
+    const c = CATS.find(x=>x.id===cid);
+    const ps = POSTS.filter(p=>p.cat===cid);
+    return `<button class="back" data-home>← 홈으로</button><h3 class="section-h">${esc(c.name)}</h3>` +
+      (ps.length ? listHtml(ps) : `<div class="empty">아직 글이 없어요.<br>${esc(EMPTY[cid]||'')}</div>`);
+  }
+  function postHtml(id){
+    const p = POSTS.find(x=>x.id===id);
+    const c = CATS.find(x=>x.id===p.cat);
+    return `<button class="back" data-home>← 홈으로</button>
+      <article class="post">
+        <div class="crumb">${esc(c.name)}</div>
+        <h2 class="ptitle">${tHtml(p.title)}</h2>
+        <div class="meta">그해사과 농부 · 초안 (게시 전)</div>
+        <div class="body">${mdToHtml(p.body)}</div>
+        <button class="notes-toggle" data-notes>✏️ 초안 메모 보기 (제목 후보 · 태그 · 확인할 것)</button>
+        <div class="notes">${mdToHtml(p.notes)}</div>
+      </article>`;
+  }
+  function content(){
+    if(state.view==='post') return postHtml(state.id);
+    if(state.view==='cat') return catHtml(state.id);
+    return homeHtml();
+  }
+  function counts(){
+    return CATS.map(c=>`<li><button data-cat="${c.id}">${esc(c.name)} <span class="count">(${POSTS.filter(p=>p.cat===c.id).length})</span></button></li>`).join('');
+  }
+
+  function draw(){
+    if(!mobile){
+      root.innerHTML = `
+        <header class="title-area">
+          <div class="brand">${logo(58)}<div><h1>그해사과</h1><div class="en">ANDONG NOKJEON FAMILY FARM</div></div></div>
+          <p class="slogan">내 어린 시절이 익어가는 곳</p>
+          <p class="sub">경북 안동 녹전면, 가족이 키운 사과를 당신의 식탁에 전합니다.</p>
+          <div class="hero-photo photo ph1">📷 사진 자리 — 과수원 전경 (타이틀 이미지 · 가로 약 966px)</div>
+          <nav class="menu">${CATS.map(c=>`<button data-cat="${c.id}" class="${state.view==='cat'&&state.id===c.id?'on':''}">${esc(c.name)}</button>`).join('')}</nav>
+        </header>
+        <div class="blog-body">
+          <main>${content()}</main>
+          <aside class="side">
+            <button class="widget w-order" data-go="order">🍎 사과 주문하기<br><small style="font-weight:400">판매 기간에만 열려요</small></button>
+            <button class="widget w-kakao" data-kakao>💬 카카오톡 문의</button>
+            <button class="widget w-neighbor" data-neighbor>＋ 이웃 추가하고<br>판매 소식 받기</button>
+            <h4>카테고리</h4><ul>${counts()}</ul>
+          </aside>
+        </div>`;
+    } else {
+      const notice = POSTS.find(p=>p.cat==='notice');
+      root.innerHTML = `
+        <div class="m-top"><span>blog.naver.com</span><span>☰</span></div>` +
+        (state.view==='home' ? `
+        <div class="m-cover ph1"><h1>그해사과</h1><p>내 어린 시절이 익어가는 곳 · 안동 녹전 가족 과수원</p></div>
+        <div class="m-pad">
+          <p class="m-intro">경북 안동 녹전면, 가족이 키운 사과를 당신의 식탁에 전합니다.</p>
+          <div class="m-btns">
+            <button class="btn-red" style="background:var(--red);color:#fff" data-go="order">🍎 주문하기</button>
+            <button style="background:#FEE500;color:#3A1D1D" data-kakao>💬 카톡 문의</button>
+          </div>
+          ${notice ? `<div class="pinned" style="margin-top:14px"><span class="label">대표 글</span><button data-post="${notice.id}" style="font-size:16px">${tHtml(notice.title)}</button></div>` : ''}
+          <div class="m-cats">${CATS.map(c=>`<button data-cat="${c.id}">${esc(c.name)}</button>`).join('')}</div>
+          <h3 class="section-h" style="font-size:18px">최근 글</h3>${listHtml(POSTS)}
+        </div>` : `<div class="m-pad" style="padding:12px 0">${content()}</div>`);
+      if(state.view!=='home'){ $$('.back', root).forEach(b=>b.style.marginLeft='16px'); $$('.section-h,.empty', root).forEach(b=>b.style.margin='0 16px 12px'); $$('.post-list', root).forEach(b=>b.style.padding='0 16px'); }
+    }
+  }
+
+  root.addEventListener('click', e => {
+    const b = e.target.closest('button,[data-go]');
+    if(!b) return;
+    if(b.dataset.post) go({view:'post', id:b.dataset.post});
+    else if(b.dataset.cat) go({view:'cat', id:b.dataset.cat});
+    else if('home' in b.dataset) go({view:'home'});
+    else if('notes' in b.dataset) b.nextElementSibling.classList.toggle('on');
+    else if(b.dataset.go === 'order') showView('order');
+    else if('kakao' in b.dataset) toast('실제 블로그에서는 카카오톡 채널 채팅으로 연결됩니다.');
+    else if('neighbor' in b.dataset) toast('실제 블로그에서는 네이버 이웃 추가 버튼이 동작합니다.');
+  });
+  draw();
+}
+
+/* ---------- 탭 전환 ---------- */
+function showView(v){
+  $$('.proto-bar .tab').forEach(t=>t.classList.toggle('on', t.dataset.view===v));
+  $$('.view').forEach(s=>s.classList.toggle('on', s.id==='view-'+v));
+  if(v==='ledger') drawLedger();
+  window.scrollTo({top:0});
+}
+$$('.proto-bar .tab').forEach(t=>t.addEventListener('click',()=>showView(t.dataset.view)));
+
+let toastEl;
+function toast(msg){
+  if(!toastEl){ toastEl = document.createElement('div'); toastEl.style.cssText='position:fixed;left:50%;bottom:24px;transform:translateX(-50%);background:#3A2E26;color:#fff;padding:12px 18px;border-radius:10px;font-size:15px;z-index:99;max-width:90vw;box-shadow:0 4px 16px rgba(0,0,0,.25)'; document.body.appendChild(toastEl); }
+  toastEl.textContent = msg; toastEl.style.display='block';
+  clearTimeout(toastEl._t); toastEl._t = setTimeout(()=>toastEl.style.display='none', 2600);
+}
+
+/* ---------- 데이터 (체험용, 이 브라우저에만 저장) ---------- */
+const DEFAULT_PRODUCTS = [
+  {id:'home', name:'가정용', spec:'5kg · ○~○과', price:0, stock:20},
+  {id:'gift', name:'선물용', spec:'5kg · ○~○과', price:0, stock:10}
+];
+let products = store.get('products', DEFAULT_PRODUCTS);
+let orders = store.get('orders', []);
+const STATUSES = ['접수','입금대기','입금확인','발송완료','후기요청','완료','취소'];
+const save = () => { store.set('products', products); store.set('orders', orders); };
+
+const boxesOf = o => Object.values(o.items).reduce((a,b)=>a+b,0);
+const amountOf = o => products.reduce((s,p)=>s + (o.items[p.id]||0) * (p.price||0), 0);
+const priceKnown = () => products.every(p=>p.price>0);
+const soldOf = pid => orders.filter(o=>o.status!=='취소').reduce((s,o)=>s+(o.items[pid]||0),0);
+const leftOf = p => p.stock - soldOf(p.id);
+function newOrderNo(d){
+  const ymd = d.toISOString().slice(2,10).replace(/-/g,'');
+  const n = orders.filter(o=>o.no.startsWith(ymd)).length + 1;
+  return ymd + '-' + String(n).padStart(2,'0');
+}
+
+/* ---------- 주문서 ---------- */
+function drawProdRows(){
+  $('#prod-rows').innerHTML = products.map(p=>{
+    const left = Math.max(0, leftOf(p));
+    const opts = Array.from({length: Math.min(left,5)+1}, (_,i)=>`<option value="${i}">${i}박스</option>`).join('');
+    return `<div class="prod-row">
+      <div><div class="pn">${esc(p.name)} <span class="ps">${esc(p.spec)}</span></div>
+      <div class="ps">${p.price>0 ? won(p.price)+' (택배비 포함)' : '<mark class="todo">가격 미정</mark>'} · 남은 수량 ${left}박스</div></div>
+      ${left>0 ? `<select name="q-${p.id}">${opts}</select>` : '<b style="color:var(--red)">마감</b>'}
+    </div>`;
+  }).join('');
+  updateTotal();
+}
+function readItems(){
+  const f = $('#order-form'); const items = {};
+  products.forEach(p=>{ const s = f.elements['q-'+p.id]; items[p.id] = s ? +s.value : 0; });
+  return items;
+}
+function updateTotal(){
+  const items = readItems(); const o = {items};
+  const b = boxesOf(o);
+  $('#order-total').innerHTML = `합계 ${b}박스` + (b ? (priceKnown() ? ` · ${won(amountOf(o))}` : ` · <mark class="todo">가격 확정 후 계산</mark>`) : '');
+}
+$('#order-form').addEventListener('change', e=>{
+  if(e.target.name==='same') $('#recv-extra').style.display = e.target.value==='no' ? 'block' : 'none';
+  updateTotal();
+});
+$('#order-form').addEventListener('submit', e=>{
+  e.preventDefault();
+  const f = e.target; const v = n => (f.elements[n].value||'').trim();
+  const items = readItems(); const err = $('#order-err');
+  const same = f.elements['same'].value === 'yes';
+  if(!f.elements['agree'].checked) return err.textContent = '개인정보 수집·이용에 동의해 주세요.';
+  if(!v('name')) return err.textContent = '주문자 성함을 적어 주세요.';
+  if(!/^01[0-9]-?\d{3,4}-?\d{4}$/.test(v('phone'))) return err.textContent = '연락처를 010-0000-0000 형식으로 적어 주세요.';
+  if(!boxesOf({items})) return err.textContent = '상품을 1박스 이상 골라 주세요.';
+  if(!same && !v('rname')) return err.textContent = '받는 분 성함을 적어 주세요.';
+  if(v('addr').length < 8) return err.textContent = '주소를 우편번호와 함께 자세히 적어 주세요.';
+  err.textContent = '';
+  const now = new Date();
+  const o = {
+    no:newOrderNo(now), date:now.toISOString().slice(0,10), name:v('name'), phone:v('phone'),
+    rname: same ? v('name') : v('rname'), rphone: same ? v('phone') : v('rphone'),
+    addr:v('addr'), memo:v('memo'), card:v('card'), news:f.elements['news'].checked,
+    items, status:'접수', paid:'', shipped:'', invoice:'', sample:false
+  };
+  orders.push(o); save();
+  f.style.display='none';
+  $('#order-done').style.display='block';
+  $('#order-done').innerHTML = `
+    <div class="gform-head"><h2>주문이 접수되었습니다</h2>
+      <p style="margin:0">손님 화면에는 이 안내가 보이고, 판매자는 아래 문자를 보냅니다.</p></div>
+    <div class="q"><b>판매자가 보낼 입금 안내 문자 (주문번호 ${esc(o.no)})</b>${smsHtml(o,'입금대기')}
+      <p class="hint">이 주문은 '주문장부' 탭에 들어갔어요. 상태를 바꿔 가며 흐름을 확인해 보세요.</p>
+      <div style="display:flex;gap:8px;flex-wrap:wrap">
+        <button class="btn btn-green" id="to-ledger">주문장부 보기</button>
+        <button class="btn btn-line" id="again">한 번 더 주문해 보기</button>
+      </div></div>`;
+  $('#to-ledger').onclick = ()=>showView('ledger');
+  $('#again').onclick = ()=>{ f.reset(); $('#recv-extra').style.display='none'; f.style.display='block'; $('#order-done').style.display='none'; drawProdRows(); window.scrollTo({top:0}); };
+});
+
+/* ---------- 문자 양식 ---------- */
+function itemText(o){ return products.filter(p=>o.items[p.id]).map(p=>`${p.name} ${o.items[p.id]}박스`).join(', '); }
+function amountText(o){ return priceKnown() ? won(amountOf(o)) : '[가격 확정 후]'; }
+const MSG = {
+  '입금대기': o => `[그해사과] ${o.name}님, 주문 감사합니다 🍎\n주문번호: ${o.no}\n상품: ${itemText(o)}\n금액: ${amountText(o)} (택배비 포함)\n입금계좌: [은행] [계좌번호] ([예금주])\n입금기한: 주문 후 24시간 안\n※ 입금자명은 주문자 성함으로 부탁드립니다.`,
+  '입금확인': o => `[그해사과] ${o.name}님, 입금 확인되었습니다. 주문이 확정되었어요.\n[발송 예정일]에 수확·선별해서 보내드리겠습니다.`,
+  '발송완료': o => `[그해사과] ${o.name}님, 오늘 사과를 보냈습니다.\n[택배사] 송장번호 ${o.invoice || '[송장번호]'}\n받으시면 바로 상자를 열어 서늘한 곳(또는 냉장)에 보관해 주세요.\n혹시 상한 사과가 있으면 사진과 함께 알려주세요.`,
+  '후기요청': o => `[그해사과] ${o.name}님, 사과는 잘 받으셨나요?\n혹시 상한 것이나 불편한 점이 있으면 편하게 말씀해 주세요. 바로 챙겨드릴게요.\n드셔보시고 괜찮으셨다면 짧은 한 줄 후기도 큰 힘이 됩니다 🍎`,
+  '취소': o => `[그해사과] ${o.name}님, ${o.no} 주문 입금이 확인되지 않아 주문이 취소되었습니다.\n다시 주문을 원하시면 언제든 말씀해 주세요.`
+};
+function smsHtml(o, st){
+  const f = MSG[st]; if(!f) return '';
+  return `<div class="sms"><div class="from">문자 → ${esc(o.phone)}</div><div class="bubble">${esc(f(o)).replace(/\[([^\]]+)\]/g,'<mark class="todo">[$1]</mark>')}</div></div>`;
+}
+
+/* ---------- 주문장부 ---------- */
+let sub = 'orders';
+$('#ledger-tabs').addEventListener('click', e=>{
+  const b = e.target.closest('button'); if(!b) return;
+  sub = b.dataset.sub;
+  $$('#ledger-tabs button').forEach(x=>x.classList.toggle('on', x===b));
+  $('#msg-preview').innerHTML=''; drawLedger();
+});
+function drawLedger(){
+  const el = $('#ledger-body');
+  if(sub==='orders'){
+    if(!orders.length){ el.innerHTML = `<div class="empty">아직 주문이 없어요. '주문서 체험' 탭에서 주문하거나 아래 <b>예시 주문 3건 넣기</b>를 눌러 보세요.</div>`; return; }
+    el.innerHTML = `<div class="table-wrap"><table class="sheet"><thead><tr>
+      <th>주문번호</th><th>주문일</th><th>주문자</th><th>연락처</th><th>받는 분</th><th>상품</th><th>박스</th><th>금액</th><th>상태</th><th>입금확인일</th><th>송장번호</th><th>문자</th></tr></thead><tbody>
+      ${orders.map((o,i)=>`<tr class="st-${o.status}">
+        <td><b>${esc(o.no)}</b>${o.sample?' <small style="color:var(--muted)">(예시)</small>':''}</td>
+        <td>${esc(o.date)}</td><td>${esc(o.name)}</td><td>${esc(o.phone)}</td>
+        <td title="${esc(o.addr)}">${esc(o.rname)}</td>
+        <td>${esc(itemText(o))}</td><td>${boxesOf(o)}</td>
+        <td>${priceKnown()?won(amountOf(o)):'<mark class="todo">미정</mark>'}</td>
+        <td><select data-i="${i}" data-f="status">${STATUSES.map(s=>`<option ${s===o.status?'selected':''}>${s}</option>`).join('')}</select></td>
+        <td>${esc(o.paid)}</td>
+        <td><input data-i="${i}" data-f="invoice" value="${esc(o.invoice)}" placeholder="발송 시 입력"></td>
+        <td><button class="btn btn-line btn-sm" data-msg="${i}">보기</button></td>
+      </tr>`).join('')}</tbody></table></div>
+      <p class="hint" style="margin-top:8px">상태 순서: 접수 → 입금대기 → 입금확인 → 발송완료 → 후기요청 → 완료 (+ 취소). 색은 시트의 '조건부 서식'으로 똑같이 만들 수 있어요.</p>`;
+  } else if(sub==='stock'){
+    el.innerHTML = `<p class="hint">가격·수량을 직접 고쳐 보세요. 주문서와 금액 계산에 바로 반영됩니다. <mark class="todo">지금 값은 임시 값</mark>이에요.</p>
+      <div class="table-wrap"><table class="sheet" style="min-width:600px"><thead><tr><th>상품</th><th>규격</th><th>가격 (택배비 포함)</th><th>준비 수량</th><th>판매 수량</th><th>남은 수량</th></tr></thead><tbody>
+      ${products.map((p,i)=>{ const left = leftOf(p); return `<tr>
+        <td><b>${esc(p.name)}</b></td>
+        <td><input data-p="${i}" data-f="spec" value="${esc(p.spec)}"></td>
+        <td><input data-p="${i}" data-f="price" type="number" min="0" step="1000" value="${p.price||''}" placeholder="미정"></td>
+        <td><input data-p="${i}" data-f="stock" type="number" min="0" value="${p.stock}" style="width:80px"></td>
+        <td>${soldOf(p.id)}</td>
+        <td class="${left<=3?'low':''}">${left}${left<=3?' ⚠ 공지 수량 갱신':''}${left<=0?' · 주문서 마감':''}</td></tr>`; }).join('')}
+      </tbody></table></div>
+      <p class="hint" style="margin-top:8px">남은 수량이 3박스 이하가 되면 빨간색으로 바뀌어요. 그때 블로그 판매 공지의 남은 수량 줄도 함께 고칩니다.</p>`;
+  } else if(sub==='customers'){
+    const list = orders.filter(o=>o.news && o.status!=='취소');
+    el.innerHTML = `<p class="hint">'다음 판매 소식 받기'에 <b>동의한 손님만</b> 이 탭으로 옮깁니다. 그만 받겠다고 하시면 바로 지웁니다.</p>` +
+      (list.length ? `<div class="table-wrap"><table class="sheet" style="min-width:560px"><thead><tr><th>이름</th><th>연락처</th><th>첫 구매일</th><th>구매 상품</th><th>소식 수신</th></tr></thead><tbody>
+      ${list.map(o=>`<tr><td>${esc(o.name)}</td><td>${esc(o.phone)}</td><td>${esc(o.date)}</td><td>${esc(itemText(o))}</td><td>동의</td></tr>`).join('')}</tbody></table></div>`
+      : `<div class="empty">소식 받기에 동의한 손님이 아직 없어요.</div>`);
+  } else {
+    const live = orders.filter(o=>o.status!=='취소');
+    const boxes = live.reduce((s,o)=>s+boxesOf(o),0);
+    const repeatable = live.filter(o=>o.news).length;
+    el.innerHTML = `<div class="kpis">
+      <div class="kpi"><div class="n">${live.length}건</div><div class="l">주문 (취소 제외)</div></div>
+      <div class="kpi"><div class="n">${boxes}박스</div><div class="l">판매 박스</div></div>
+      <div class="kpi"><div class="n">${priceKnown()?won(live.reduce((s,o)=>s+amountOf(o),0)):'—'}</div><div class="l">매출 ${priceKnown()?'':'(가격 확정 후)'}</div></div>
+      <div class="kpi"><div class="n">${repeatable}명</div><div class="l">다음 판매 소식 동의</div></div>
+      </div>
+      <h3 style="font-size:17px">상품별</h3>
+      <table class="plain">${products.map(p=>`<tr><td>${esc(p.name)}</td><td>${soldOf(p.id)}박스</td><td>${boxes?Math.round(soldOf(p.id)/boxes*100):0}%</td></tr>`).join('')}</table>
+      <p class="hint" style="margin-top:12px">판매가 끝나면 이 숫자에 택배비·포장비를 더해 '판매 회고'(direct-sales 스킬 7장)를 씁니다. 1단계에서는 판매 끝날 때 한 번만 정리해도 충분해요.</p>`;
+  }
+}
+$('#ledger-body').addEventListener('change', e=>{
+  const t = e.target;
+  if(t.dataset.i !== undefined){
+    const o = orders[+t.dataset.i];
+    if(t.dataset.f==='status'){
+      o.status = t.value;
+      if(t.value==='입금확인' && !o.paid) o.paid = new Date().toISOString().slice(0,10);
+      save(); drawLedger(); showMsg(+t.dataset.i);
+    } else { o[t.dataset.f] = t.value.trim(); save(); }
+  } else if(t.dataset.p !== undefined){
+    const p = products[+t.dataset.p];
+    p[t.dataset.f] = t.dataset.f==='spec' ? t.value : Math.max(0, +t.value||0);
+    save(); drawLedger(); drawProdRows();
+  }
+});
+$('#ledger-body').addEventListener('click', e=>{
+  const b = e.target.closest('[data-msg]'); if(b) showMsg(+b.dataset.msg);
+});
+function showMsg(i){
+  const o = orders[i];
+  const st = o.status==='접수' ? '입금대기' : o.status;
+  const html = smsHtml(o, st);
+  $('#msg-preview').innerHTML = `<h3>${esc(o.no)} · ${esc(o.name)}님께 보낼 문자 (${esc(st)})</h3>` +
+    (html || '<p class="hint">이 상태에서는 보낼 문자가 없어요.</p>');
+  $('#msg-preview').scrollIntoView({behavior:'smooth', block:'nearest'});
+}
+$('#add-sample').onclick = ()=>{
+  const d = new Date().toISOString().slice(0,10);
+  const mk = (name, phone, items, status, news) => { const o = {no:newOrderNo(new Date()), date:d, name, phone, rname:name, rphone:phone, addr:'(예시 주소)', memo:'', card:'', news, items, status, paid: status==='접수'||status==='입금대기'?'':d, shipped:'', invoice:'', sample:true}; orders.push(o); };
+  mk('예시손님A','010-0000-0001',{home:1,gift:0},'입금대기',true);
+  mk('예시손님B','010-0000-0002',{home:0,gift:2},'입금확인',false);
+  mk('예시손님C','010-0000-0003',{home:2,gift:1},'발송완료',true);
+  save(); drawLedger(); drawProdRows();
+};
+$('#reset-all').onclick = ()=>{
+  orders = []; products = JSON.parse(JSON.stringify(DEFAULT_PRODUCTS));
+  save(); $('#msg-preview').innerHTML=''; drawLedger(); drawProdRows(); toast('체험 데이터를 모두 지웠어요.');
+};
+
+/* ---------- 시작 ---------- */
+makeBlog($('#pc-blog'), false);
+makeBlog($('#m-screen'), true);
+drawProdRows();
+})();
+</script>
+</body>
+</html>
