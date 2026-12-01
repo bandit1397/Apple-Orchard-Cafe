@@ -7,7 +7,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;700&family=Noto+Serif+KR:wght@500;700;900&display=swap">
 <style>
-:root{--ivory:#FAF6EE;--red:#B8282E;--green:#4F6B3A;--ink:#3A2E26;--muted:#7A6B5F;--line:#E6DCCB}
+:root{--ivory:#F7F3E9;--red:#A43D32;--green:#48563C;--ink:#33332E;--muted:#7A6B5F;--line:#E6DCCB}
 *{box-sizing:border-box}
 body{margin:0;background:#EFE8DA;color:var(--ink);font-family:"Noto Sans KR",sans-serif;font-size:16px;line-height:1.7}
 body.only{background:transparent}
@@ -51,7 +51,7 @@ th{background:var(--ivory)}
 
 <div class="wrap">
   <h1>그해사과 로고 · 타이틀 시안</h1>
-  <p class="hint">브랜드 3색(아이보리 #FAF6EE · 사과빛 적색 #B8282E · 잎사귀 녹색 #4F6B3A, 글자 #3A2E26)만 사용했습니다. 브랜드명 '그해사과'와 슬로건은 아직 가칭입니다.</p>
+  <p class="hint">브랜드 3색(아이보리 #F7F3E9 · 사과빛 적색 #A43D32 · 잎사귀 녹색 #48563C, 글자 #33332E)만 사용했습니다. 브랜드명 '그해사과'와 슬로건은 아직 가칭입니다.</p>
 
   <h2>★ 최종안</h2>
   <p class="hint">로고 <b>B안 · 나이테 사과</b> ("그해" — 한 해 한 해 쌓인 시간) + 노을빛 고향 풍경 타이틀. 먼 산 능선, 과수원까지 이어지는 흙길, 저녁 하늘의 새 두 마리로 "고향에 돌아가는 길"의 느낌을 담았습니다. 사진 없이 지금 바로 쓸 수 있습니다.</p>
@@ -136,7 +136,7 @@ th{background:var(--ivory)}
 <script>
 (function(){
 'use strict';
-const C = {ivory:'#FAF6EE', red:'#B8282E', green:'#4F6B3A', ink:'#3A2E26', g2:'#8FA57A', g3:'#C9D6BA', r2:'#F3DCD9', sand:'#F3EADB'};
+const C = {ivory:'#F7F3E9', red:'#A43D32', green:'#48563C', ink:'#33332E', g2:'#8FA57A', g3:'#C9D6BA', r2:'#F3DCD9', sand:'#F3EADB'};
 const SERIF = `font-family="Noto Serif KR, serif"`;
 const SANS  = `font-family="Noto Sans KR, sans-serif"`;
 const APPLE = 'M50 30 C42 22 22 20 16 36 C10 52 18 74 30 84 C37 90 44 90 50 86 C56 90 63 90 70 84 C82 74 90 52 84 36 C78 20 58 22 50 30 Z';
@@ -169,7 +169,7 @@ function sym(kind, mono){
     <circle cx="50" cy="50" r="47" fill="${mono ? 'none' : C.ivory}" stroke="${red}" stroke-width="3"/>
     <circle cx="50" cy="50" r="25" fill="none" stroke="${red}" stroke-width="1.2"/>
     <text ${SERIF} font-weight="900" font-size="11" fill="${red}" letter-spacing="2.5" text-anchor="middle"><textPath href="#${id}t" startOffset="50%">그해사과</textPath></text>
-    <text ${SANS} font-weight="700" font-size="6.2" fill="${green}" letter-spacing="1.6" text-anchor="middle"><textPath href="#${id}b" startOffset="50%">ANDONG · NOKJEON</textPath></text>
+    <text ${SANS} font-weight="700" font-size="6.2" fill="${green}" letter-spacing="1.6" text-anchor="middle"><textPath href="#${id}b" startOffset="50%">안동 · 녹전</textPath></text>
     <circle cx="16.5" cy="58" r="1.6" fill="${red}"/><circle cx="83.5" cy="58" r="1.6" fill="${red}"/>
     <g transform="translate(50 53) scale(.36) translate(-50 -53)">
       <path d="${APPLE}" fill="${red}"/>
@@ -186,7 +186,7 @@ function logoHorizontal(kind, mono){
   return svg(540, 140, `
     ${symAt(kind, 8, 10, 120, mono)}
     <text x="148" y="84" ${SERIF} font-weight="900" font-size="64" fill="${red}" letter-spacing="4">그해사과</text>
-    <text x="151" y="114" ${SANS} font-weight="700" font-size="13.5" fill="${green}" letter-spacing="3.2">ANDONG NOKJEON FAMILY FARM</text>`);
+    <text x="151" y="114" ${SANS} font-weight="700" font-size="13.5" fill="${green}" letter-spacing="2">경북 안동 녹전 · 가족 과수원</text>`);
 }
 function logoProfile(kind){
   if(kind === 'C') return svg(400, 400, `<rect width="400" height="400" fill="${C.ivory}"/>${symAt('C', 50, 50, 300)}`);
@@ -243,7 +243,7 @@ function titleA(kind){
     ${orchard(w, h, 200, {treeFrom: 560})}
     ${symAt(kind, 56, 44, 92)}
     <text x="162" y="112" ${SERIF} font-weight="900" font-size="66" fill="${C.red}" letter-spacing="5">그해사과</text>
-    <text x="165" y="140" ${SANS} font-weight="700" font-size="13" fill="${C.green}" letter-spacing="3.4">ANDONG NOKJEON FAMILY FARM</text>
+    <text x="165" y="140" ${SANS} font-weight="700" font-size="13" fill="${C.green}" letter-spacing="2">경북 안동 녹전 · 가족 과수원</text>
     <text x="60" y="212" ${SERIF} font-weight="700" font-size="30" fill="${C.ink}">내 어린 시절이 익어가는 곳</text>
     <text x="61" y="244" ${SANS} font-size="16" fill="${C.ink}" opacity=".8">경북 안동 녹전면 · 가족 과수원 · 산지 직송</text>`);
 }
@@ -264,7 +264,7 @@ function titleB(kind){
     <path d="M500 0 L430 ${h}" stroke="${C.red}" stroke-width="5"/>
     ${symAt(kind, 50, 56, 84)}
     <text x="146" y="118" ${SERIF} font-weight="900" font-size="58" fill="${C.red}" letter-spacing="4">그해사과</text>
-    <text x="149" y="144" ${SANS} font-weight="700" font-size="12" fill="${C.green}" letter-spacing="3">ANDONG NOKJEON FAMILY FARM</text>
+    <text x="149" y="144" ${SANS} font-weight="700" font-size="12" fill="${C.green}" letter-spacing="2">경북 안동 녹전 · 가족 과수원</text>
     <text x="54" y="222" ${SERIF} font-weight="700" font-size="27" fill="${C.ink}">내 어린 시절이 익어가는 곳</text>
     <text x="55" y="256" ${SANS} font-size="15" fill="${C.ink}" opacity=".8">경북 안동 녹전면 가족 과수원</text>
     <rect x="54" y="284" width="150" height="34" rx="17" fill="${C.green}"/>
@@ -279,13 +279,13 @@ function cover(kind){
     ${orchard(w, h, 800, {treeFrom: 30, flat: true, ground: 60})}
     ${symAt(kind, 455, 230, 170)}
     <text x="540" y="530" text-anchor="middle" ${SERIF} font-weight="900" font-size="118" fill="${C.red}" letter-spacing="8">그해사과</text>
-    <text x="540" y="582" text-anchor="middle" ${SANS} font-weight="700" font-size="24" fill="${C.green}" letter-spacing="6">ANDONG NOKJEON FAMILY FARM</text>
+    <text x="540" y="582" text-anchor="middle" ${SANS} font-weight="700" font-size="24" fill="${C.green}" letter-spacing="2">경북 안동 녹전 · 가족 과수원</text>
     <text x="540" y="672" text-anchor="middle" ${SERIF} font-weight="700" font-size="46" fill="${C.ink}">내 어린 시절이 익어가는 곳</text>`);
 }
 function widget(kind, type){
   const order = type === 'order';
   return svg(170, 120, `
-    <rect width="170" height="120" rx="12" fill="${order ? C.red : C.green}"/>
+    <rect width="170" height="120" rx="4" fill="${order ? C.red : C.green}"/>
     ${order ? symAt('A', 66, 12, 38, '#fff') : `<path d="M57 22 h56 a10 10 0 0 1 10 10 v26 a10 10 0 0 1 -10 10 h-34 l-14 11 v-11 h-8 a10 10 0 0 1 -10 -10 v-26 a10 10 0 0 1 10 -10z" fill="#fff"/><circle cx="72" cy="45" r="3.5" fill="${C.green}"/><circle cx="85" cy="45" r="3.5" fill="${C.green}"/><circle cx="98" cy="45" r="3.5" fill="${C.green}"/>`}
     <text x="85" y="${order ? 78 : 96}" text-anchor="middle" ${SANS} font-weight="700" font-size="${order ? 21 : 18}" fill="#fff">${order ? '사과 주문하기' : '카톡으로 문의'}</text>
     ${order ? `<text x="85" y="101" text-anchor="middle" ${SANS} font-size="12.5" fill="#fff" opacity=".9">판매 기간에만 열려요</text>` : ''}`);
@@ -339,7 +339,7 @@ function titleFinal(){
     <rect x="0" y="${h-22}" width="${w}" height="22" fill="${C.green}"/>
     ${symAt('B', 56, 40, 94)}
     <text x="164" y="110" ${SERIF} font-weight="900" font-size="66" fill="${C.red}" letter-spacing="5">그해사과</text>
-    <text x="167" y="138" ${SANS} font-weight="700" font-size="13" fill="${C.green}" letter-spacing="3.4">ANDONG NOKJEON FAMILY FARM</text>
+    <text x="167" y="138" ${SANS} font-weight="700" font-size="13" fill="${C.green}" letter-spacing="2">경북 안동 녹전 · 가족 과수원</text>
     <text x="60" y="206" ${SERIF} font-weight="700" font-size="31" fill="${C.ink}">내 어린 시절이 익어가는 곳</text>
     <text x="61" y="240" ${SANS} font-size="16" fill="${C.ink}" opacity=".82">경북 안동 녹전면, 가족이 키운 사과를 당신의 식탁에 전합니다</text>`);
 }
@@ -352,7 +352,7 @@ function coverFinal(){
     <rect x="0" y="${h-50}" width="${w}" height="50" fill="${C.green}"/>
     ${symAt('B', 455, 210, 170)}
     <text x="540" y="510" text-anchor="middle" ${SERIF} font-weight="900" font-size="118" fill="${C.red}" letter-spacing="8">그해사과</text>
-    <text x="540" y="562" text-anchor="middle" ${SANS} font-weight="700" font-size="24" fill="${C.green}" letter-spacing="6">ANDONG NOKJEON FAMILY FARM</text>
+    <text x="540" y="562" text-anchor="middle" ${SANS} font-weight="700" font-size="24" fill="${C.green}" letter-spacing="2">경북 안동 녹전 · 가족 과수원</text>
     <text x="540" y="650" text-anchor="middle" ${SERIF} font-weight="700" font-size="46" fill="${C.ink}">내 어린 시절이 익어가는 곳</text>`);
 }
 
