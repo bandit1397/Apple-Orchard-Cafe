@@ -171,7 +171,51 @@ table.plain th,table.plain td{border-bottom:1px solid var(--line);padding:8px 10
 table.plain th{background:var(--ivory)}
 .footer-note{max-width:966px;margin:0 auto;color:var(--muted);font-size:13px;text-align:center}
 
+/* ---------- 최종안: 감성 요소 ---------- */
+.title-area.final{padding:0;background:var(--ivory)}
+.hero-img{display:block;width:100%;height:auto}
+.title-area.final .menu{padding:0 20px;background:var(--paper)}
+.profile{background:var(--paper);border:1px solid var(--line);border-radius:12px;padding:16px 14px;text-align:center;margin-bottom:14px}
+.profile img{width:96px;height:96px;border-radius:50%;display:block;margin:0 auto 8px;border:3px solid var(--ivory);box-shadow:0 0 0 1px var(--line)}
+.profile b{display:block;font-size:16px}
+.profile p{margin:6px 0 0;font-size:13.5px;color:var(--muted);line-height:1.6}
+.wimg{display:block;width:100%;background:none;border:0;padding:0;margin-bottom:10px}
+.wimg img{display:block;width:170px;max-width:100%;height:auto;margin:0 auto;border-radius:12px}
+.band{position:relative;margin:4px 0 26px;padding:34px 30px 30px;border-radius:14px;background:linear-gradient(160deg,#F7EFE3 0%,#F4E2D6 100%);overflow:hidden}
+.band::after{content:"";position:absolute;right:-30px;bottom:-40px;width:180px;height:180px;border-radius:50%;background:radial-gradient(circle,#F0C3B4 0%,rgba(240,195,180,0) 70%)}
+.band .eyebrow{font-size:12px;letter-spacing:3px;color:var(--green);font-weight:700}
+.band blockquote{margin:10px 0 18px;font-family:"Noto Serif KR",serif;font-size:25px;line-height:1.6;color:var(--ink);position:relative;z-index:1}
+.band blockquote::before{content:"“";display:block;font-size:54px;line-height:.6;color:var(--red);margin-bottom:6px}
+.band .sign{font-size:14px;color:var(--muted);position:relative;z-index:1}
+.band .go{position:relative;z-index:1;margin-top:16px;background:var(--paper);border:1px solid var(--line);border-radius:999px;padding:8px 18px;font-weight:700;color:var(--green);font-size:15px}
+.seasons{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin:0 0 26px}
+.season{background:var(--paper);border:1px solid var(--line);border-radius:12px;padding:14px 10px 12px;text-align:center}
+.season svg{display:block;margin:0 auto 6px}
+.season b{display:block;font-family:"Noto Serif KR",serif;font-size:16px}
+.season span{font-size:13px;color:var(--muted)}
+.products{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin:0 0 26px}
+.prod{background:var(--paper);border:1px solid var(--line);border-radius:14px;overflow:hidden;display:flex;flex-direction:column}
+.prod .pic{height:120px;display:flex;align-items:center;justify-content:center}
+.prod .pic.home{background:linear-gradient(135deg,#EEF2E6,#DCE5D0)}
+.prod .pic.gift{background:linear-gradient(135deg,#F7E9E3,#EFD2C8)}
+.prod .txt{padding:14px 16px 16px;flex:1;display:flex;flex-direction:column}
+.prod .kind{font-size:12px;font-weight:700;letter-spacing:2px;color:var(--green)}
+.prod h4{margin:2px 0 4px;font-family:"Noto Serif KR",serif;font-size:19px}
+.prod p{margin:0 0 12px;font-size:14px;color:var(--muted);flex:1}
+.prod button{border:0;border-radius:10px;padding:10px;font-weight:700;background:var(--red);color:#fff}
+.apply{display:none;margin:-14px 0 22px;font-size:12.5px;color:#6A5300;background:#FFF6D6;border:1px dashed #D9B84A;border-radius:8px;padding:6px 10px;line-height:1.6}
+body.show-apply .apply{display:block}
+.m-coverimg{display:block;width:100%;height:auto}
+.phone .band{margin:0 0 18px;padding:22px 18px 20px}
+.phone .band blockquote{font-size:19px}
+.phone .seasons{grid-template-columns:1fr 1fr}
+.phone .products{grid-template-columns:1fr}
+.proto-bar .tab.toggle{margin-left:auto;border-style:dashed}
+
 @media (max-width:760px){
+  .seasons{grid-template-columns:1fr 1fr}
+  .products{grid-template-columns:1fr}
+  .band blockquote{font-size:20px}
   body{font-size:16px}
   .blog-body{grid-template-columns:1fr;padding:20px 16px 30px}
   .title-area{padding:22px 16px 0}
@@ -192,6 +236,7 @@ table.plain th{background:var(--ivory)}
   <button class="tab" data-view="order">주문서 체험</button>
   <button class="tab" data-view="ledger">주문장부</button>
   <button class="tab" data-view="flow">운영 흐름</button>
+  <button class="tab toggle" id="apply-toggle">네이버 적용 방법 보기</button>
 </div>
 <div class="proto-note">디자인 시안입니다 · <mark>노란 표시</mark>는 아직 채워야 할 정보 · 색 상자는 실제 사진이 들어갈 자리 · 주문은 실제로 접수되지 않습니다</div>
 
@@ -890,6 +935,40 @@ function logo(size){
   </svg>`;
 }
 
+/* ---------- 감성 아이콘 (브랜드 3색) ---------- */
+const APPLE_D = 'M50 30 C42 22 22 20 16 36 C10 52 18 74 30 84 C37 90 44 90 50 86 C56 90 63 90 70 84 C82 74 90 52 84 36 C78 20 58 22 50 30 Z';
+function appleIcon(size, green){
+  return `<svg width="${size}" height="${size}" viewBox="0 0 100 100" aria-hidden="true" style="margin:0 -4px">
+    <path d="${APPLE_D}" fill="${green ? '#8FA57A' : '#B8282E'}"/>
+    <path d="M38 40 C34 46 33 54 35 60" stroke="#fff" stroke-width="4" fill="none" stroke-linecap="round" opacity=".35"/>
+    <path d="M50 30 C50 22 52 16 56 11" stroke="#3A2E26" stroke-width="4.5" fill="none" stroke-linecap="round"/>
+    <path d="M54 20 C60 9 74 7 82 10 C78 20 66 25 54 20 Z" fill="#4F6B3A"/></svg>`;
+}
+function giftIcon(){
+  return `<svg width="120" height="96" viewBox="0 0 120 96" aria-hidden="true">
+    <rect x="14" y="40" width="92" height="50" rx="4" fill="#FAF6EE" stroke="#B8282E" stroke-width="3"/>
+    <rect x="54" y="40" width="12" height="50" fill="#B8282E"/>
+    <g transform="translate(22 4) scale(.38)"><path d="${APPLE_D}" fill="#B8282E"/><path d="M54 20 C60 9 74 7 82 10 C78 20 66 25 54 20 Z" fill="#4F6B3A"/></g>
+    <g transform="translate(60 2) scale(.4)"><path d="${APPLE_D}" fill="#B8282E"/><path d="M54 20 C60 9 74 7 82 10 C78 20 66 25 54 20 Z" fill="#4F6B3A"/></g>
+    <path d="M60 40 C48 26 40 30 46 38 Z M60 40 C72 26 80 30 74 38 Z" fill="#4F6B3A"/></svg>`;
+}
+function seasonIcon(kind){
+  const s = (b) => `<svg width="64" height="64" viewBox="0 0 64 64" aria-hidden="true">${b}</svg>`;
+  if(kind==='spring'){
+    const petals = [0,72,144,216,288].map(a=>`<ellipse cx="32" cy="20" rx="8" ry="11" fill="#F6E3E1" stroke="#E8B9B5" stroke-width="1.2" transform="rotate(${a} 32 32)"/>`).join('');
+    return s(`${petals}<circle cx="32" cy="32" r="5" fill="#E9C46A"/><circle cx="32" cy="32" r="2" fill="#B8282E"/>`);
+  }
+  if(kind==='summer') return s(`<path d="M10 14 C24 18 36 22 52 16" stroke="#3A2E26" stroke-width="3" fill="none" stroke-linecap="round"/>
+    <path d="M22 17 C18 8 28 4 32 9 C30 15 26 17 22 17Z" fill="#4F6B3A"/>
+    <circle cx="20" cy="34" r="8" fill="#8FA57A"/><circle cx="36" cy="40" r="9" fill="#8FA57A"/><circle cx="48" cy="30" r="6.5" fill="#8FA57A"/>
+    <path d="M20 26 V18 M36 31 V20 M48 23 V16" stroke="#3A2E26" stroke-width="1.6"/>`);
+  if(kind==='autumn') return s(`<g transform="translate(6 4) scale(.52)"><path d="${APPLE_D}" fill="#B8282E"/><path d="M50 30 C50 22 52 16 56 11" stroke="#3A2E26" stroke-width="5" fill="none" stroke-linecap="round"/><path d="M54 20 C60 9 74 7 82 10 C78 20 66 25 54 20 Z" fill="#4F6B3A"/></g>
+    <path d="M6 58 H58" stroke="#C9A97A" stroke-width="3" stroke-linecap="round"/>
+    <path d="M44 46 C50 40 58 42 58 50 C52 52 46 52 44 46Z" fill="#D98C3A" opacity=".9"/>`);
+  return s(`<path d="M32 60 V30 M32 40 L18 24 M32 34 L46 18 M18 24 L12 14 M18 24 L22 12 M46 18 L52 10 M46 18 L40 8" stroke="#3A2E26" stroke-width="3" fill="none" stroke-linecap="round"/>
+    <circle cx="14" cy="44" r="1.6" fill="#9BB0C4"/><circle cx="50" cy="38" r="1.6" fill="#9BB0C4"/><circle cx="44" cy="54" r="1.6" fill="#9BB0C4"/><circle cx="22" cy="52" r="1.6" fill="#9BB0C4"/>`);
+}
+
 /* ---------- 게시글 불러오기 ---------- */
 const CATS = [
   {id:'story',  name:'우리 과수원 이야기'},
@@ -949,8 +1028,44 @@ function makeBlog(root, mobile){
   }
   function homeHtml(){
     const notice = POSTS.find(p=>p.cat==='notice');
-    const pinned = notice ? `<div class="pinned"><span class="label">공지</span><button data-post="${notice.id}">${tHtml(notice.title)}</button></div>` : '';
-    return `${pinned}<h3 class="section-h">과수원에서 보내는 소식 <small>FARM NEWS</small></h3>${listHtml(POSTS)}`;
+    const pinned = notice ? `<div class="pinned"><span class="label">공지</span><button data-post="${notice.id}">${tHtml(notice.title)}</button></div>
+      <div class="apply">네이버 적용: 판매 공지 글 → 글 설정 '공지사항으로 등록'. 지난 판매 공지는 고정을 풀어 주세요.</div>` : '';
+    return `${pinned}${bandHtml()}${seasonsHtml()}${productsHtml()}
+      <h3 class="section-h">과수원에서 보내는 소식 <small>FARM NEWS</small></h3>${listHtml(POSTS)}
+      <div class="apply">네이버 적용: 블로그 기본 글 목록이 자동으로 보입니다. '우리 과수원 이야기'·'과수원 일기' 카테고리는 앨범형으로 설정하면 사진이 크게 보여요.</div>`;
+  }
+  function bandHtml(){
+    const first = POSTS.find(p=>p.cat==='story');
+    return `<section class="band">
+        <div class="eyebrow">우리가 사랑하는 고향</div>
+        <blockquote>사과 한 알에<br>고향의 풍경과 가족의 마음을 담았습니다.</blockquote>
+        <div class="sign">그해사과 · 안동 녹전 가족 과수원</div>
+        ${first ? `<button class="go" data-post="${first.id}">우리 과수원 이야기 읽기 →</button>` : ''}
+      </section>
+      <div class="apply">네이버 적용: 네이버 블로그는 이런 칸을 HTML로 넣을 수 없어요. ① 이 문구를 이미지(966×300)로 만들어 '우리 과수원 이야기' 첫 글 맨 위에 넣거나 ② 타이틀 이미지 세로를 늘려 함께 넣습니다.</div>`;
+  }
+  function seasonsHtml(){
+    const S = [
+      ['spring','4월','사과꽃이 피는 봄'], ['summer','5~6월','열매를 솎아 주는 초여름'],
+      ['autumn','10~11월','빨갛게 익어 수확'], ['winter','1~2월','가지치기하는 겨울']
+    ];
+    return `<h3 class="section-h">과수원의 사계절 <small>FOUR SEASONS</small></h3>
+      <div class="seasons">${S.map(s=>`<button class="season" data-cat="diary" style="font:inherit;color:inherit">${seasonIcon(s[0])}<b>${s[1]}</b><span>${s[2]}</span></button>`).join('')}</div>
+      <div class="apply">네이버 적용: 4장의 계절 사진(정사각형)을 만들어 '과수원 일기' 카테고리 대표 글 썸네일로 쓰면 앨범형 목록에서 이렇게 보입니다. 월은 안동 사과 일반 흐름이라 우리 농장 일정으로 고쳐 주세요.</div>`;
+  }
+  function productsHtml(){
+    return `<h3 class="section-h">올해의 사과 <small>OUR APPLES</small></h3>
+      <div class="products">
+        <div class="prod"><div class="pic home">${appleIcon(70, false)}${appleIcon(54, false)}${appleIcon(62, false)}</div>
+          <div class="txt"><div class="kind">가정용</div><h4>매일 꺼내 먹는 사과</h4>
+          <p>모양은 조금 달라도 맛은 같아요. 식구들과 나눠 드시기 좋은 상자. <mark class="todo">중량·가격 미정</mark></p>
+          <button data-go="order">주문하기</button></div></div>
+        <div class="prod"><div class="pic gift">${giftIcon()}</div>
+          <div class="txt"><div class="kind">선물용</div><h4>고마운 분께 보내는 고향</h4>
+          <p>크기가 고른 사과로 골라 담아요. 받는 분 주소로 바로 보내드려요. <mark class="todo">중량·가격 미정</mark></p>
+          <button data-go="order">주문하기</button></div></div>
+      </div>
+      <div class="apply">네이버 적용: 상품별 소개 글을 '사과 주문' 카테고리에 1개씩 쓰고, 이 카드 그림을 글 대표 이미지로 씁니다. 주문하기는 글 안의 구글 설문지 링크로 연결합니다.</div>`;
   }
   function catHtml(cid){
     const c = CATS.find(x=>x.id===cid);
@@ -983,19 +1098,23 @@ function makeBlog(root, mobile){
   function draw(){
     if(!mobile){
       root.innerHTML = `
-        <header class="title-area">
-          <div class="brand">${logo(58)}<div><h1>그해사과</h1><div class="en">ANDONG NOKJEON FAMILY FARM</div></div></div>
-          <p class="slogan">내 어린 시절이 익어가는 곳</p>
-          <p class="sub">경북 안동 녹전면, 가족이 키운 사과를 당신의 식탁에 전합니다.</p>
-          <div class="hero-photo photo ph1">📷 사진 자리 — 과수원 전경 (타이틀 이미지 · 가로 약 966px)</div>
+        <header class="title-area final">
+          <img class="hero-img" src="assets/title_pc_final.png" width="966" height="360" alt="그해사과 — 내 어린 시절이 익어가는 곳, 경북 안동 녹전면 가족 과수원">
           <nav class="menu">${CATS.map(c=>`<button data-cat="${c.id}" class="${state.view==='cat'&&state.id===c.id?'on':''}">${esc(c.name)}</button>`).join('')}</nav>
         </header>
+        <div class="apply" style="margin:8px 36px 0">네이버 적용: 타이틀 = 상단배너/title_pc_final.png (꾸미기 설정 → 세부 디자인 → 타이틀 직접등록, 블로그 제목 글자 숨김). 메뉴 = '상단 메뉴 설정'에서 카테고리 6개 지정.</div>
         <div class="blog-body">
           <main>${content()}</main>
           <aside class="side">
-            <button class="widget w-order" data-go="order">🍎 사과 주문하기<br><small style="font-weight:400">판매 기간에만 열려요</small></button>
-            <button class="widget w-kakao" data-kakao>💬 카카오톡 문의</button>
+            <div class="profile">
+              <img src="assets/logo_profile_B.png" alt="그해사과 로고">
+              <b>그해사과 농부</b>
+              <p>경북 안동 녹전면에서<br>가족이 함께 사과를 키웁니다.</p>
+            </div>
+            <button class="wimg" data-go="order"><img src="assets/widget_order.png" alt="사과 주문하기"></button>
+            <button class="wimg" data-kakao><img src="assets/widget_ask.png" alt="카톡으로 문의"></button>
             <button class="widget w-neighbor" data-neighbor>＋ 이웃 추가하고<br>판매 소식 받기</button>
+            <div class="apply" style="margin:0 0 10px">네이버 적용: 프로필 = 로고/logo_profile_B.png, 배너 2개 = 메뉴버튼/*.png (위젯 직접등록 + 링크)</div>
             <h4>카테고리</h4><ul>${counts()}</ul>
           </aside>
         </div>`;
@@ -1004,7 +1123,7 @@ function makeBlog(root, mobile){
       root.innerHTML = `
         <div class="m-top"><span>blog.naver.com</span><span>☰</span></div>` +
         (state.view==='home' ? `
-        <div class="m-cover ph1"><h1>그해사과</h1><p>내 어린 시절이 익어가는 곳 · 안동 녹전 가족 과수원</p></div>
+        <img class="m-coverimg" src="assets/cover_mobile_final.png" alt="그해사과 모바일 커버">
         <div class="m-pad">
           <p class="m-intro">경북 안동 녹전면, 가족이 키운 사과를 당신의 식탁에 전합니다.</p>
           <div class="m-btns">
@@ -1013,6 +1132,7 @@ function makeBlog(root, mobile){
           </div>
           ${notice ? `<div class="pinned" style="margin-top:14px"><span class="label">대표 글</span><button data-post="${notice.id}" style="font-size:16px">${tHtml(notice.title)}</button></div>` : ''}
           <div class="m-cats">${CATS.map(c=>`<button data-cat="${c.id}">${esc(c.name)}</button>`).join('')}</div>
+          ${bandHtml()}${seasonsHtml()}${productsHtml()}
           <h3 class="section-h" style="font-size:18px">최근 글</h3>${listHtml(POSTS)}
         </div>` : `<div class="m-pad" style="padding:12px 0">${content()}</div>`);
       if(state.view!=='home'){ $$('.back', root).forEach(b=>b.style.marginLeft='16px'); $$('.section-h,.empty', root).forEach(b=>b.style.margin='0 16px 12px'); $$('.post-list', root).forEach(b=>b.style.padding='0 16px'); }
@@ -1035,12 +1155,17 @@ function makeBlog(root, mobile){
 
 /* ---------- 탭 전환 ---------- */
 function showView(v){
-  $$('.proto-bar .tab').forEach(t=>t.classList.toggle('on', t.dataset.view===v));
+  $$('.proto-bar .tab[data-view]').forEach(t=>t.classList.toggle('on', t.dataset.view===v));
   $$('.view').forEach(s=>s.classList.toggle('on', s.id==='view-'+v));
   if(v==='ledger') drawLedger();
   window.scrollTo({top:0});
 }
-$$('.proto-bar .tab').forEach(t=>t.addEventListener('click',()=>showView(t.dataset.view)));
+$$('.proto-bar .tab[data-view]').forEach(t=>t.addEventListener('click',()=>showView(t.dataset.view)));
+$('#apply-toggle').addEventListener('click', e=>{
+  const on = document.body.classList.toggle('show-apply');
+  e.currentTarget.classList.toggle('on', on);
+  e.currentTarget.textContent = on ? '네이버 적용 방법 숨기기' : '네이버 적용 방법 보기';
+});
 
 let toastEl;
 function toast(msg){

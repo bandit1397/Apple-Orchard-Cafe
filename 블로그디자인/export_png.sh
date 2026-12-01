@@ -11,6 +11,8 @@ shot(){ # 이름 가로 세로 저장경로 [logo] [transparent]
     --screenshot="$(pwd -W)/$4" "$PAGE?only=$1&logo=${5:-B}" >/dev/null 2>&1
   echo "저장: $4"
 }
+shot title_pc_final 966 360 상단배너/title_pc_final.png
+shot cover_mobile_final 1080 1080 상단배너/cover_mobile_final.png
 shot title_pc_A 966 360 상단배너/title_pc_A.png
 shot title_pc_B 966 360 상단배너/title_pc_B.png
 shot cover_mobile 1080 1080 상단배너/cover_mobile.png

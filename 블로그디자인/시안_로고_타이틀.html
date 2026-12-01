@@ -53,6 +53,17 @@ th{background:var(--ivory)}
   <h1>그해사과 로고 · 타이틀 시안</h1>
   <p class="hint">브랜드 3색(아이보리 #FAF6EE · 사과빛 적색 #B8282E · 잎사귀 녹색 #4F6B3A, 글자 #3A2E26)만 사용했습니다. 브랜드명 '그해사과'와 슬로건은 아직 가칭입니다.</p>
 
+  <h2>★ 최종안</h2>
+  <p class="hint">로고 <b>B안 · 나이테 사과</b> ("그해" — 한 해 한 해 쌓인 시간) + 노을빛 고향 풍경 타이틀. 먼 산 능선, 과수원까지 이어지는 흙길, 저녁 하늘의 새 두 마리로 "고향에 돌아가는 길"의 느낌을 담았습니다. 사진 없이 지금 바로 쓸 수 있습니다.</p>
+  <div class="card">
+    <div class="asset" id="final-title"></div>
+    <div class="spec">PC 타이틀 · 966 × 360 px · 상단배너/title_pc_final.png</div>
+  </div>
+  <div class="card" style="max-width:420px">
+    <div class="asset" id="final-cover"></div>
+    <div class="spec">모바일 커버 · 1080 × 1080 px · 상단배너/cover_mobile_final.png</div>
+  </div>
+
   <h2>1. 로고 3안</h2>
   <p class="hint">각 안을 블로그 타이틀(가로형), 프로필·카톡 채널(정사각형, 원형으로 잘린 모습), 박스 스탬프(단색), 아주 작은 크기(32px·16px)로 보여 드립니다. 마음에 드는 안을 골라 주세요.</p>
   <div class="concepts" id="concepts"></div>
@@ -292,8 +303,62 @@ function thumb(){
     ${symAt('B', 930, 900, 100)}`);
 }
 
+/* ---------- 최종안: 노을빛 고향 풍경 ---------- */
+function farScene(w, h, top, sunX, sunY, sunR){
+  // 노을 하늘 + 해 + 먼 산 능선 + 고향 가는 길 + 새
+  const y = t => top + t;
+  return `
+    <defs>
+      <linearGradient id="skyF${w}" x1="0" y1="0" x2="0" y2="1">
+        <stop offset="0" stop-color="#F7F0E4"/><stop offset=".62" stop-color="#F6E4D6"/><stop offset="1" stop-color="#F1D3C6"/>
+      </linearGradient>
+      <radialGradient id="sunF${w}" cx=".5" cy=".5" r=".5">
+        <stop offset="0" stop-color="#F0B9A8"/><stop offset=".45" stop-color="#F3CDBE" stop-opacity=".9"/><stop offset="1" stop-color="#F6E4D6" stop-opacity="0"/>
+      </radialGradient>
+    </defs>
+    <rect width="${w}" height="${h}" fill="url(#skyF${w})"/>
+    <circle cx="${sunX}" cy="${sunY}" r="${sunR*2.4}" fill="url(#sunF${w})"/>
+    <circle cx="${sunX}" cy="${sunY}" r="${sunR}" fill="#E9A592" opacity=".85"/>
+    <path d="M0 ${y(-40)} C${w*.12} ${y(-95)} ${w*.22} ${y(-70)} ${w*.32} ${y(-105)} C${w*.42} ${y(-140)} ${w*.52} ${y(-80)} ${w*.62} ${y(-110)} C${w*.74} ${y(-150)} ${w*.86} ${y(-95)} ${w} ${y(-120)} L${w} ${h} L0 ${h} Z" fill="#D9DCCB" opacity=".75"/>
+    <path d="M0 ${y(-10)} C${w*.18} ${y(-60)} ${w*.3} ${y(-30)} ${w*.45} ${y(-62)} C${w*.6} ${y(-92)} ${w*.78} ${y(-40)} ${w} ${y(-70)} L${w} ${h} L0 ${h} Z" fill="#C4CFB4" opacity=".85"/>
+    <g fill="none" stroke="${C.ink}" stroke-width="${w/600}" stroke-linecap="round" opacity=".55">
+      <path d="M${sunX-sunR*3.2} ${sunY-sunR*0.4} q${w*.008} -${w*.007} ${w*.016} 0 q${w*.008} -${w*.007} ${w*.016} 0"/>
+      <path d="M${sunX-sunR*2.2} ${sunY+sunR*0.5} q${w*.006} -${w*.005} ${w*.012} 0 q${w*.006} -${w*.005} ${w*.012} 0"/>
+    </g>`;
+}
+function roadOver(w, h, top){
+  // 언덕 사이로 과수원까지 이어지는 흙길
+  return `<path d="M${w*.30} ${h} C${w*.36} ${top+90} ${w*.52} ${top+80} ${w*.56} ${top+40} C${w*.585} ${top+20} ${w*.6} ${top+14} ${w*.62} ${top+8} L${w*.635} ${top+10} C${w*.62} ${top+30} ${w*.6} ${top+70} ${w*.5} ${top+110} C${w*.44} ${top+140} ${w*.42} ${h-20} ${w*.4} ${h} Z" fill="#EADBC3" opacity=".9"/>`;
+}
+function titleFinal(){
+  const w = 966, h = 360, top = 205;
+  return svg(w, h, `
+    ${farScene(w, h, top, 800, 120, 40)}
+    ${orchard(w, h, top, {treeFrom: 640})}
+    ${roadOver(w, h, top + 40)}
+    <rect x="0" y="${h-22}" width="${w}" height="22" fill="${C.green}"/>
+    ${symAt('B', 56, 40, 94)}
+    <text x="164" y="110" ${SERIF} font-weight="900" font-size="66" fill="${C.red}" letter-spacing="5">그해사과</text>
+    <text x="167" y="138" ${SANS} font-weight="700" font-size="13" fill="${C.green}" letter-spacing="3.4">ANDONG NOKJEON FAMILY FARM</text>
+    <text x="60" y="206" ${SERIF} font-weight="700" font-size="31" fill="${C.ink}">내 어린 시절이 익어가는 곳</text>
+    <text x="61" y="240" ${SANS} font-size="16" fill="${C.ink}" opacity=".82">경북 안동 녹전면, 가족이 키운 사과를 당신의 식탁에 전합니다</text>`);
+}
+function coverFinal(){
+  const w = 1080, h = 1080, top = 800;
+  return svg(w, h, `
+    ${farScene(w, h, top, 860, 200, 62)}
+    ${orchard(w, h, top, {treeFrom: 30, flat: true, ground: 0})}
+    ${roadOver(w, h, top + 60)}
+    <rect x="0" y="${h-50}" width="${w}" height="50" fill="${C.green}"/>
+    ${symAt('B', 455, 210, 170)}
+    <text x="540" y="510" text-anchor="middle" ${SERIF} font-weight="900" font-size="118" fill="${C.red}" letter-spacing="8">그해사과</text>
+    <text x="540" y="562" text-anchor="middle" ${SANS} font-weight="700" font-size="24" fill="${C.green}" letter-spacing="6">ANDONG NOKJEON FAMILY FARM</text>
+    <text x="540" y="650" text-anchor="middle" ${SERIF} font-weight="700" font-size="46" fill="${C.ink}">내 어린 시절이 익어가는 곳</text>`);
+}
+
 /* ---------- 내보내기용 단독 보기 (?only=이름) ---------- */
 const ASSETS = {
+  title_pc_final: () => titleFinal(), cover_mobile_final: () => coverFinal(),
   title_pc_A: k => titleA(k), title_pc_B: k => titleB(k), cover_mobile: k => cover(k),
   widget_order: () => widget('', 'order'), widget_ask: () => widget('', 'ask'), post_thumb_sample: () => thumb(),
   logo_horizontal: k => logoHorizontal(k), logo_profile: k => logoProfile(k), logo_mono: k => logoMono(k)
@@ -336,6 +401,8 @@ document.getElementById('pick').addEventListener('click', e => {
   drawTitles();
 });
 drawTitles();
+document.getElementById('final-title').innerHTML = titleFinal();
+document.getElementById('final-cover').innerHTML = coverFinal();
 document.getElementById('w-order').innerHTML = widget('', 'order');
 document.getElementById('w-ask').innerHTML = widget('', 'ask');
 document.getElementById('thumb').innerHTML = thumb();
