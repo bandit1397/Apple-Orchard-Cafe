@@ -177,6 +177,24 @@ table.sheet input,table.sheet select{font:inherit;font-size:14px;padding:4px 6px
 .step b{display:block;color:var(--red);font-size:13px}
 .step .tool{display:inline-block;margin-top:6px;font-size:12px;background:var(--paper);border:1px solid var(--line);border-radius:999px;padding:0 8px;color:var(--muted)}
 table.plain{border-collapse:collapse;width:100%;font-size:15px}
+.rv-grid{display:grid;grid-template-columns:minmax(0,560px) minmax(0,1fr);gap:28px;max-width:1180px;margin:0 auto;align-items:start}
+.rv-admin h2{font-family:"Noto Serif KR",serif;font-size:22px;margin:0 0 4px}
+.rv-item{border-top:1px solid var(--line);padding:14px 0}
+.rv-item .who{font-weight:700}
+.rv-item .meta{font-size:13px;color:var(--earth)}
+.rv-item .txt{margin:6px 0;white-space:pre-wrap}
+.rv-item .bad{margin:4px 0 6px;color:var(--earth);white-space:pre-wrap}
+.rv-item .acts{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.rv-st{display:inline-block;font-size:12.5px;font-weight:700;padding:1px 8px;border-radius:2px;background:#EEE7D8;color:var(--earth)}
+.rv-st.on{background:var(--green-soft);color:var(--green)}
+.rv-st.no{background:#F1E4E1;color:var(--red)}
+.rv-draft{width:100%;min-height:220px;font:inherit;font-size:14px;line-height:1.7;padding:12px;border:1px solid var(--line);background:#FFFDF9}
+.rv-list .rv{padding:18px 0;border-bottom:1px solid var(--line)}
+.rv-list .rv .who{font-weight:700;color:var(--green)}
+.rv-list .rv q{display:block;quotes:none;margin:6px 0 0;font-family:"Noto Serif KR",serif;font-size:17px;line-height:1.8;white-space:pre-wrap}
+.rv-list .rv .bad{margin-top:8px;font-size:15px;color:var(--earth);white-space:pre-wrap}
+.rv-exbadge{display:inline-block;font-size:11px;font-weight:700;color:#fff;background:#8A7A68;border-radius:2px;padding:0 6px;margin-left:6px;vertical-align:2px}
+@media (max-width:900px){.rv-grid{grid-template-columns:1fr}}
 table.plain th,table.plain td{border-bottom:1px solid var(--line);padding:8px 10px;text-align:left;vertical-align:top}
 table.plain th{background:var(--ivory)}
 .footer-note{max-width:966px;margin:0 auto;color:var(--muted);font-size:13px;text-align:center}
@@ -243,6 +261,7 @@ body.show-apply .apply{display:block}
   <button class="tab" data-view="mobile">블로그 · 모바일</button>
   <button class="tab" data-view="order">주문서 체험</button>
   <button class="tab" data-view="ledger">주문장부</button>
+  <button class="tab" data-view="review">후기 체험</button>
   <button class="tab" data-view="flow">운영 흐름</button>
   <button class="tab toggle" id="ex-toggle">예시 끄기</button>
   <button class="tab toggle" id="apply-toggle" style="margin-left:0">네이버 적용 방법 보기</button>
@@ -314,6 +333,57 @@ body.show-apply .apply{display:block}
       <button class="btn btn-red" type="submit">주문서 제출 (체험)</button>
     </form>
     <div id="order-done" style="display:none"></div>
+  </div>
+</section>
+
+<!-- ===== 구매 후기 체험 ===== -->
+<section class="view" id="view-review">
+  <div class="rv-grid">
+    <div>
+      <div class="gform-head">
+        <h2>그해사과 구매 후기</h2>
+        <p style="margin:0">사과는 잘 받으셨나요? 좋았던 점도, 아쉬웠던 점도 편하게 적어 주세요. 아쉬운 말씀은 다음 판매 때 꼭 고치겠습니다.</p>
+        <p class="hint" style="margin:10px 0 0">※ 실제 운영에서는 이 문항 그대로 <b>구글 설문지</b>로 만듭니다 (<code>도구/구글설정_스크립트.gs</code>가 자동으로 만들어 줘요). 여기서는 흐름 체험용이며 입력값은 이 브라우저 안에만 남습니다.</p>
+      </div>
+      <form id="review-form" novalidate>
+        <div class="q">
+          <label class="qt">개인정보 수집·이용 동의 <span class="req">*</span></label>
+          <div class="consent">
+            · 수집 항목: 성함, 주문번호 또는 연락처 뒷자리(선택), 후기 내용<br>
+            · 목적: 후기 확인과 답변, 동의하신 경우 블로그 '구매 후기' 소개<br>
+            · 보관 기간: 블로그 소개에 동의하시면 동의를 거두실 때까지, 아니면 확인 후 3개월 뒤 삭제<br>
+            · 동의를 거부하실 수 있으나, 이 경우 후기를 받을 수 없습니다.
+          </div>
+          <label class="check"><input type="checkbox" name="agree"> 위 내용에 동의합니다 (필수)</label>
+        </div>
+        <div class="q"><label class="qt">성함 <span class="req">*</span></label><input type="text" name="name" placeholder="블로그에는 김○○처럼 일부를 가려서 올려요"></div>
+        <div class="q"><label class="qt">주문번호 또는 연락처 뒷자리 4자리</label><input type="text" name="ref" placeholder="예) 261215-03 또는 1234 — 실제 주문하신 분인지 확인하는 데만 써요"></div>
+        <div class="q"><label class="qt">사시는 지역</label><input type="text" name="region" placeholder="예) 서울, 경기 성남"></div>
+        <div class="q"><label class="qt">사과는 어떠셨어요? <span class="req">*</span></label><textarea name="text" placeholder="드셔 보신 그대로 적어 주세요"></textarea></div>
+        <div class="q"><label class="qt">아쉬웠던 점</label><textarea name="bad" placeholder="상자 상태, 크기, 배송 등 무엇이든 괜찮아요"></textarea></div>
+        <div class="q">
+          <label class="qt">블로그에 후기를 소개해도 될까요? <span class="req">*</span></label>
+          <label class="check"><input type="radio" name="consent" value="yes"> 네, 소개해도 좋아요 (이름은 일부 가려 주세요)</label>
+          <label class="check"><input type="radio" name="consent" value="no"> 아니요, 가족분들만 봐 주세요</label>
+          <p class="hint" style="margin:8px 0 0">사진도 함께 보내 주실 분은 카카오톡 채널로 보내 주세요.</p>
+        </div>
+        <div class="err" id="review-err"></div>
+        <button class="btn btn-red" type="submit">후기 보내기 (체험)</button>
+      </form>
+      <div id="review-done" style="display:none"></div>
+    </div>
+    <div class="card rv-admin" style="margin:0">
+      <h2>운영자 확인</h2>
+      <p class="hint">실제로는 구글 스프레드시트 <b>'후기' 탭</b>에서 하는 일입니다. 손님이 <b>소개에 동의한 후기만</b> 블로그에 올릴 수 있어요. 내용은 맞춤법 말고는 고치지 않습니다.</p>
+      <div id="rv-admin-list"></div>
+      <h3 style="font-size:18px">'구매 후기' 모음 글 초안</h3>
+      <p class="hint">'블로그에 올림'으로 고른 후기로 자동으로 만들어져요. 복사해서 네이버 블로그 '구매 후기' 카테고리에 새 글로 붙여 넣고, 사진은 따로 올리면 됩니다.</p>
+      <textarea class="rv-draft" id="rv-draft" readonly></textarea>
+      <div style="display:flex;gap:8px;margin-top:8px;flex-wrap:wrap">
+        <button class="btn btn-line btn-sm" id="rv-copy" type="button">초안 복사</button>
+        <button class="btn btn-line btn-sm" id="rv-reset" type="button">체험 후기 모두 지우기</button>
+      </div>
+    </div>
   </div>
 </section>
 
@@ -939,6 +1009,21 @@ const EX_ON = typeof EXAMPLES !== 'undefined' && store.get('ex', true);
 const BADGE = '<span class="ex-badge">예시 그림 · 실제 사진 아님</span>';
 const exPic = (kind, small) => `${sceneSvg(kind)}${small ? '<span class="ex-badge">예시</span>' : BADGE}`;
 const TITLE_EX = {'연도':'2026', '품종':'부사', 'N':'30'};
+// 예시 후기: 화면 모양을 보여 주기 위한 가짜 후기. 실제 손님 후기가 아니며 늘 '예시 후기' 표시가 붙는다.
+const EX_REVIEWS = [
+  {id:'ex1', example:true, name:'김민정', region:'서울', date:'2026-12-20', consent:'yes', status:'게시',
+   text:'상자 열자마자 사과 냄새가 확 났어요. 아이가 껍질째 아삭아삭 잘 먹네요.', bad:''},
+  {id:'ex2', example:true, name:'이준호', region:'경기 성남', date:'2026-12-21', consent:'yes', status:'게시',
+   text:'부모님 댁으로 보냈는데 크기가 고르고 맛있다고 하셨어요.', bad:'택배 상자 한쪽 모서리가 조금 눌려서 왔어요.'}
+];
+let reviews = store.get('reviews', []);
+const saveReviews = () => store.set('reviews', reviews);
+const allReviews = () => (EX_ON ? EX_REVIEWS : []).concat(reviews);
+const publishedReviews = () => allReviews().filter(v => v.status==='게시' && v.consent==='yes');
+const maskName = n => { n = (n||'').trim(); return n ? n[0] + '○'.repeat(Math.max(1, n.length-1)) : '익명'; };
+const exTag = v => v.example ? '<span class="rv-exbadge">예시 후기 · 실제 손님 아님</span>' : '';
+
+
 
 /* ---------- 로고 ---------- */
 function logo(size){
@@ -1059,6 +1144,7 @@ function makeBlog(root, mobile){
   function catHtml(cid){
     const c = CATS.find(x=>x.id===cid);
     const ps = POSTS.filter(p=>p.cat===cid);
+    if(cid==='review') return `<button class="back" data-home>← 홈으로</button><h3 class="section-h">${esc(c.name)}</h3>` + reviewsBlogHtml();
     return `<button class="back" data-home>← 홈으로</button><h3 class="section-h">${esc(c.name)}</h3>` +
       (ps.length ? listHtml(ps) : `<div class="empty">아직 글이 없어요.<br>${esc(EMPTY[cid]||'')}</div>`);
   }
@@ -1081,7 +1167,7 @@ function makeBlog(root, mobile){
     return homeHtml();
   }
   function counts(){
-    return CATS.map(c=>`<li><button data-cat="${c.id}">${esc(c.name)} <span class="count">(${POSTS.filter(p=>p.cat===c.id).length})</span></button></li>`).join('');
+    return CATS.map(c=>`<li><button data-cat="${c.id}">${esc(c.name)} <span class="count">(${c.id==='review' ? publishedReviews().length : POSTS.filter(p=>p.cat===c.id).length})</span></button></li>`).join('');
   }
 
   function draw(){
@@ -1136,11 +1222,13 @@ function makeBlog(root, mobile){
     else if('home' in b.dataset) go({view:'home'});
     else if('notes' in b.dataset) b.nextElementSibling.classList.toggle('on');
     else if(b.dataset.go === 'order') showView('order');
+    else if(b.dataset.go === 'review') showView('review');
     else if('kakao' in b.dataset) toast('실제 블로그에서는 카카오톡 채널 채팅으로 연결됩니다.');
     else if('neighbor' in b.dataset) toast('실제 블로그에서는 네이버 이웃 추가 버튼이 동작합니다.');
   });
   draw();
-  { const q = new URLSearchParams(location.search); if(q.get('post') && !mobile) go({view:'post', id:q.get('post')}); if(q.get('view')) showView(q.get('view')); }
+  { const q = new URLSearchParams(location.search); if(q.get('post') && !mobile) go({view:'post', id:q.get('post')}); if(q.get('cat') && !mobile) go({view:'cat', id:q.get('cat')}); }
+  return draw;
 }
 
 /* ---------- 탭 전환 ---------- */
@@ -1148,10 +1236,12 @@ function showView(v){
   $$('.proto-bar .tab[data-view]').forEach(t=>t.classList.toggle('on', t.dataset.view===v));
   $$('.view').forEach(s=>s.classList.toggle('on', s.id==='view-'+v));
   if(v==='ledger') drawLedger();
+  if(v==='review') drawReviewAdmin();
+  if(v==='pc' || v==='mobile') redrawBlogs();
   window.scrollTo({top:0});
 }
 $$('.proto-bar .tab[data-view]').forEach(t=>t.addEventListener('click',()=>showView(t.dataset.view)));
-$('#ex-toggle').textContent = EX_ON ? '예시 끄기 (빈칸 보기)' : '예시로 채워 보기';
+$('#ex-toggle').textContent = EX_ON ? '예시 끄기' : '예시 켜기';
 $('#ex-toggle').addEventListener('click', ()=>{ store.set('ex', !EX_ON); location.reload(); });
 $('#apply-toggle').addEventListener('click', e=>{
   const on = document.body.classList.toggle('show-apply');
@@ -1363,9 +1453,88 @@ $('#reset-all').onclick = ()=>{
 };
 
 /* ---------- 시작 ---------- */
-makeBlog($('#pc-blog'), false);
-makeBlog($('#m-screen'), true);
+const BLOGS = [makeBlog($('#pc-blog'), false), makeBlog($('#m-screen'), true)];
+function redrawBlogs(){ BLOGS.forEach(f=>f && f()); }
 drawProdRows();
+
+/* ---------- 구매 후기 (체험) ---------- */
+function reviewsBlogHtml(){
+  const list = publishedReviews();
+  const items = list.map(v=>`<div class="rv"><span class="who">${esc(v.region ? v.region+' ' : '')}${esc(maskName(v.name))}님</span>${exTag(v)}
+      <q>${esc(v.text)}</q>${v.bad ? `<div class="bad">아쉬웠던 점: ${esc(v.bad)}</div>` : ''}</div>`).join('');
+  return `<p style="margin:0 0 6px">받아 보신 분들이 보내 주신 이야기예요. 모두 동의를 받고, 이름은 일부 가려서, 보내 주신 그대로 옮겼어요.</p>
+    ${list.length ? `<div class="rv-list">${items}</div>` : `<div class="empty">아직 소개한 후기가 없어요.<br>${esc(EMPTY.review)}</div>`}
+    <p style="margin:18px 0 0"><span class="linkchip" data-go="review">🔗 후기 남기기: 구글 설문지 링크</span></p>
+    <div class="apply" style="margin-top:10px">네이버 적용: 이 화면은 블로그에 자동으로 생기지 않아요. 운영자가 시트의 '후기' 탭에서 동의한 후기를 골라 '구매 후기' 카테고리에 글로 올립니다. 후기 남기기 링크는 구글 설문지 링크를 글에 넣습니다.</div>`;
+}
+
+function reviewDraft(){
+  const list = publishedReviews();
+  if(!list.length) return '(블로그에 올리기로 고른 후기가 아직 없어요)';
+  const withBad = list.filter(v=>v.bad);
+  let t = `[구매 후기] 사과를 받아 보신 분들의 이야기\n\n`;
+  t += `보내 주신 후기 중 ${list.length}분의 이야기를 소개해요.\n(모두 동의를 받고 소개합니다. 이름은 일부 가렸어요.)\n\n`;
+  list.forEach(v=>{ t += `${v.region ? v.region+' ' : ''}${maskName(v.name)}님${v.example ? ' [예시 후기 — 실제 글에는 넣지 마세요]' : ''}\n"${v.text}"\n\n`; });
+  if(withBad.length){
+    t += `아쉬웠다는 말씀도 있었어요\n`;
+    withBad.forEach(v=>{ t += `"${v.bad}"\n→ 다음 판매부터는 [고친 점을 직접 적어 주세요]\n\n`; });
+  }
+  t += `──────────────\n그해사과 | 경북 안동 녹전면 가족 과수원\n· 후기 남기기 → [구글 설문지 링크]\n· 문의 → [카카오톡 채널 링크]`;
+  return t;
+}
+
+function drawReviewAdmin(){
+  const list = allReviews().slice().reverse();
+  $('#rv-admin-list').innerHTML = list.length ? list.map(v=>{
+    const st = v.status==='게시' ? '<span class="rv-st on">블로그에 올림</span>' : v.status==='안함' ? '<span class="rv-st no">올리지 않음</span>' : '<span class="rv-st">확인 전</span>';
+    const canPub = v.consent==='yes';
+    return `<div class="rv-item">
+      <div><span class="who">${esc(v.name)}</span> ${exTag(v)} <span class="meta">· ${esc(v.region||'지역 없음')} · ${esc(v.date)}${v.ref ? ' · 확인용: '+esc(v.ref) : ''}</span></div>
+      <div class="meta">블로그 소개: <b>${canPub ? '동의' : '동의 안 함'}</b> → 블로그에는 '${esc(maskName(v.name))}님'으로 보여요</div>
+      <div class="txt">${esc(v.text)}</div>${v.bad ? `<div class="bad">아쉬웠던 점: ${esc(v.bad)}</div>` : ''}
+      <div class="acts">${st}
+        ${v.example ? '' : `<button class="btn btn-green btn-sm" data-rv="${v.id}" data-st="게시" ${canPub ? '' : 'disabled title="손님이 동의하지 않아 올릴 수 없어요" style="opacity:.4"'}>블로그에 올리기</button>
+        <button class="btn btn-line btn-sm" data-rv="${v.id}" data-st="안함">올리지 않기</button>`}
+      </div></div>`;
+  }).join('') : '<p class="hint">아직 받은 후기가 없어요. 왼쪽 설문지로 후기를 하나 보내 보세요.</p>';
+  $('#rv-draft').value = reviewDraft();
+}
+$('#rv-admin-list').addEventListener('click', e=>{
+  const b = e.target.closest('[data-rv]'); if(!b || b.disabled) return;
+  const v = reviews.find(x=>x.id===b.dataset.rv); if(!v) return;
+  v.status = b.dataset.st; saveReviews(); drawReviewAdmin();
+  toast(v.status==='게시' ? '블로그 · PC 탭 → 구매 후기 카테고리에서 확인해 보세요.' : '올리지 않기로 했어요. 시트에는 기록이 남아요.');
+});
+$('#review-form').addEventListener('submit', e=>{
+  e.preventDefault();
+  const f = e.currentTarget, g = n => (f.elements[n].value||'').trim();
+  const consent = (f.querySelector('input[name=consent]:checked')||{}).value;
+  const miss = [];
+  if(!f.elements.agree.checked) miss.push('개인정보 동의');
+  if(!g('name')) miss.push('성함');
+  if(!g('text')) miss.push('후기 내용');
+  if(!consent) miss.push('블로그 소개 여부');
+  if(miss.length){ $('#review-err').textContent = '꼭 채워 주세요: ' + miss.join(', '); return; }
+  $('#review-err').textContent = '';
+  const d = new Date(), pad = n => String(n).padStart(2,'0');
+  reviews.push({id:'r'+Date.now(), name:g('name'), ref:g('ref'), region:g('region'), text:g('text'), bad:g('bad'), consent, status:'대기',
+    date:`${d.getFullYear()}-${pad(d.getMonth()+1)}-${pad(d.getDate())}`});
+  saveReviews();
+  f.style.display='none';
+  $('#review-done').style.display='block';
+  $('#review-done').innerHTML = `<div class="gform-head"><h2>후기 고맙습니다</h2>
+    <p style="margin:0">보내 주신 이야기는 가족이 함께 읽어요. ${consent==='yes' ? '블로그에 소개할 때는 이름을 일부 가려서 올릴게요.' : '블로그에는 올리지 않을게요.'}</p>
+    <p class="hint" style="margin:10px 0 0">체험: 오른쪽 '운영자 확인'에 방금 후기가 들어왔어요.</p>
+    <button class="btn btn-line" id="rv-again" type="button" style="margin-top:12px">후기 하나 더 써 보기</button></div>`;
+  $('#rv-again').onclick = ()=>{ f.reset(); f.style.display='block'; $('#review-done').style.display='none'; };
+  drawReviewAdmin();
+});
+$('#rv-copy').addEventListener('click', ()=>{
+  const t = $('#rv-draft'); t.select();
+  (navigator.clipboard ? navigator.clipboard.writeText(t.value) : Promise.reject()).then(()=>toast('초안을 복사했어요.'), ()=>{ try{ document.execCommand('copy'); toast('초안을 복사했어요.'); }catch(_){ toast('글 상자를 눌러 직접 복사해 주세요.'); } });
+});
+$('#rv-reset').addEventListener('click', ()=>{ reviews = []; saveReviews(); drawReviewAdmin(); toast('체험 후기를 모두 지웠어요.'); });
+{ const q = new URLSearchParams(location.search); if(q.get('view')) showView(q.get('view')); }
 })();
 </script>
 </body>
