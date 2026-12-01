@@ -1,0 +1,345 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>그해사과 로고·타이틀 시안</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;700&family=Noto+Serif+KR:wght@500;700;900&display=swap">
+<style>
+:root{--ivory:#FAF6EE;--red:#B8282E;--green:#4F6B3A;--ink:#3A2E26;--muted:#7A6B5F;--line:#E6DCCB}
+*{box-sizing:border-box}
+body{margin:0;background:#EFE8DA;color:var(--ink);font-family:"Noto Sans KR",sans-serif;font-size:16px;line-height:1.7}
+body.only{background:transparent}
+body.only > *:not(#only){display:none!important}
+#only{display:none}
+body.only #only{display:block;line-height:0}
+.wrap{max-width:1040px;margin:0 auto;padding:28px 16px 60px}
+h1{font-family:"Noto Serif KR",serif;font-size:28px;margin:0 0 4px}
+h2{font-family:"Noto Serif KR",serif;font-size:22px;margin:38px 0 6px}
+.hint{color:var(--muted);font-size:14px;margin:0 0 14px}
+.card{background:#fff;border-radius:14px;padding:22px;box-shadow:0 2px 10px rgba(58,46,38,.08);margin-bottom:18px}
+.concepts{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:16px}
+.concept h3{margin:0;font-family:"Noto Serif KR",serif;font-size:19px}
+.concept .tag{display:inline-block;font-size:12px;font-weight:700;color:#fff;background:var(--green);border-radius:999px;padding:0 10px;margin-left:6px;vertical-align:middle}
+.concept p{font-size:14px;margin:6px 0 12px;color:var(--muted)}
+.uses{display:grid;grid-template-columns:1fr 1fr;gap:10px;align-items:center}
+.use{background:var(--ivory);border-radius:10px;padding:10px;text-align:center;font-size:12px;color:var(--muted)}
+.use svg{display:block;margin:0 auto 6px;max-width:100%;height:auto}
+.use.wide{grid-column:1/-1}
+.round svg{border-radius:50%}
+.tiny{display:flex;gap:12px;justify-content:center;align-items:center}
+.pick{display:flex;gap:8px;flex-wrap:wrap;margin:8px 0 14px}
+.pick button{font:inherit;font-size:14px;border:1px solid var(--line);background:#fff;border-radius:8px;padding:6px 14px;cursor:pointer}
+.pick button.on{background:var(--red);color:#fff;border-color:var(--red)}
+.asset svg{display:block;width:100%;height:auto;border-radius:6px;box-shadow:0 1px 6px rgba(0,0,0,.08)}
+.spec{font-size:13px;color:var(--muted);margin-top:6px}
+.row2{display:grid;grid-template-columns:1fr 1fr;gap:16px;align-items:start}
+.phone{width:300px;max-width:100%;margin:0 auto;background:#111;border-radius:34px;padding:10px}
+.phone .scr{background:var(--ivory);border-radius:26px;overflow:hidden;height:560px}
+.phone .bar{background:#fff;font-size:12px;font-weight:700;color:var(--green);padding:8px 14px}
+.phone .ttl{padding:12px 14px;font-size:13px;color:var(--muted)}
+table{border-collapse:collapse;width:100%;font-size:14px}
+th,td{border-bottom:1px solid var(--line);padding:8px 10px;text-align:left;vertical-align:top}
+th{background:var(--ivory)}
+.foot{text-align:center;color:var(--muted);font-size:13px;margin-top:30px}
+@media (max-width:700px){.row2{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<div id="only"></div>
+
+<div class="wrap">
+  <h1>그해사과 로고 · 타이틀 시안</h1>
+  <p class="hint">브랜드 3색(아이보리 #FAF6EE · 사과빛 적색 #B8282E · 잎사귀 녹색 #4F6B3A, 글자 #3A2E26)만 사용했습니다. 브랜드명 '그해사과'와 슬로건은 아직 가칭입니다.</p>
+
+  <h2>1. 로고 3안</h2>
+  <p class="hint">각 안을 블로그 타이틀(가로형), 프로필·카톡 채널(정사각형, 원형으로 잘린 모습), 박스 스탬프(단색), 아주 작은 크기(32px·16px)로 보여 드립니다. 마음에 드는 안을 골라 주세요.</p>
+  <div class="concepts" id="concepts"></div>
+
+  <h2>2. 블로그 PC 타이틀 이미지</h2>
+  <p class="hint">타이틀에 쓸 로고를 바꿔 볼 수 있어요:</p>
+  <div class="pick" id="pick">
+    <button data-s="A">A안 로고</button><button data-s="B" class="on">B안 로고</button><button data-s="C">C안 로고</button>
+  </div>
+  <div class="card">
+    <b>타이틀 A — 일러스트형</b> <span class="hint">사진이 없어도 바로 쓸 수 있는 안</span>
+    <div class="asset" id="title-a" style="margin-top:10px"></div>
+    <div class="spec">966 × 360 px · 메뉴 글자는 이미지에 넣지 않고 네이버 '상단 메뉴' 기능으로 아래에 붙입니다 (수정이 쉬움).</div>
+  </div>
+  <div class="card">
+    <b>타이틀 B — 사진형</b> <span class="hint">오른쪽 초록 영역에 실제 과수원 사진을 넣는 안</span>
+    <div class="asset" id="title-b" style="margin-top:10px"></div>
+    <div class="spec">966 × 360 px · 사진을 받으면 오른쪽 영역을 실제 사진으로 바꿉니다. 사진 속 사과 색은 보정하지 않습니다.</div>
+  </div>
+
+  <h2>3. 모바일 커버 · 위젯 배너</h2>
+  <div class="row2">
+    <div class="card">
+      <b>모바일 커버</b>
+      <div class="phone" style="margin-top:10px"><div class="scr">
+        <div class="bar">blog.naver.com</div>
+        <div class="asset" id="cover"></div>
+        <div class="ttl">경북 안동 녹전면, 가족이 키운 사과를 당신의 식탁에 전합니다.</div>
+      </div></div>
+      <div class="spec">1080 × 1080 px 정사각형 · 글자를 가운데에 모아 앱에서 위아래가 잘려도 보이게 했습니다. 업로드 전 앱 '홈 편집' 화면의 권장 비율을 확인해 주세요.</div>
+    </div>
+    <div class="card">
+      <b>사이드바 위젯 배너 (PC)</b>
+      <div style="display:flex;gap:12px;margin-top:10px;flex-wrap:wrap">
+        <div class="asset" id="w-order" style="width:170px"></div>
+        <div class="asset" id="w-ask" style="width:170px"></div>
+      </div>
+      <div class="spec">170 × 120 px · 네이버 '위젯 직접등록'에 이미지 + 링크로 올립니다. 카카오 로고는 상표라 쓰지 않고 브랜드 색으로 만들었습니다.</div>
+      <b style="display:block;margin-top:18px">게시글 대표 이미지 틀 (예시)</b>
+      <div class="asset" id="thumb" style="width:240px;margin-top:8px"></div>
+      <div class="spec">1080 × 1080 px · 위쪽에 사진, 아래 띠에 글 제목 한 줄.</div>
+    </div>
+  </div>
+
+  <h2>4. 블로그에 올리는 방법</h2>
+  <div class="card">
+    <table>
+      <tr><th>파일 (블로그디자인/ 폴더)</th><th>올리는 곳</th></tr>
+      <tr><td>상단배너/title_pc_A.png 또는 title_pc_B.png</td><td>블로그 관리 → 꾸미기 설정 → 세부 디자인 설정(리모콘) → 타이틀 → 직접등록. 블로그 제목 글자 표시는 끄기 (이미지에 이미 있음)</td></tr>
+      <tr><td>로고/logo_profile_{안}.png</td><td>블로그 관리 → 기본 설정 → 블로그 정보 → 블로그 프로필 이미지 / 카카오톡 채널 프로필</td></tr>
+      <tr><td>상단배너/cover_mobile.png</td><td>네이버 블로그 앱 → 내 블로그 → 홈 편집 → 커버 이미지</td></tr>
+      <tr><td>메뉴버튼/widget_order.png, widget_ask.png</td><td>꾸미기 설정 → 레이아웃·위젯 설정 → 위젯 직접등록 (이미지에 주문서·카톡 채널 링크 걸기)</td></tr>
+      <tr><td>로고/logo_mono_{안}.png</td><td>박스 스탬프·스티커 주문용 (인쇄소에는 SVG 원본을 주세요)</td></tr>
+    </table>
+    <p class="spec">규격은 2026-12 기준 출발값입니다. 네이버가 규격을 바꾸는 일이 있어 업로드 화면에 적힌 권장 크기를 꼭 다시 확인하세요.</p>
+  </div>
+
+  <h2>5. 브랜드 점검</h2>
+  <div class="card">
+    <table>
+      <tr><td>✅ 브랜드명 표기 '그해사과' 통일</td><td>✅ 3색 원칙 (밝고 어두운 단계만 사용)</td></tr>
+      <tr><td>✅ 효능·인증·최상급 표현 없음</td><td>✅ 생산지 '경북 안동 녹전면' 정확</td></tr>
+      <tr><td>⚠ 브랜드명·슬로건 가칭 — 확정 필요</td><td>⚠ 타이틀 B의 사진 자리 — 실제 사진 필요</td></tr>
+      <tr><td colspan="2">글꼴: Noto Serif KR · Noto Sans KR (SIL 오픈 폰트 라이선스, 상업적 이용 가능 — 배포처 라이선스 문서로 한 번 더 확인 권장)</td></tr>
+    </table>
+  </div>
+  <p class="foot">디자인 시안 · 일러스트와 사진 자리는 참고용 · 그해사과(가칭) 경북 안동 녹전면 가족 과수원</p>
+</div>
+
+<script>
+(function(){
+'use strict';
+const C = {ivory:'#FAF6EE', red:'#B8282E', green:'#4F6B3A', ink:'#3A2E26', g2:'#8FA57A', g3:'#C9D6BA', r2:'#F3DCD9', sand:'#F3EADB'};
+const SERIF = `font-family="Noto Serif KR, serif"`;
+const SANS  = `font-family="Noto Sans KR, sans-serif"`;
+const APPLE = 'M50 30 C42 22 22 20 16 36 C10 52 18 74 30 84 C37 90 44 90 50 86 C56 90 63 90 70 84 C82 74 90 52 84 36 C78 20 58 22 50 30 Z';
+const STEM  = 'M50 30 C50 22 52 16 56 11';
+const LEAF  = 'M54 20 C60 9 74 7 82 10 C78 20 66 25 54 20 Z';
+
+/* ---------- 심볼 (0 0 100 100 안에 그림) ---------- */
+function sym(kind, mono){
+  const red = mono || C.red, green = mono || C.green, ink = mono || C.ink;
+  const inner = mono ? '#fff' : C.ivory;
+  if(kind==='A') return `
+    <path d="${APPLE}" fill="none" stroke="${red}" stroke-width="5.5" stroke-linejoin="round"/>
+    <path d="${STEM}" fill="none" stroke="${ink}" stroke-width="4.5" stroke-linecap="round"/>
+    <path d="${LEAF}" fill="${green}"/>`;
+  if(kind==='B') return `
+    <path d="${APPLE}" fill="${red}"/>
+    <g fill="none" stroke="${inner}" stroke-width="2.6" stroke-linejoin="round">
+      <path d="${APPLE}" transform="translate(50 58) scale(.66) translate(-50 -58)"/>
+      <path d="${APPLE}" transform="translate(50 58) scale(.34) translate(-50 -58)"/>
+    </g>
+    <path d="${STEM}" fill="none" stroke="${ink}" stroke-width="4.5" stroke-linecap="round"/>
+    <path d="${LEAF}" fill="${green}"/>`;
+  // C 도장형
+  const id = 'arc' + Math.random().toString(36).slice(2,8);
+  return `
+    <defs>
+      <path id="${id}t" d="M15 50 A35 35 0 0 1 85 50"/>
+      <path id="${id}b" d="M10 50 A40 40 0 0 0 90 50"/>
+    </defs>
+    <circle cx="50" cy="50" r="47" fill="${mono ? 'none' : C.ivory}" stroke="${red}" stroke-width="3"/>
+    <circle cx="50" cy="50" r="25" fill="none" stroke="${red}" stroke-width="1.2"/>
+    <text ${SERIF} font-weight="900" font-size="11" fill="${red}" letter-spacing="2.5" text-anchor="middle"><textPath href="#${id}t" startOffset="50%">그해사과</textPath></text>
+    <text ${SANS} font-weight="700" font-size="6.2" fill="${green}" letter-spacing="1.6" text-anchor="middle"><textPath href="#${id}b" startOffset="50%">ANDONG · NOKJEON</textPath></text>
+    <circle cx="16.5" cy="58" r="1.6" fill="${red}"/><circle cx="83.5" cy="58" r="1.6" fill="${red}"/>
+    <g transform="translate(50 53) scale(.36) translate(-50 -53)">
+      <path d="${APPLE}" fill="${red}"/>
+      <path d="${STEM}" fill="none" stroke="${ink}" stroke-width="6" stroke-linecap="round"/>
+      <path d="${LEAF}" fill="${green}"/>
+    </g>`;
+}
+const symAt = (kind, x, y, size, mono) => `<g transform="translate(${x} ${y}) scale(${size/100})">${sym(kind, mono)}</g>`;
+const svg = (w, h, body, extra='') => `<svg xmlns="http://www.w3.org/2000/svg" width="${w}" height="${h}" viewBox="0 0 ${w} ${h}" ${extra}>${body}</svg>`;
+
+/* ---------- 로고 조합 ---------- */
+function logoHorizontal(kind, mono){
+  const red = mono || C.red, green = mono || C.green;
+  return svg(540, 140, `
+    ${symAt(kind, 8, 10, 120, mono)}
+    <text x="148" y="84" ${SERIF} font-weight="900" font-size="64" fill="${red}" letter-spacing="4">그해사과</text>
+    <text x="151" y="114" ${SANS} font-weight="700" font-size="13.5" fill="${green}" letter-spacing="3.2">ANDONG NOKJEON FAMILY FARM</text>`);
+}
+function logoProfile(kind){
+  if(kind === 'C') return svg(400, 400, `<rect width="400" height="400" fill="${C.ivory}"/>${symAt('C', 50, 50, 300)}`);
+  return svg(400, 400, `
+    <rect width="400" height="400" fill="${C.ivory}"/>
+    ${symAt(kind, 105, 52, 190)}
+    <text x="200" y="322" text-anchor="middle" ${SERIF} font-weight="900" font-size="54" fill="${C.red}" letter-spacing="4">그해사과</text>`);
+}
+function logoMono(kind){
+  return svg(400, 400, `${symAt(kind, 60, 40, 280, C.ink)}
+    <text x="200" y="372" text-anchor="middle" ${SERIF} font-weight="900" font-size="40" fill="${C.ink}" letter-spacing="6">그해사과</text>`);
+}
+const logoTiny = (kind, s) => svg(s, s, symAt(kind, 0, 0, s));
+
+/* ---------- 풍경 일러스트 (사진 아님) ---------- */
+function orchard(w, h, top, opts={}){
+  // top: 언덕이 시작되는 높이, 오른쪽이 높고 왼쪽이 낮은 언덕
+  const leftDrop = opts.flat ? 0 : 70;
+  const y = t => top + t;
+  const rowSvg = ['', ''];
+  const rows = [
+    {y: y(28), step: 46, r: 17, from: opts.treeFrom ?? w*0.5, apples: 3},
+    {y: y(64), step: 58, r: 21, from: (opts.treeFrom ?? w*0.5) - 30, apples: 4}
+  ];
+  rows.forEach((row, ri) => {
+    for(let x = row.from; x < w + row.r; x += row.step){
+      const yy = row.y + (opts.flat ? 0 : (1 - x / w) * leftDrop * 0.55);
+      rowSvg[ri] += `<rect x="${x-2.5}" y="${yy}" width="5" height="${row.r*0.9}" fill="${C.ink}" opacity=".75"/>`;
+      rowSvg[ri] += `<circle cx="${x}" cy="${yy - row.r*0.2}" r="${row.r}" fill="${ri ? C.green : C.g2}"/>`;
+      for(let a = 0; a < row.apples; a++){
+        const ang = (a * 2.1 + x * 0.07) % 6.28, rr = row.r * 0.55;
+        rowSvg[ri] += `<circle cx="${(x + Math.cos(ang)*rr).toFixed(1)}" cy="${(yy - row.r*0.2 + Math.sin(ang)*rr).toFixed(1)}" r="${ri?3.4:2.6}" fill="${C.red}"/>`;
+      }
+    }
+  });
+  const hill1 = `M0 ${y(leftDrop+10)} C${w*0.3} ${y(leftDrop-10)} ${w*0.55} ${y(-6)} ${w} ${y(-14)} L${w} ${h} L0 ${h} Z`;
+  const hill2 = `M0 ${y(leftDrop+46)} C${w*0.35} ${y(leftDrop+20)} ${w*0.6} ${y(40)} ${w} ${y(34)} L${w} ${h} L0 ${h} Z`;
+  return `
+    <path d="M${w*0.55} ${y(-6)} C${w*0.7} ${y(-60)} ${w*0.85} ${y(-70)} ${w} ${y(-52)} L${w} ${y(10)} Z" fill="${C.g3}" opacity=".7"/>
+    <path d="${hill1}" fill="${C.g3}"/>
+    <g>${rowSvg[0]}</g>
+    <path d="${hill2}" fill="${C.g2}" opacity=".9"/>
+    <g>${rowSvg[1]}</g>
+    <rect x="0" y="${h - (opts.ground ?? 22)}" width="${w}" height="${opts.ground ?? 22}" fill="${C.green}"/>`;
+}
+
+/* ---------- 타이틀 · 커버 · 위젯 ---------- */
+function titleA(kind){
+  const w = 966, h = 360;
+  return svg(w, h, `
+    <defs><linearGradient id="skyA" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="${C.sand}"/><stop offset="1" stop-color="${C.ivory}"/></linearGradient></defs>
+    <rect width="${w}" height="${h}" fill="url(#skyA)"/>
+    <circle cx="840" cy="78" r="42" fill="${C.r2}"/>
+    ${orchard(w, h, 200, {treeFrom: 560})}
+    ${symAt(kind, 56, 44, 92)}
+    <text x="162" y="112" ${SERIF} font-weight="900" font-size="66" fill="${C.red}" letter-spacing="5">그해사과</text>
+    <text x="165" y="140" ${SANS} font-weight="700" font-size="13" fill="${C.green}" letter-spacing="3.4">ANDONG NOKJEON FAMILY FARM</text>
+    <text x="60" y="212" ${SERIF} font-weight="700" font-size="30" fill="${C.ink}">내 어린 시절이 익어가는 곳</text>
+    <text x="61" y="244" ${SANS} font-size="16" fill="${C.ink}" opacity=".8">경북 안동 녹전면 · 가족 과수원 · 산지 직송</text>`);
+}
+function titleB(kind){
+  const w = 966, h = 360;
+  return svg(w, h, `
+    <defs>
+      <linearGradient id="phB" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="${C.g2}"/><stop offset="1" stop-color="${C.green}"/></linearGradient>
+      <clipPath id="clipB"><path d="M500 0 H${w} V${h} H430 Z"/></clipPath>
+    </defs>
+    <rect width="${w}" height="${h}" fill="${C.ivory}"/>
+    <g clip-path="url(#clipB)">
+      <rect x="400" width="${w-400}" height="${h}" fill="url(#phB)"/>
+      <g opacity=".22">${orchard(w, h, 210, {treeFrom: 470, flat: true, ground: 0})}</g>
+      <text x="735" y="172" text-anchor="middle" ${SANS} font-weight="700" font-size="20" fill="#fff">📷 과수원 사진 자리</text>
+      <text x="735" y="202" text-anchor="middle" ${SANS} font-size="14" fill="#fff" opacity=".9">실제 사진으로 교체 (가로 사진, 나무와 사과가 보이게)</text>
+    </g>
+    <path d="M500 0 L430 ${h}" stroke="${C.red}" stroke-width="5"/>
+    ${symAt(kind, 50, 56, 84)}
+    <text x="146" y="118" ${SERIF} font-weight="900" font-size="58" fill="${C.red}" letter-spacing="4">그해사과</text>
+    <text x="149" y="144" ${SANS} font-weight="700" font-size="12" fill="${C.green}" letter-spacing="3">ANDONG NOKJEON FAMILY FARM</text>
+    <text x="54" y="222" ${SERIF} font-weight="700" font-size="27" fill="${C.ink}">내 어린 시절이 익어가는 곳</text>
+    <text x="55" y="256" ${SANS} font-size="15" fill="${C.ink}" opacity=".8">경북 안동 녹전면 가족 과수원</text>
+    <rect x="54" y="284" width="150" height="34" rx="17" fill="${C.green}"/>
+    <text x="129" y="306" text-anchor="middle" ${SANS} font-weight="700" font-size="14" fill="#fff">산지 직송 직거래</text>`);
+}
+function cover(kind){
+  const w = 1080, h = 1080;
+  return svg(w, h, `
+    <defs><linearGradient id="skyC" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="${C.sand}"/><stop offset="1" stop-color="${C.ivory}"/></linearGradient></defs>
+    <rect width="${w}" height="${h}" fill="url(#skyC)"/>
+    <circle cx="880" cy="170" r="70" fill="${C.r2}"/>
+    ${orchard(w, h, 800, {treeFrom: 30, flat: true, ground: 60})}
+    ${symAt(kind, 455, 230, 170)}
+    <text x="540" y="530" text-anchor="middle" ${SERIF} font-weight="900" font-size="118" fill="${C.red}" letter-spacing="8">그해사과</text>
+    <text x="540" y="582" text-anchor="middle" ${SANS} font-weight="700" font-size="24" fill="${C.green}" letter-spacing="6">ANDONG NOKJEON FAMILY FARM</text>
+    <text x="540" y="672" text-anchor="middle" ${SERIF} font-weight="700" font-size="46" fill="${C.ink}">내 어린 시절이 익어가는 곳</text>`);
+}
+function widget(kind, type){
+  const order = type === 'order';
+  return svg(170, 120, `
+    <rect width="170" height="120" rx="12" fill="${order ? C.red : C.green}"/>
+    ${order ? symAt('A', 66, 12, 38, '#fff') : `<path d="M57 22 h56 a10 10 0 0 1 10 10 v26 a10 10 0 0 1 -10 10 h-34 l-14 11 v-11 h-8 a10 10 0 0 1 -10 -10 v-26 a10 10 0 0 1 10 -10z" fill="#fff"/><circle cx="72" cy="45" r="3.5" fill="${C.green}"/><circle cx="85" cy="45" r="3.5" fill="${C.green}"/><circle cx="98" cy="45" r="3.5" fill="${C.green}"/>`}
+    <text x="85" y="${order ? 78 : 96}" text-anchor="middle" ${SANS} font-weight="700" font-size="${order ? 21 : 18}" fill="#fff">${order ? '사과 주문하기' : '카톡으로 문의'}</text>
+    ${order ? `<text x="85" y="101" text-anchor="middle" ${SANS} font-size="12.5" fill="#fff" opacity=".9">판매 기간에만 열려요</text>` : ''}`);
+}
+function thumb(){
+  const w = 1080, h = 1080;
+  return svg(w, h, `
+    <defs><linearGradient id="phT" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="${C.g2}"/><stop offset="1" stop-color="${C.green}"/></linearGradient></defs>
+    <rect width="${w}" height="${h}" fill="url(#phT)"/>
+    <text x="540" y="430" text-anchor="middle" ${SANS} font-weight="700" font-size="52" fill="#fff">📷 글 대표 사진 자리</text>
+    <rect y="800" width="${w}" height="280" fill="${C.ivory}"/>
+    <rect y="800" width="${w}" height="10" fill="${C.red}"/>
+    <text x="70" y="915" ${SANS} font-weight="700" font-size="34" fill="${C.green}" letter-spacing="3">과수원 일기</text>
+    <text x="70" y="1000" ${SERIF} font-weight="900" font-size="64" fill="${C.ink}">사과꽃이 피었습니다</text>
+    ${symAt('B', 930, 900, 100)}`);
+}
+
+/* ---------- 내보내기용 단독 보기 (?only=이름) ---------- */
+const ASSETS = {
+  title_pc_A: k => titleA(k), title_pc_B: k => titleB(k), cover_mobile: k => cover(k),
+  widget_order: () => widget('', 'order'), widget_ask: () => widget('', 'ask'), post_thumb_sample: () => thumb(),
+  logo_horizontal: k => logoHorizontal(k), logo_profile: k => logoProfile(k), logo_mono: k => logoMono(k)
+};
+const qs = new URLSearchParams(location.search);
+if(qs.get('only')){
+  document.body.classList.add('only');
+  document.getElementById('only').innerHTML = ASSETS[qs.get('only')](qs.get('logo') || 'B');
+  return;
+}
+
+/* ---------- 갤러리 ---------- */
+const INFO = {
+  A: ['A안 · 선 그림 사과', '사과 한 알과 잎 하나를 선으로만 그린 가장 단순한 안. 손글씨 편지 같은 담백한 느낌.'],
+  B: ['B안 · 나이테 사과', '사과 안에 나이테처럼 겹친 선 — "그해", 한 해 한 해 쌓인 시간을 담았어요. 작게 줄여도 빨간 사과로 또렷하게 보입니다.', '추천'],
+  C: ['C안 · 과수원 도장', '옛 과수원 상자에 찍던 도장 느낌. 박스 스탬프·스티커에 특히 잘 어울리지만, 아주 작게 쓰면 글자가 안 읽혀요.']
+};
+document.getElementById('concepts').innerHTML = ['A','B','C'].map(k => `
+  <div class="card concept">
+    <h3>${INFO[k][0]}${INFO[k][2] ? `<span class="tag">${INFO[k][2]}</span>` : ''}</h3>
+    <p>${INFO[k][1]}</p>
+    <div class="uses">
+      <div class="use wide">${logoHorizontal(k)}가로형 · 블로그 타이틀</div>
+      <div class="use round">${logoProfile(k)}프로필 · 카톡 채널 (원형)</div>
+      <div class="use">${logoMono(k)}단색 · 박스 스탬프</div>
+      <div class="use wide"><div class="tiny">${logoTiny(k, 32)}${logoTiny(k, 16)}</div>아주 작게 (32px · 16px)</div>
+    </div>
+  </div>`).join('');
+
+let cur = 'B';
+function drawTitles(){
+  document.getElementById('title-a').innerHTML = titleA(cur);
+  document.getElementById('title-b').innerHTML = titleB(cur);
+  document.getElementById('cover').innerHTML = cover(cur);
+}
+document.getElementById('pick').addEventListener('click', e => {
+  const b = e.target.closest('button'); if(!b) return;
+  cur = b.dataset.s;
+  document.querySelectorAll('#pick button').forEach(x => x.classList.toggle('on', x === b));
+  drawTitles();
+});
+drawTitles();
+document.getElementById('w-order').innerHTML = widget('', 'order');
+document.getElementById('w-ask').innerHTML = widget('', 'ask');
+document.getElementById('thumb').innerHTML = thumb();
+})();
+</script>
+</body>
+</html>
