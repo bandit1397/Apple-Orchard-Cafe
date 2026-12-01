@@ -7,9 +7,9 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;700&family=Noto+Serif+KR:wght@500;700;900&display=swap">
 <style>
-:root{--ivory:#F7F3E9;--red:#A43D32;--green:#48563C;--ink:#33332E;--muted:#7A6B5F;--line:#E6DCCB}
+:root{--ivory:#F9F8F4;--red:#B11E2B;--green:#2E5A35;--ink:#26221F;--muted:#6A5F55;--line:#E3E0D8}
 *{box-sizing:border-box}
-body{margin:0;background:#EFE8DA;color:var(--ink);font-family:"Noto Sans KR",sans-serif;font-size:16px;line-height:1.7}
+body{margin:0;background:#ECEBE6;color:var(--ink);font-family:"Noto Sans KR",sans-serif;font-size:16px;line-height:1.7}
 body.only{background:transparent}
 body.only > *:not(#only){display:none!important}
 #only{display:none}
@@ -51,7 +51,7 @@ th{background:var(--ivory)}
 
 <div class="wrap">
   <h1>그해사과 로고 · 타이틀 시안</h1>
-  <p class="hint">브랜드 3색(아이보리 #F7F3E9 · 사과빛 적색 #A43D32 · 잎사귀 녹색 #48563C, 글자 #33332E)만 사용했습니다. 브랜드명 '그해사과'와 슬로건은 아직 가칭입니다.</p>
+  <p class="hint">브랜드 3색(아이보리 #F9F8F4 · 사과빛 적색 #B11E2B · 잎사귀 녹색 #2E5A35, 글자 #26221F)만 사용했습니다. 브랜드명 '그해사과'와 슬로건은 아직 가칭입니다.</p>
 
   <h2>★ 최종안</h2>
   <p class="hint">로고 <b>B안 · 나이테 사과</b> ("그해" — 한 해 한 해 쌓인 시간) + 노을빛 고향 풍경 타이틀. 먼 산 능선, 과수원까지 이어지는 흙길, 저녁 하늘의 새 두 마리로 "고향에 돌아가는 길"의 느낌을 담았습니다. 사진 없이 지금 바로 쓸 수 있습니다.</p>
@@ -136,7 +136,7 @@ th{background:var(--ivory)}
 <script>
 (function(){
 'use strict';
-const C = {ivory:'#F7F3E9', red:'#A43D32', green:'#48563C', ink:'#33332E', g2:'#8FA57A', g3:'#C9D6BA', r2:'#F3DCD9', sand:'#F3EADB'};
+const C = {ivory:'#F9F8F4', red:'#B11E2B', green:'#2E5A35', ink:'#26221F', g2:'#8FA57A', g3:'#C8D8C9', r2:'#FBEAEA', sand:'#F1EFE9'};
 const SERIF = `font-family="Noto Serif KR, serif"`;
 const SANS  = `font-family="Noto Sans KR, sans-serif"`;
 const APPLE = 'M50 30 C42 22 22 20 16 36 C10 52 18 74 30 84 C37 90 44 90 50 86 C56 90 63 90 70 84 C82 74 90 52 84 36 C78 20 58 22 50 30 Z';
@@ -310,15 +310,15 @@ function farScene(w, h, top, sunX, sunY, sunR){
   return `
     <defs>
       <linearGradient id="skyF${w}" x1="0" y1="0" x2="0" y2="1">
-        <stop offset="0" stop-color="#F7F0E4"/><stop offset=".62" stop-color="#F6E4D6"/><stop offset="1" stop-color="#F1D3C6"/>
+        <stop offset="0" stop-color="#F9F8F4"/><stop offset="1" stop-color="#F1EFE9"/>
       </linearGradient>
       <radialGradient id="sunF${w}" cx=".5" cy=".5" r=".5">
-        <stop offset="0" stop-color="#F0B9A8"/><stop offset=".45" stop-color="#F3CDBE" stop-opacity=".9"/><stop offset="1" stop-color="#F6E4D6" stop-opacity="0"/>
+        <stop offset="0" stop-color="#E8E2D4"/><stop offset="1" stop-color="#F1EFE9" stop-opacity="0"/>
       </radialGradient>
     </defs>
     <rect width="${w}" height="${h}" fill="url(#skyF${w})"/>
     <circle cx="${sunX}" cy="${sunY}" r="${sunR*2.4}" fill="url(#sunF${w})"/>
-    <circle cx="${sunX}" cy="${sunY}" r="${sunR}" fill="#E9A592" opacity=".85"/>
+    <circle cx="${sunX}" cy="${sunY}" r="${sunR}" fill="#E4DCCB" opacity=".9"/>
     <path d="M0 ${y(-40)} C${w*.12} ${y(-95)} ${w*.22} ${y(-70)} ${w*.32} ${y(-105)} C${w*.42} ${y(-140)} ${w*.52} ${y(-80)} ${w*.62} ${y(-110)} C${w*.74} ${y(-150)} ${w*.86} ${y(-95)} ${w} ${y(-120)} L${w} ${h} L0 ${h} Z" fill="#D9DCCB" opacity=".75"/>
     <path d="M0 ${y(-10)} C${w*.18} ${y(-60)} ${w*.3} ${y(-30)} ${w*.45} ${y(-62)} C${w*.6} ${y(-92)} ${w*.78} ${y(-40)} ${w} ${y(-70)} L${w} ${h} L0 ${h} Z" fill="#C4CFB4" opacity=".85"/>
     <g fill="none" stroke="${C.ink}" stroke-width="${w/600}" stroke-linecap="round" opacity=".55">

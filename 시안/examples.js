@@ -82,8 +82,8 @@ const EXAMPLES = {
 };
 
 /* 2) 예시 그림 — 사진이 아니라 그림이며, 화면에 '예시 그림 · 실제 사진 아님'을 늘 함께 표시한다 */
-const SCENE_COLORS = {sky:'#EDE4D3', sky2:'#F3D9C6', hill:'#B9C1A2', hill2:'#97A47E', leaf:'#5E6E48', leaf2:'#48563C',
-  trunk:'#6B5643', red:'#A43D32', red2:'#C25A45', soil:'#C9B48F', box:'#C7A57A', box2:'#A9875C', skin:'#D9B08C', ivory:'#F7F3E9'};
+const SCENE_COLORS = {sky:'#EDE4D3', sky2:'#F3D9C6', hill:'#B9C1A2', hill2:'#97A47E', leaf:'#5E6E48', leaf2:'#2E5A35',
+  trunk:'#6B5643', red:'#B11E2B', red2:'#C25A45', soil:'#C9B48F', box:'#C7A57A', box2:'#A9875C', skin:'#D9B08C', ivory:'#F9F8F4'};
 
 function sceneSvg(kind, w, h){
   const C = SCENE_COLORS;
